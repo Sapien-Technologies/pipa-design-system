@@ -13,6 +13,10 @@ bridge; consumers own components, bundling and theme control. `README.md` remain
 the authoritative consumption contract. This repo-owned KB follows the explicit
 bootstrap dispatch; the older Skills KB and PR #4 remain separate, unmodified work.
 
+Load this file by its exact checkout path, `.claude/skills/pipa-design-system-kb/SKILL.md`.
+The installed global skill has the same short name; invoking that alias alone may
+load the older Skills router. Sealed evaluations do not establish workspace selection.
+
 ## Route by topic
 
 | Question | Read |

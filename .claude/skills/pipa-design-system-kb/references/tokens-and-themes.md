@@ -24,8 +24,8 @@ Absent overrides retain root declarations. `--ink-on-brand` and `--page-bg-dark`
 remain stable deliberately. An inherited variable alias can still change computed
 value when its target remaps. Status inks brighten in dark while some status borders
 inherit. Evaluate both resolved themes for every change, without inventing duplicate
-dark declarations for intentionally unchanged values. README's stronger wording is
-a consideration requirement; the CSS is selective, not a complete second palette.
+dark declarations for intentionally unchanged values. README's both-theme rule
+requires correct resolved behavior; the CSS supplies selective overrides.
 
 ## Tailwind bridge
 

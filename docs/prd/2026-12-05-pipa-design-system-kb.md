@@ -1,8 +1,8 @@
-# [DRAFT] PRD: pipa-design-system knowledge base
+# [IN PROGRESS] PRD: pipa-design-system knowledge base
 
-**Status:** Draft
-**Active phase:** —
-**Last transition:** 2026-12-05 (Draft created)
+**Status:** In Progress
+**Active phase:** Phase 1 — documentation and evaluation
+**Last transition:** 2026-12-05 (Execution started under auto preflight)
 **Ticket:** Sapien-Technologies/pipa-design-system#2
 **Audit:** [Open questions](audits/2026-12-05-pipa-design-system-kb-open-questions.md)
 
@@ -18,9 +18,9 @@ Create `.claude/skills/pipa-design-system-kb/` with a router, token/theming and 
 ## Acceptance
 | ID | Check | Status |
 |---|---|---|
-| FR001 | Local router and references explain token tiers, explicit theme switching, inheritance and bridge subset against current CSS | ⬜ |
-| FR002 | Dependencies, connections, access, component boundary and no-environment release/rollback are documented; adoption claims cite inspected sources | ⬜ |
-| FR003 | Indexed decisions preserve README consumption authority and S21 guard; entry docs route to the KB without changing runtime files | ⬜ |
+| FR001 | Local router and references explain token tiers, explicit theme switching, inheritance and bridge subset against current CSS | ✅ |
+| FR002 | Dependencies, connections, access, component boundary and no-environment release/rollback are documented; adoption claims cite inspected sources | ✅ |
+| FR003 | Indexed decisions preserve README consumption authority and S21 guard; entry docs route to the KB without changing runtime files | ✅ |
 | FR004 | KB lint/inventories pass; ten-question evaluation runs and its honest result is preserved; review and validation evidence accompany the PR | ⬜ |
 
 ## Test
