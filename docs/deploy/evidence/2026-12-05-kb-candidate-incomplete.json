@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "host": "Glens-Mac-mini",
+  "sha": "957022c0d94a1210a4f0184ca470cc2704ab50ed",
+  "repo": "Sapien-Technologies/pipa-design-system",
+  "phase": "candidate",
+  "tool_sha": "9e2397eba1ab251925eb0176624e6f8ef0c68fd5",
+  "launcher_sha": "9e2397eba1ab251925eb0176624e6f8ef0c68fd5",
+  "started": 1796475772.793995,
+  "configuration": "7ae91855e9d4f7d6519699a00ef6d8fb3adbbe7de6e9808b8ef23ec31f689d40",
+  "engines": [
+    {
+      "schema": 1,
+      "run": "e89900fb5f2d40ab8c6f49e348aa903f",
+      "sha": "957022c0d94a1210a4f0184ca470cc2704ab50ed",
+      "host": "Glens-Mac-mini",
+      "started": 1796475797.418436,
+      "finished": 1796475798.9360268,
+      "read": true,
+      "fetch": true,
+      "push": true,
+      "ref": "refs/heads/mini-probe/e89900fb5f2d40ab8c6f49e348aa903f",
+      "probe_sha256": "ea0baf89e62e20e25c00af8f9e9e192f02f3b9dd3a16b62f70050eac6d5d02a7",
+      "readback": true,
+      "cleanup": true,
+      "engine": "codex",
+      "state": "succeeded",
+      "exit_code": 0,
+      "tool_calls": 5,
+      "launcher": "feature-chain/ChainAdapter",
+      "launcher_sha": "9e2397eba1ab251925eb0176624e6f8ef0c68fd5",
+      "configuration": "7ae91855e9d4f7d6519699a00ef6d8fb3adbbe7de6e9808b8ef23ec31f689d40",
+      "job": "2a930c86-fdf8-4db8-b230-7acfcbc00caa"
+    }
+  ],
+  "probe_sha256": "ea0baf89e62e20e25c00af8f9e9e192f02f3b9dd3a16b62f70050eac6d5d02a7",
+  "verdict": "INCOMPLETE",
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "/Users/openclaw/development/Skills/kb/scripts/kb_lint.py",
+        "/Users/openclaw/development/pipa-design-system-epic"
+      ],
+      "paths": [
+        ".claude/skills/pipa-design-system-kb/SKILL.md",
+        ".claude/skills/pipa-design-system-kb/decisions/0001-css-package-boundary.md",
+        ".claude/skills/pipa-design-system-kb/decisions/0002-theme-and-adoption-contract.md",
+        ".claude/skills/pipa-design-system-kb/decisions/README.md",
+        ".claude/skills/pipa-design-system-kb/evals/questions.json",
+        ".claude/skills/pipa-design-system-kb/references/access.md",
+        ".claude/skills/pipa-design-system-kb/references/components.md",
+        ".claude/skills/pipa-design-system-kb/references/connections.md",
+        ".claude/skills/pipa-design-system-kb/references/consumption.md",
+        ".claude/skills/pipa-design-system-kb/references/dependencies.md",
+        ".claude/skills/pipa-design-system-kb/references/release.md",
+        ".claude/skills/pipa-design-system-kb/references/tokens-and-themes.md",
+        "AGENTS.md",
+        "CLAUDE.md",
+        "README.md"
+      ],
+      "exit_code": 0,
+      "output_sha256": "16e1b55cf1cd52cf5146dbccb164e4f1a46c8031f568f796fef6018041d39c2a"
+    }
+  ],
+  "attempts": [
+    {
+      "engine": "codex",
+      "run": "e89900fb5f2d40ab8c6f49e348aa903f",
+      "ref": "refs/heads/mini-probe/e89900fb5f2d40ab8c6f49e348aa903f",
+      "sha": "957022c0d94a1210a4f0184ca470cc2704ab50ed"
+    },
+    {
+      "engine": "claude",
+      "run": "4d386b16b217475db8bf038dc8abaf62",
+      "ref": "refs/heads/mini-probe/4d386b16b217475db8bf038dc8abaf62",
+      "sha": "957022c0d94a1210a4f0184ca470cc2704ab50ed"
+    }
+  ],
+  "finished": 1796475836.256591
+}
