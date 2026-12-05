@@ -1,26 +1,7 @@
-# pipa-design-system — Project Documentation
+# pipa-design-system
 
-**Version:** 0.1.0
-**Framework:** none (plain CSS package, git-dep installable)
-**Architecture:** two files — token definitions + Tailwind v4 bridge
-
-## Quick Start
-
-```bash
-npm install github:Sapien-Technologies/pipa-design-system
-```
-
-Wiring and rules: see the repo `README.md` (the authoritative doc).
-
-## Project Structure
-
-- `tokens.css` — two-tier tokens, light + dark
-- `theme-bridge.css` — Tailwind v4 `@theme inline` color bridge
-- `docs/changelog/` — per-day change entries
-
-## Documentation Index
-
-| Component | Documentation | Status |
-|---|---|---|
-| Tokens + bridge (consumption contract) | [README.md](../README.md) | ✅ Documented |
-| Agent reference | [AGENTS.md](../AGENTS.md) / [CLAUDE.md](../CLAUDE.md) | ✅ Documented |
+Private Git-installed CSS tokens and Tailwind v4 bridge. Install with
+`npm install github:Sapien-Technologies/pipa-design-system#<commit-or-tag>`.
+Read [README](../README.md) for the authoritative consumption contract and the
+[owning KB](../.claude/skills/pipa-design-system-kb/SKILL.md) for implementation
+references, decisions, release and rollback.

@@ -1,0 +1,42 @@
+# Release
+
+`package.json` distributes static CSS by Git ref. The baseline has no hosted app,
+deployment scripts, publish workflow or runtime environment.
+
+## Environments
+
+none: this private Git-installed CSS package deploys no service.
+
+## Promotion path
+
+Changes reach `main` via reviewed PRs per `AGENTS.md`. Consumers adopt a merged
+commit/tag in their own dependency changes and follow their own release runbooks.
+A package merge does not update pinned consumers or publish to npm.
+
+## Verification per environment
+
+No environment probes apply. Check `npm pack --dry-run`, exports and
+`git diff --check`; CSS behavior changes need both-theme consumer verification.
+There is no configured npm test/build or automated contrast check here.
+
+```json
+{"scopes": {}, "rules": []}
+```
+
+## Rollback per environment and layer
+
+There is no hosted environment to roll back. Revert a package change through a
+reviewed PR. Consumers restore their prior Git pin via their own release runbook.
+Do not rewrite/remove refs consumers may already use.
+
+## Rollback coordinates
+
+Record the prior package commit and each affected consumer's previous dependency
+pin before adoption, from Git history and manifests. No database, platform release
+ID or traffic target is owned here.
+
+## Standing holds and prerequisites
+
+Preserve README's pipa-web S21 cutover/legacy retirement non-adoption guard. This
+reference does not clear it. Raw colors remain in `tokens.css`; evaluate both
+themes and bridge aliases. A package PR grants no consumer deployment authority.

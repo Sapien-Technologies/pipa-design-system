@@ -1,0 +1,17 @@
+{
+  "app":{"name":"pipa-design-system","repo":"pipa-design-system","ref":"feat/pipa-design-system-kb @ a3ef894 baseline","generated":"2026-12-05","run":"2026-12-05-kb"},
+  "identities":[{"id":"maintainer","label":"Maintainer","how":"Read the checked-out repository; no runtime login exists."}],
+  "areas":[{
+    "id":"knowledge","label":"Knowledge and package contract","source":"docs/prd/2026-12-05-pipa-design-system-kb.md",
+    "paths":[".claude/skills/pipa-design-system-kb/**","README.md","AGENTS.md","CLAUDE.md","docs/PROJECT.md","tokens.css","theme-bridge.css","package.json"],
+    "checklist":{"network":"n/a: static documentation adds no network boundary","auth":"n/a: no runtime auth","permission":"n/a: no role implementation","data":["KB1","KB2"],"concurrency":"n/a: no shared mutable application state","lifecycle":["KB3"],"input":"n/a: no new runtime input parser","a11y":"n/a: Markdown references add no interactive UI","theme":["KB1","KB4"]}
+  }],
+  "inventory":{"sources":[{"path":"docs/prd/2026-12-05-pipa-design-system-kb.md","heading":"Acceptance","area":"knowledge"}],"waived":[]},
+  "scenarios":[
+    {"id":"KB1","area":"knowledge","title":"Token and theme references match source","identities":["maintainer"],"priority":"P1","kind":"happy","steps":["Read router and token reference against full CSS and bridge"],"expect":["Tiers, explicit dark selector, inherited aliases and subset bridge are accurate"],"source":"docs/prd/2026-12-05-pipa-design-system-kb.md › FR001","covers":["2026-12-05-pipa-design-system-kb:fr001"],"origin":{"prd":"docs/prd/2026-12-05-pipa-design-system-kb.md"}},
+    {"id":"KB2","area":"knowledge","title":"Standing pages and evaluation evidence are honest","identities":["maintainer"],"priority":"P1","kind":"edge","steps":["Run KB lint and inventories","Read sealed evaluation outcome and all standing pages"],"expect":["No lint errors or undocumented runtime dependencies/endpoints","No invented components, environment or deployment proof; measured evaluation result retained"],"source":"docs/prd/2026-12-05-pipa-design-system-kb.md › FR002, FR004","covers":["2026-12-05-pipa-design-system-kb:fr002","2026-12-05-pipa-design-system-kb:fr004"],"origin":{"prd":"docs/prd/2026-12-05-pipa-design-system-kb.md"}},
+    {"id":"KB3","area":"knowledge","title":"Entry pointers and constraints survive bootstrap","identities":["maintainer"],"priority":"P1","kind":"regression","steps":["Follow entry-document Markdown links","Compare agent hard rules and README consumption contract to baseline"],"expect":["Local router is reachable","README remains consumption authority and pipa-web hold remains explicit","Skills and PR #4 are untouched"],"source":"docs/prd/2026-12-05-pipa-design-system-kb.md › FR003","covers":["2026-12-05-pipa-design-system-kb:fr003"],"origin":{"prd":"docs/prd/2026-12-05-pipa-design-system-kb.md"}},
+    {"id":"KB4","area":"knowledge","title":"Published CSS contract is preserved","identities":["maintainer"],"priority":"P1","kind":"regression","steps":["Compare tokens.css, theme-bridge.css and package.json to a3ef894","Run npm pack --dry-run"],"expect":["All three runtime files unchanged","Both CSS exports remain included"],"source":"package.json; README.md; tokens.css; theme-bridge.css"}
+  ],
+  "unverified":[]
+}
