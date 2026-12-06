@@ -5,7 +5,8 @@
 **PRD:** docs/prd/completed/2026-12-05-pipa-design-system-kb.md
 **Verdict:** ✅ — initial 2 BLOCKER, 0 IMPROVEMENT, 0 NIT; both fixed; clean re-review with 0 findings
 **Resolution commits:** 4a4aedb834b4398d89232fdf836bc06f2f10dfcf
-**Merged:** — (not merged; dispatch forbids this session from merging)
+**Merged:** 2026-12-06T22:43:51Z — `791ca836d388ff7f6cf118fec3fbf05d38029c95` (merged outside the driver by glenturner)
+**Validation debt:** none; the head audit lists 0 human checks and 0 gaps.
 
 ## Findings and resolutions
 
@@ -31,3 +32,9 @@
 
 No findings were rebutted or deferred. No merge, deployment or consumer upgrade
 was performed. Driver eligibility and post-merge release closure remain separate.
+
+## Post-merge reconciliation
+
+PR #6 is merged and story #2 is closed. This stamp records the observed merge;
+this dispatch merges nothing. No consumer adoption or service deployment is
+claimed. Incomplete engine receipts remain incomplete.
