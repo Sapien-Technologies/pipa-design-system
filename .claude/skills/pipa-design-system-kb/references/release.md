@@ -40,3 +40,8 @@ ID or traffic target is owned here.
 Preserve README's pipa-web S21 cutover/legacy retirement non-adoption guard. This
 reference does not clear it. Raw colors remain in `tokens.css`; evaluate both
 themes and bridge aliases. A package PR grants no consumer deployment authority.
+
+The [December 6 Codex resume decision](../decisions/0003-resume-the-kb-chain-on-codex-during-the-claude-quota-hold.md)
+permits this KB chain's build and driver merge handoff during the Claude quota hold.
+Incomplete Claude candidate/evaluation evidence remains incomplete; the ruling
+does not establish both-engine operational acceptance or waive installed checks.

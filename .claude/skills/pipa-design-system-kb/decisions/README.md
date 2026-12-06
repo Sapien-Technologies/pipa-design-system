@@ -7,3 +7,5 @@
 
 These record existing repository constraints, not new human approvals. The legacy
 Skills KB location choice is historical; this run follows explicit repo-owned scope.
+
+- [0003: Resume the KB chain on Codex during the Claude quota hold](0003-resume-the-kb-chain-on-codex-during-the-claude-quota-hold.md) — accepted

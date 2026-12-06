@@ -33,5 +33,8 @@ and read custom properties. Hosts own fonts, components, bundling and theme cont
 4. Merge through a reviewed PR, then upgrade consumer Git refs independently.
 
 No local npm test/build scripts, lockfile or CI workflows exist in the baseline.
+The KB bootstrap adds `python3 tests/test_kb_contract.py` to check theme claims,
+entry links, measured evaluation artifacts and byte parity with the baseline.
+It uses Python's standard library and changes no published runtime files.
 Policy requirements do not prove checks are automated. See [release](release.md)
 for the adoption hold and [connections](connections.md) for verified consumers.

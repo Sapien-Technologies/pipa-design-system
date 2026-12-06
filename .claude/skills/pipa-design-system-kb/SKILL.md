@@ -49,6 +49,7 @@ load the older Skills router. Sealed evaluations do not establish workspace sele
 - Exports: `pipa-design-system/tokens.css`, `pipa-design-system/theme-bridge.css`.
 - Dark selector: `[data-theme="dark"]`; no system preference media query.
 - Checks: `npm pack --dry-run`, `git diff --check`; no npm test/build scripts.
+- KB contract checks: `python3 tests/test_kb_contract.py` (standard library only).
 - Plans: `docs/prd/INDEX.md`; history: `docs/changelog/` and `docs/reviews/`.
 - Runtime HTTP services, ports, credentials, databases and scheduled jobs: none.
 
