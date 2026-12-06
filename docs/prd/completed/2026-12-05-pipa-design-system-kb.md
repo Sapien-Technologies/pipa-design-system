@@ -3,6 +3,7 @@
 **Status:** Complete
 **Active phase:** — (shipped)
 **Shipped:** 2026-12-06
+**Review record:** docs/reviews/2026-12-06-pr6-pipa-design-system-kb.md
 **Last transition:** 2026-12-06 (Completed and archived)
 **Ticket:** Sapien-Technologies/pipa-design-system#2
 **Audit:** [Open questions](../audits/2026-12-05-pipa-design-system-kb-open-questions.md)
