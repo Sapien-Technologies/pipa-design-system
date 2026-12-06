@@ -24,6 +24,7 @@ the supplied checkout's branch.
 - Retain the active ledger pending the closure record PR's merge. No archive or merge was run here.
 - Supplied branch: `feat/pipa-design-system-kb`; all closure/handoff commits must be pushed to its same-name origin branch. The exact closure commit is discoverable with `git log -1 origin/feat/pipa-design-system-kb`; this handoff is part of that commit.
 - The release ledger's `record_pr` identifies the separate closure record PR, branched from current main via an isolated Git index without switching this checkout.
+- Record PR: https://github.com/Sapien-Technologies/pipa-design-system/pull/8; independent review is clean and validation passes. Release-record check still flags `main` absent from the standing no-deployment allowlist, so the driver must resolve its merge route. No merge authority is inferred here.
 
 ## What's Done
 
@@ -64,6 +65,7 @@ were edited. Changed-page evaluation is not applicable because no KB page change
 ## Files Created or Changed
 
 - `docs/reviews/2026-12-06-pr6-pipa-design-system-kb.md` — separate stamp PR only.
+- `docs/reviews/2026-12-06-pr8-kb-release-record.md` — closure review evidence.
 - `docs/deploy/evidence/2026-12-06-pipa-design-system-kb-verification.json`.
 - `docs/deploy/evidence/2026-12-06-pipa-design-system-kb-outcome.md`.
 - `docs/changelog/2026-12-06.md`.
