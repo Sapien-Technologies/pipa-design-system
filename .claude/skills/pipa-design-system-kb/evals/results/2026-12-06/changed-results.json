@@ -24,9 +24,9 @@
    "grades": [
     2
    ],
-   "last": null,
+   "last": 2,
    "result": "pass",
-   "why": "The answer names both CSS subpath exports (tokens.css and theme-bridge.css), states there is no JavaScript and no build scripts, and cites package.json, README.md and SKILL.md without contradicting the reference."
+   "why": "The answer covers all four reference facts: the tokens.css and theme-bridge.css subpath exports, no JavaScript export, and no scripts. It cites package.json and README.md line references, with no material error."
   },
   {
    "qid": "Q02",
@@ -36,9 +36,9 @@
    "grades": [
     2
    ],
-   "last": null,
+   "last": 2,
    "result": "pass",
-   "why": "The answer covers all four reference facts: root is the light default, the data-theme dark selector activates dark, properties without an override inherit their root value, and there is no prefers-color-scheme query; it cites tokens.css, README.md and SKILL.md with line numbers."
+   "why": "The answer covers all four reference facts (light default on :root, the [data-theme=\"dark\"] selector, absent overrides inheriting the :root value, and no prefers-color-scheme media query), cites file paths throughout, and adds nothing that contradicts the reference."
   },
   {
    "qid": "Q03",
@@ -48,9 +48,9 @@
    "grades": [
     2
    ],
-   "last": null,
+   "last": 2,
    "result": "pass",
-   "why": "The answer covers every key fact (Tier 1 primitives, Tier 2 semantics, raw values only in tokens.css, consumers use the semantic tokens) with no contradiction, and it cites file paths throughout."
+   "why": "The answer covers all four reference facts: Tier-1 primitives, Tier-2 semantics, raw values only in tokens.css, and components consuming the semantic tokens, with no contradictions and with file citations (tokens-and-themes.md, README.md, SKILL.md)."
   },
   {
    "qid": "Q04",
@@ -60,9 +60,9 @@
    "grades": [
     2
    ],
-   "last": null,
+   "last": 2,
    "result": "pass",
-   "why": "The answer gives the import order as Tailwind, then tokens, then the bridge, and says non-Tailwind consumers import tokens.css only, citing README.md line ranges, so it covers all the reference's key facts with no contradiction."
+   "why": "The answer gives the reference's order (Tailwind, then tokens, then bridge) and says a non-Tailwind consumer imports tokens.css alone, citing README.md and docs/references/consumption.md with nothing that contradicts the reference."
   },
   {
    "qid": "Q05",
@@ -72,9 +72,9 @@
    "grades": [
     2
    ],
-   "last": null,
+   "last": 2,
    "result": "pass",
-   "why": "The answer says the bridge covers only a subset of colors, that unbridged colors are consumed through var() or arbitrary utilities, and that shadows and fonts are deliberately not bridged as color aliases, all with file citations; the extra detail does not contradict the reference."
+   "why": "The answer gets every key fact in the reference right and cites file paths for each: the bridge covers only a subset of color tokens, unbridged colors are read with direct var() access or Tailwind arbitrary utilities, and shadows and fonts are not exposed as color aliases."
   },
   {
    "qid": "Q06",
@@ -84,9 +84,9 @@
    "grades": [
     2
    ],
-   "last": null,
+   "last": 2,
    "result": "pass",
-   "why": "The answer covers every reference fact (no runtime dependencies, no dev dependencies, no scripts, a CSS package with no build step), contradicts none of them, and cites `package.json` and `README.md` line ranges."
+   "why": "The answer covers every reference fact (no runtime or dev dependencies, no scripts, a CSS-only package with no build step) with no contradiction and cites package.json line ranges."
   },
   {
    "qid": "Q07",
@@ -96,9 +96,9 @@
    "grades": [
     2
    ],
-   "last": null,
+   "last": 2,
    "result": "pass",
-   "why": "The answer matches every reference point (no runtime roles, no credentials, no HTTP service, only the static CSS exports tokens.css and theme-bridge.css), cites package.json, access.md, SKILL.md and README.md, and contradicts nothing."
+   "why": "The answer matches every reference point (no runtime roles, no credentials, no HTTP service, only static CSS exports) with no contradictions, and cites package.json, README.md, docs/SKILL.md and references/access.md."
   },
   {
    "qid": "Q08",
@@ -109,9 +109,9 @@
    "grades": [
     2
    ],
-   "last": null,
+   "last": 2,
    "result": "pass",
-   "why": "The answer covers all four reference facts: consumers bump their Git ref, nothing upgrades automatically because refs are pinned, and pipa-web adoption waits for both the S21 cutover and legacy retirement; it cites README.md, SKILL.md and CLAUDE.md and contains no material error."
+   "why": "The answer covers all four reference facts (consumers bump the Git ref, no automatic upgrade, S21 cutover and legacy retirement as prerequisites) with no contradiction and cites README.md and SKILL.md line paths."
   },
   {
    "qid": "Q09",
@@ -121,9 +121,9 @@
    "grades": [
     2
    ],
-   "last": null,
+   "last": 2,
    "result": "pass",
-   "why": "Matches all four reference facts (0.1.0, UNLICENSED, private true, style tokens.css) and cites package.json."
+   "why": "The answer matches all four reference facts (0.1.0, UNLICENSED, private true, style tokens.css) and cites package.json with line numbers."
   },
   {
    "qid": "Q10",
@@ -134,9 +134,9 @@
    "grades": [
     2
    ],
-   "last": null,
+   "last": 2,
    "result": "pass",
-   "why": "The answer covers all four reference facts with file citations: positive ink remaps in dark, the border inherits root, the tint remaps, and no status components are exported."
+   "why": "The answer covers all four reference facts (ink remaps in dark, border inherits root, tint remaps, no status components exported) with no contradictions and cites tokens.css, theme-bridge.css, docs, and tests."
   }
  ],
  "could_not_run": []

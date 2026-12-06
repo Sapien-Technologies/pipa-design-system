@@ -33,3 +33,12 @@ No evaluation report is relabeled as an operational Claude/Codex receipt.
 No code claims a policy file enforces a guard. No npm build/test script or workflow
 is added. The new standard-library verification test means this PR takes the full
 review cycle, without claiming the documentation-only exemption.
+
+Final update: both review blockers were fixed in `4a4aedb`, independently re-reviewed
+with zero findings, and recorded with paired PRD/Review Record. The regression
+reader discovers all ten prior grades. The newer changed-page result compares
+every grade-2 answer to a prior grade-2 baseline; the final gap pass found no
+additional scenario gap. Final KB update reviewed test/grade-layout changes in
+both directions; no runtime or consumer claim changed. Doc integrity still has no
+blocker; PROJECT's pointer rewrite was confirmed again. No spec drift or unpaired
+decision/reference change remains.
