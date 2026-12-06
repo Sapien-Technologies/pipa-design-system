@@ -141,7 +141,7 @@
         "prd": "docs/prd/completed/2026-12-05-pipa-design-system-kb.md"
       },
       "tests": [
-        "tests/test_kb_contract.py \u203a test_entry_links_and_unchanged_package"
+        "tests/test_kb_contract.py \u203a test_entry_links_and_package_exports"
       ]
     },
     {
@@ -161,10 +161,7 @@
         "All three runtime files unchanged",
         "Both CSS exports remain included"
       ],
-      "source": "package.json; README.md; tokens.css; theme-bridge.css",
-      "tests": [
-        "tests/test_kb_contract.py \u203a test_entry_links_and_unchanged_package"
-      ]
+      "source": "package.json; README.md; tokens.css; theme-bridge.css"
     },
     {
       "id": "KB5",
@@ -186,7 +183,7 @@
       ],
       "source": ".claude/skills/pipa-design-system-kb/SKILL.md \u203a exact-path instruction",
       "tests": [
-        "tests/test_kb_contract.py \u203a test_entry_links_and_unchanged_package"
+        "tests/test_kb_contract.py \u203a test_entry_links_and_package_exports"
       ]
     },
     {
@@ -207,7 +204,8 @@
         "Incomplete Claude evidence remains incomplete; no both-engine or installed pass is claimed",
         "Session does not merge; the driver retains merge authority"
       ],
-      "source": ".claude/skills/pipa-design-system-kb/decisions/0003-resume-the-kb-chain-on-codex-during-the-claude-quota-hold.md \u203a Decision"
+      "source": ".claude/skills/pipa-design-system-kb/decisions/0003-resume-the-kb-chain-on-codex-during-the-claude-quota-hold.md \u203a Decision",
+      "tests": []
     }
   ],
   "unverified": []

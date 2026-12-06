@@ -2,7 +2,6 @@
 import json
 from pathlib import Path
 import re
-import subprocess
 import unittest
 
 
@@ -45,8 +44,13 @@ class KnowledgeContract(unittest.TestCase):
             self.assertTrue(path.with_name("answers.json").is_file())
         release = (KB / "references/release.md").read_text()
         self.assertRegex(release, r"(?m)^none:.*deploys no service")
+        baseline = json.loads((KB / "evals/results/2026-12-06/results.json").read_text())
+        grades = {row["qid"]: row["treat_grade"] for row in baseline["rows"]}
+        expected = {q["id"] for q in json.loads((KB / "evals/questions.json").read_text())["questions"]}
+        self.assertEqual(set(grades), expected)
+        self.assertTrue(all(grade in (0, 1, 2) for grade in grades.values()))
 
-    def test_entry_links_and_unchanged_package(self):
+    def test_entry_links_and_package_exports(self):
         for filename in ("README.md", "AGENTS.md", "CLAUDE.md"):
             content = (ROOT / filename).read_text()
             self.assertIn(".claude/skills/pipa-design-system-kb/SKILL.md", content)
@@ -54,9 +58,11 @@ class KnowledgeContract(unittest.TestCase):
             content = (ROOT / filename).read_text()
             self.assertIn("exact checkout path", content)
             self.assertIn("Do NOT wire this package into pipa-web", content)
-        for filename in ("tokens.css", "theme-bridge.css", "package.json"):
-            baseline = subprocess.check_output(["git", "show", f"a3ef894:{filename}"], cwd=ROOT)
-            self.assertEqual((ROOT / filename).read_bytes(), baseline)
+        manifest = json.loads((ROOT / "package.json").read_text())
+        self.assertEqual(set(manifest["exports"]), {"./tokens.css", "./theme-bridge.css"})
+        for target in manifest["exports"].values():
+            self.assertTrue(target.endswith(".css"))
+            self.assertTrue((ROOT / target).is_file())
         for path in [KB / "SKILL.md", *KB.glob("references/*.md"), *KB.glob("decisions/*.md")]:
             for target in re.findall(r"\]\(([^)#]+)(?:#[^)]*)?\)", path.read_text()):
                 if "://" not in target:

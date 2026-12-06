@@ -12,6 +12,10 @@ The same blind Claude judge graded both sets. No answers were excluded.
 Reports, per-question tables and answers: [Codex](codex/report.md),
 [Claude](claude/report.md). Rates are the evaluation tool's dated estimate,
 not a new bill or paid service. Both used existing subscription authentication.
+The root `results.json` combines the original per-engine data without regrading;
+its Claude top-level rows preserve compatibility with the changed-KB regression
+reader. Its provenance records the separately prepared runs. `changed-results.json`
+records the follow-up ten-question reference check; it does not replace full results.
 
 ## Interpretation and limits
 

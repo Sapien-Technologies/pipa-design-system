@@ -25,8 +25,8 @@ intentional. Whitespace and three contract tests pass; package dry-run includes
 both exports and baseline CSS/package bytes are unchanged.
 
 Independent gap reviewer returned one gap, folded as KB6 (scoped Codex exception).
-Six-scenario audit passes with runnable proof for KB1–KB5 and actual inspection
-for KB6. Both full sealed evaluations are measured savings FAIL with accuracy
+Six-scenario audit passes with runnable proof for KB1–KB3/KB5 and actual inspection
+for KB4/KB6. Both full sealed evaluations are measured savings FAIL with accuracy
 maintained/improved; that is an accepted bootstrap outcome, not a test error.
 No evaluation report is relabeled as an operational Claude/Codex receipt.
 

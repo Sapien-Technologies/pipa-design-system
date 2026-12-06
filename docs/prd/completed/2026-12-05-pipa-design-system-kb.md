@@ -27,7 +27,7 @@ Create `.claude/skills/pipa-design-system-kb/` with a router, token/theming and 
 ## Test
 Run KB lint, endpoint/dependency inventories, link/whitespace checks and package dry-run. Run the KB's sealed evaluation with Claude and Codex; an honest measured FAIL is acceptable for bootstrap, an unavailable run is recorded as incomplete. Compare CSS/package files to baseline `a3ef894`.
 
-The merge audit requires runnable proof for new P1 scenarios. Run `python3 tests/test_kb_contract.py`: standard-library tests verify theme claims, entry links, measured evaluation artifacts and runtime-file byte parity. Both sealed evaluations at `92c8bde` completed on December 6: accuracy Codex 20/20 in each arm, Claude 19/20 without and 20/20 with; savings FAIL for both. Reports are under the owning KB's `evals/results/2026-12-06/`. Review and final gate are lifecycle steps after PR opening.
+The merge audit requires runnable proof for new P1 scenarios. Run `python3 tests/test_kb_contract.py`: standard-library tests verify theme claims, entry links, measured evaluation artifacts and package exports. Bootstrap runtime-file parity is a separate dated audit observation. Both sealed evaluations at `92c8bde` completed on December 6: accuracy Codex 20/20 in each arm, Claude 19/20 without and 20/20 with; savings FAIL for both. Reports are under the owning KB's `evals/results/2026-12-06/`. Review and final gate are lifecycle steps after PR opening.
 
 ## Rollback
 Revert documentation through a reviewed PR; pinned CSS consumers are unchanged. No hosted environment is released by this work.

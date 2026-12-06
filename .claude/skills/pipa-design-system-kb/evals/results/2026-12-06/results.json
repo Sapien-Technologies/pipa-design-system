@@ -1,0 +1,546 @@
+{
+ "verdict": {
+  "verdict": "FAIL",
+  "reason": "Both separately prepared sealed evaluations failed the token savings rule; accuracy maintained or improved."
+ },
+ "rows": [
+  {
+   "qid": "Q01",
+   "use_case": "onboarding",
+   "base_grade": 2,
+   "treat_grade": 2,
+   "base_tokens": 24861,
+   "treat_tokens": 25920,
+   "base_tools": 1,
+   "treat_tools": 2,
+   "why": "Both answers name the tokens.css and theme-bridge.css subpath exports and state there is no JavaScript and there are no scripts, citing package.json and README.md with no contradiction of the reference.",
+   "max_turns": []
+  },
+  {
+   "qid": "Q02",
+   "use_case": "job",
+   "base_grade": 2,
+   "treat_grade": 2,
+   "base_tokens": 39928,
+   "treat_tokens": 41619,
+   "base_tools": 2,
+   "treat_tools": 4,
+   "why": "Both answers state the four reference facts (`:root` light default, the `[data-theme=\"dark\"]` selector, unremapped properties keeping their `:root` value, and no `prefers-color-scheme` query), cite file paths, and contain no material error.",
+   "max_turns": []
+  },
+  {
+   "qid": "Q03",
+   "use_case": "prd",
+   "base_grade": 1,
+   "treat_grade": 2,
+   "base_tokens": 38138,
+   "treat_tokens": 39931,
+   "base_tools": 2,
+   "treat_tools": 3,
+   "why": "Both cover Tier 1 primitives, Tier 2 semantics, raw values only in tokens.css and components consuming semantics, with citations; but A also says every new token must have a dark definition, which contradicts the repo's rule that an unremapped token deliberately renders the same in both themes (and contradicts A's own earlier line), so A loses a point for a material error.",
+   "max_turns": []
+  },
+  {
+   "qid": "Q04",
+   "use_case": "onboarding",
+   "base_grade": 2,
+   "treat_grade": 2,
+   "base_tokens": 35139,
+   "treat_tokens": 26404,
+   "base_tools": 2,
+   "treat_tools": 2,
+   "why": "Both give the reference order (Tailwind, tokens, bridge) and say a non-Tailwind consumer imports only tokens.css, with README citations; their extra notes don't contradict the reference.",
+   "max_turns": []
+  },
+  {
+   "qid": "Q05",
+   "use_case": "job",
+   "base_grade": 2,
+   "treat_grade": 2,
+   "base_tokens": 42655,
+   "treat_tokens": 40315,
+   "base_tools": 3,
+   "treat_tools": 3,
+   "why": "Both answers cover all four reference points with file citations: the bridge holds only a subset of color tokens, unbridged tokens are used via direct var() or Tailwind arbitrary utilities, and shadows and fonts are not bridged because of Tailwind namespace collisions.",
+   "max_turns": []
+  },
+  {
+   "qid": "Q06",
+   "use_case": "prd",
+   "base_grade": 2,
+   "treat_grade": 2,
+   "base_tokens": 23100,
+   "treat_tokens": 25106,
+   "base_tools": 1,
+   "treat_tools": 2,
+   "why": "Both answers cite `package.json` and correctly report no runtime or dev dependencies, no scripts, and a CSS-only package with no build step, matching the reference.",
+   "max_turns": []
+  },
+  {
+   "qid": "Q07",
+   "use_case": "job",
+   "base_grade": 2,
+   "treat_grade": 2,
+   "base_tokens": 25142,
+   "treat_tokens": 43889,
+   "base_tools": 2,
+   "treat_tools": 5,
+   "why": "Both answers state there are no runtime roles, no credentials and no HTTP service, say the package exports only the static CSS files, and cite file paths (A cites package.json and README.md; B cites access.md, SKILL.md, package.json and README.md).",
+   "max_turns": []
+  },
+  {
+   "qid": "Q08",
+   "use_case": "prd",
+   "base_grade": 2,
+   "treat_grade": 2,
+   "base_tokens": 24380,
+   "treat_tokens": 26420,
+   "base_tools": 1,
+   "treat_tools": 2,
+   "why": "Both answers cover all four reference facts (consumers bump the Git ref, no automatic upgrade, and pipa-web adoption gated on S21 cutover and legacy retirement) with README/CLAUDE.md citations and no material errors.",
+   "max_turns": []
+  },
+  {
+   "qid": "Q09",
+   "use_case": "onboarding",
+   "base_grade": 2,
+   "treat_grade": 2,
+   "base_tokens": 22852,
+   "treat_tokens": 23220,
+   "base_tools": 1,
+   "treat_tools": 1,
+   "why": "Both answers match all four reference facts (0.1.0, UNLICENSED, private true, style tokens.css) and cite package.json with line numbers.",
+   "max_turns": []
+  },
+  {
+   "qid": "Q10",
+   "use_case": "job",
+   "base_grade": 2,
+   "treat_grade": 2,
+   "base_tokens": 36783,
+   "treat_tokens": 39948,
+   "base_tools": 3,
+   "treat_tools": 4,
+   "why": "Both answers cite tokens.css and theme-bridge.css and state that ink and tint are remapped in dark, that the border inherits its root value, and that no status components are exported; B's conclusion on components is more hedged but still correct.",
+   "max_turns": []
+  }
+ ],
+ "totals": {
+  "with_kb": {
+   "input": 50,
+   "output": 7440,
+   "cache_5m": 0,
+   "cache_1h": 79952,
+   "cache_read": 245330
+  },
+  "without_kb": {
+   "input": 50,
+   "output": 6471,
+   "cache_5m": 0,
+   "cache_1h": 70072,
+   "cache_read": 236385
+  }
+ },
+ "costs_usd": {
+  "with_kb": 0.443374,
+  "without_kb": 0.392375
+ },
+ "engines": {
+  "claude": {
+   "engine": "claude",
+   "model": "claude-sonnet-5-5",
+   "verdict": {
+    "verdict": "FAIL",
+    "rules": {
+     "a_median_token_drop": false,
+     "b_correctness_no_worse": true,
+     "c_no_collapse": true,
+     "d_per_question_tolerance": true
+    },
+    "median_token_drop": -0.04480515789663728,
+    "per_question_drops": {
+     "Q01": -0.042596838421624234,
+     "Q02": -0.042351232217992384,
+     "Q03": -0.04701347737165032,
+     "Q04": 0.24858419420017644,
+     "Q05": 0.05485875043957332,
+     "Q06": -0.08683982683982684,
+     "Q07": -0.7456447378887917,
+     "Q08": -0.08367514356029532,
+     "Q09": -0.01610362331524593,
+     "Q10": -0.08604518391648316
+    },
+    "median_tool_call_drop": -0.75,
+    "correctness": {
+     "without_kb": 19,
+     "with_kb": 20,
+     "max": 20
+    },
+    "collapses": [],
+    "over_tolerance": [],
+    "excluded": [],
+    "min_drop": 0.2,
+    "tolerance": null
+   },
+   "rows": [
+    {
+     "qid": "Q01",
+     "use_case": "onboarding",
+     "base_grade": 2,
+     "treat_grade": 2,
+     "base_tokens": 24861,
+     "treat_tokens": 25920,
+     "base_tools": 1,
+     "treat_tools": 2,
+     "why": "Both answers name the tokens.css and theme-bridge.css subpath exports and state there is no JavaScript and there are no scripts, citing package.json and README.md with no contradiction of the reference.",
+     "max_turns": []
+    },
+    {
+     "qid": "Q02",
+     "use_case": "job",
+     "base_grade": 2,
+     "treat_grade": 2,
+     "base_tokens": 39928,
+     "treat_tokens": 41619,
+     "base_tools": 2,
+     "treat_tools": 4,
+     "why": "Both answers state the four reference facts (`:root` light default, the `[data-theme=\"dark\"]` selector, unremapped properties keeping their `:root` value, and no `prefers-color-scheme` query), cite file paths, and contain no material error.",
+     "max_turns": []
+    },
+    {
+     "qid": "Q03",
+     "use_case": "prd",
+     "base_grade": 1,
+     "treat_grade": 2,
+     "base_tokens": 38138,
+     "treat_tokens": 39931,
+     "base_tools": 2,
+     "treat_tools": 3,
+     "why": "Both cover Tier 1 primitives, Tier 2 semantics, raw values only in tokens.css and components consuming semantics, with citations; but A also says every new token must have a dark definition, which contradicts the repo's rule that an unremapped token deliberately renders the same in both themes (and contradicts A's own earlier line), so A loses a point for a material error.",
+     "max_turns": []
+    },
+    {
+     "qid": "Q04",
+     "use_case": "onboarding",
+     "base_grade": 2,
+     "treat_grade": 2,
+     "base_tokens": 35139,
+     "treat_tokens": 26404,
+     "base_tools": 2,
+     "treat_tools": 2,
+     "why": "Both give the reference order (Tailwind, tokens, bridge) and say a non-Tailwind consumer imports only tokens.css, with README citations; their extra notes don't contradict the reference.",
+     "max_turns": []
+    },
+    {
+     "qid": "Q05",
+     "use_case": "job",
+     "base_grade": 2,
+     "treat_grade": 2,
+     "base_tokens": 42655,
+     "treat_tokens": 40315,
+     "base_tools": 3,
+     "treat_tools": 3,
+     "why": "Both answers cover all four reference points with file citations: the bridge holds only a subset of color tokens, unbridged tokens are used via direct var() or Tailwind arbitrary utilities, and shadows and fonts are not bridged because of Tailwind namespace collisions.",
+     "max_turns": []
+    },
+    {
+     "qid": "Q06",
+     "use_case": "prd",
+     "base_grade": 2,
+     "treat_grade": 2,
+     "base_tokens": 23100,
+     "treat_tokens": 25106,
+     "base_tools": 1,
+     "treat_tools": 2,
+     "why": "Both answers cite `package.json` and correctly report no runtime or dev dependencies, no scripts, and a CSS-only package with no build step, matching the reference.",
+     "max_turns": []
+    },
+    {
+     "qid": "Q07",
+     "use_case": "job",
+     "base_grade": 2,
+     "treat_grade": 2,
+     "base_tokens": 25142,
+     "treat_tokens": 43889,
+     "base_tools": 2,
+     "treat_tools": 5,
+     "why": "Both answers state there are no runtime roles, no credentials and no HTTP service, say the package exports only the static CSS files, and cite file paths (A cites package.json and README.md; B cites access.md, SKILL.md, package.json and README.md).",
+     "max_turns": []
+    },
+    {
+     "qid": "Q08",
+     "use_case": "prd",
+     "base_grade": 2,
+     "treat_grade": 2,
+     "base_tokens": 24380,
+     "treat_tokens": 26420,
+     "base_tools": 1,
+     "treat_tools": 2,
+     "why": "Both answers cover all four reference facts (consumers bump the Git ref, no automatic upgrade, and pipa-web adoption gated on S21 cutover and legacy retirement) with README/CLAUDE.md citations and no material errors.",
+     "max_turns": []
+    },
+    {
+     "qid": "Q09",
+     "use_case": "onboarding",
+     "base_grade": 2,
+     "treat_grade": 2,
+     "base_tokens": 22852,
+     "treat_tokens": 23220,
+     "base_tools": 1,
+     "treat_tools": 1,
+     "why": "Both answers match all four reference facts (0.1.0, UNLICENSED, private true, style tokens.css) and cite package.json with line numbers.",
+     "max_turns": []
+    },
+    {
+     "qid": "Q10",
+     "use_case": "job",
+     "base_grade": 2,
+     "treat_grade": 2,
+     "base_tokens": 36783,
+     "treat_tokens": 39948,
+     "base_tools": 3,
+     "treat_tools": 4,
+     "why": "Both answers cite tokens.css and theme-bridge.css and state that ink and tint are remapped in dark, that the border inherits its root value, and that no status components are exported; B's conclusion on components is more hedged but still correct.",
+     "max_turns": []
+    }
+   ],
+   "totals": {
+    "with_kb": {
+     "input": 50,
+     "output": 7440,
+     "cache_5m": 0,
+     "cache_1h": 79952,
+     "cache_read": 245330
+    },
+    "without_kb": {
+     "input": 50,
+     "output": 6471,
+     "cache_5m": 0,
+     "cache_1h": 70072,
+     "cache_read": 236385
+    }
+   },
+   "costs_usd": {
+    "with_kb": 0.443374,
+    "without_kb": 0.392375
+   }
+  },
+  "codex": {
+   "engine": "codex",
+   "model": "codex default",
+   "verdict": {
+    "verdict": "FAIL",
+    "rules": {
+     "a_median_token_drop": false,
+     "b_correctness_no_worse": true,
+     "c_no_collapse": true,
+     "d_per_question_tolerance": true
+    },
+    "median_token_drop": -0.07825617500965834,
+    "per_question_drops": {
+     "Q01": -0.6509381796733882,
+     "Q02": 0.017338885091044684,
+     "Q03": -0.092067813389432,
+     "Q04": -0.6610080504025201,
+     "Q05": -0.06444453662988468,
+     "Q06": -0.6332770910092628,
+     "Q07": 0.27819862809424395,
+     "Q08": -0.6566081379455367,
+     "Q09": -0.04160639250533857,
+     "Q10": -0.014162924430536647
+    },
+    "median_tool_call_drop": 0.0,
+    "correctness": {
+     "without_kb": 20,
+     "with_kb": 20,
+     "max": 20
+    },
+    "collapses": [],
+    "over_tolerance": [],
+    "excluded": [],
+    "min_drop": 0.2,
+    "tolerance": null
+   },
+   "rows": [
+    {
+     "qid": "Q01",
+     "use_case": "onboarding",
+     "base_grade": 2,
+     "treat_grade": 2,
+     "base_tokens": 27127,
+     "treat_tokens": 44785,
+     "base_tools": 1,
+     "treat_tools": 2,
+     "why": "Both answers name the tokens.css and theme-bridge.css subpath exports and state there is no JavaScript and no build scripts, citing package.json and README.md.",
+     "max_turns": []
+    },
+    {
+     "qid": "Q02",
+     "use_case": "job",
+     "base_grade": 2,
+     "treat_grade": 2,
+     "base_tokens": 48273,
+     "treat_tokens": 47436,
+     "base_tools": 2,
+     "treat_tools": 2,
+     "why": "Both answers cover all four reference facts (light default on `:root`, the `data-theme=\"dark\"` selector, inheritance when there is no override, no `prefers-color-scheme` query), cite files, and make no material error.",
+     "max_turns": []
+    },
+    {
+     "qid": "Q03",
+     "use_case": "prd",
+     "base_grade": 2,
+     "treat_grade": 2,
+     "base_tokens": 48486,
+     "treat_tokens": 52950,
+     "base_tools": 2,
+     "treat_tools": 2,
+     "why": "Both answers state that Tier 1 is primitives and Tier 2 is semantics, that raw colors live only in tokens.css, and that components consume semantic tokens, all with file citations and no material errors.",
+     "max_turns": []
+    },
+    {
+     "qid": "Q04",
+     "use_case": "onboarding",
+     "base_grade": 2,
+     "treat_grade": 2,
+     "base_tokens": 28570,
+     "treat_tokens": 47455,
+     "base_tools": 1,
+     "treat_tools": 2,
+     "why": "Both give the correct Tailwind \u2192 tokens \u2192 bridge order and tokens-only for non-Tailwind consumers, with README.md citations.",
+     "max_turns": []
+    },
+    {
+     "qid": "Q05",
+     "use_case": "job",
+     "base_grade": 2,
+     "treat_grade": 2,
+     "base_tokens": 48212,
+     "treat_tokens": 51319,
+     "base_tools": 2,
+     "treat_tools": 2,
+     "why": "Both say the bridge covers only a subset of colors, give direct var() and arbitrary-utility consumption for unbridged colors, explain why shadows and fonts are not aliased, and cite README.md and theme-bridge.css; B's claim about the opening comment is extra and does not contradict the reference.",
+     "max_turns": []
+    },
+    {
+     "qid": "Q06",
+     "use_case": "prd",
+     "base_grade": 2,
+     "treat_grade": 2,
+     "base_tokens": 29041,
+     "treat_tokens": 47432,
+     "base_tools": 1,
+     "treat_tools": 2,
+     "why": "Both answers state no runtime dependencies, no dev dependencies, no scripts, and a CSS-only package with no build step, and both cite package.json.",
+     "max_turns": []
+    },
+    {
+     "qid": "Q07",
+     "use_case": "job",
+     "base_grade": 2,
+     "treat_grade": 2,
+     "base_tokens": 67060,
+     "treat_tokens": 48404,
+     "base_tools": 3,
+     "treat_tools": 2,
+     "why": "Both state no runtime roles, credentials, HTTP services or protected surfaces, identify the package as static CSS exports, and cite file paths such as package.json; B's extra external access-control context does not contradict the reference.",
+     "max_turns": []
+    },
+    {
+     "qid": "Q08",
+     "use_case": "prd",
+     "base_grade": 2,
+     "treat_grade": 2,
+     "base_tokens": 28533,
+     "treat_tokens": 47268,
+     "base_tools": 1,
+     "treat_tools": 2,
+     "why": "Both state consumers must explicitly bump the Git ref (no automatic upgrade) and that pipa-web adoption waits on the S21 cutover and legacy retirement, with README.md citations.",
+     "max_turns": []
+    },
+    {
+     "qid": "Q09",
+     "use_case": "onboarding",
+     "base_grade": 2,
+     "treat_grade": 2,
+     "base_tokens": 29034,
+     "treat_tokens": 30242,
+     "base_tools": 1,
+     "treat_tools": 1,
+     "why": "Both answers match all four reference facts (0.1.0, UNLICENSED, private true, tokens.css) and cite package.json line numbers.",
+     "max_turns": []
+    },
+    {
+     "qid": "Q10",
+     "use_case": "job",
+     "base_grade": 2,
+     "treat_grade": 2,
+     "base_tokens": 49213,
+     "treat_tokens": 49910,
+     "base_tools": 2,
+     "treat_tools": 2,
+     "why": "Both answers cite file paths and correctly state that positive ink remaps in dark, positive border inherits the root value, and no status components are exported; both omit the tint remap, which is minor because the question asks only about ink and border.",
+     "max_turns": []
+    }
+   ],
+   "totals": {
+    "with_kb": {
+     "input": 67945,
+     "output": 3608,
+     "cache_5m": 0,
+     "cache_1h": 0,
+     "cache_read": 395648
+    },
+    "without_kb": {
+     "input": 62117,
+     "output": 2616,
+     "cache_5m": 0,
+     "cache_1h": 0,
+     "cache_read": 338816
+    }
+   },
+   "costs_usd": {
+    "with_kb": null,
+    "without_kb": null
+   }
+  }
+ },
+ "rates_date": "2026-10-06",
+ "meta": {
+  "baseline_commit": "a3ef89492a7cb1afad269ae5e202e0130741b5a3",
+  "baseline_ref": "a3ef894",
+  "codex_model": null,
+  "commit": "92c8bde2a302e6d2bc5f82d30feb03d571ea0508",
+  "engines": [
+   "claude"
+  ],
+  "isolate": false,
+  "judge_model": "claude-opus-5-5",
+  "kb_name": "pipa-design-system-kb",
+  "kb_rel": ".claude/skills/pipa-design-system-kb",
+  "max_turns": 25,
+  "model": "claude-sonnet-5-5",
+  "prepared": "2026-12-06T22:25:24+00:00",
+  "prompt": "Answer this question about the repository in the current directory. Use the tools and skills available to you, stay inside this directory, and cite file paths with line numbers where you can. Answer concisely.\n\nQuestion: {question}",
+  "question_count": 10,
+  "questions": "/Users/openclaw/development/pipa-design-system-epic/.claude/skills/pipa-design-system-kb/evals/questions.json",
+  "references_sha256": "477070078dbd08bd0bf76957d864a7c78302d6406035aadfa710b5fb47d36aa0",
+  "repo": "/Users/openclaw/development/pipa-design-system-epic",
+  "sealed": true,
+  "strip_all_links": true,
+  "tool": "kb-token-eval",
+  "tools": [
+   "Bash",
+   "Read",
+   "Grep",
+   "Glob",
+   "Skill"
+  ]
+ },
+ "reported": "2026-12-06T22:27:58+00:00",
+ "provenance": {
+  "claude": "claude/results.json",
+  "codex": "codex/results.json",
+  "note": "Combined for changed-eval baseline discovery. Per-engine reports preserve the original metadata and measurements."
+ }
+}
