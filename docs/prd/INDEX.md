@@ -4,12 +4,12 @@
 
 | PRD | Status | Active phase | Last update |
 |---|---|---|---|
-| [pipa-design-system knowledge base](2026-12-05-pipa-design-system-kb.md) | In Progress | Phase 1 — documentation and evaluation | 2026-12-05 |
 
 ## Completed
 
 | PRD | Shipped | Summary |
 |---|---|---|
+| [pipa-design-system knowledge base](completed/2026-12-05-pipa-design-system-kb.md) | 2026-12-06 | KB and contract checks complete with honest graded evaluation FAIL; review and merge are post-completion rollout. |
 
 ## Archived
 

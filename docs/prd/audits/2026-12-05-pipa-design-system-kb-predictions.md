@@ -1,12 +1,12 @@
 ---
-prd: docs/prd/2026-12-05-pipa-design-system-kb.md
+prd: docs/prd/completed/2026-12-05-pipa-design-system-kb.md
 open_questions: docs/prd/audits/2026-12-05-pipa-design-system-kb-open-questions.md
 predicted: 2026-12-05
 ---
 
 # Predictions — pipa-design-system knowledge base
 
-PRD: [knowledge base](../2026-12-05-pipa-design-system-kb.md).
+PRD: [knowledge base](../completed/2026-12-05-pipa-design-system-kb.md).
 Questions: [audit](2026-12-05-pipa-design-system-kb-open-questions.md).
 Researcher: independent read-only `prd_research`; no file edits or external posts.
 

@@ -1,10 +1,11 @@
-# [IN PROGRESS] PRD: pipa-design-system knowledge base
+# [COMPLETE] PRD: pipa-design-system knowledge base
 
-**Status:** In Progress
-**Active phase:** Phase 1 — documentation and evaluation
-**Last transition:** 2026-12-05 (Execution started under auto preflight)
+**Status:** Complete
+**Active phase:** — (shipped)
+**Shipped:** 2026-12-06
+**Last transition:** 2026-12-06 (Completed and archived)
 **Ticket:** Sapien-Technologies/pipa-design-system#2
-**Audit:** [Open questions](audits/2026-12-05-pipa-design-system-kb-open-questions.md)
+**Audit:** [Open questions](../audits/2026-12-05-pipa-design-system-kb-open-questions.md)
 
 ## Problem
 The supplied checkout has no repo-owned KB. Issue #2 requests discovery before dependent token work; the dispatch explicitly requests a repo-owned bootstrap. An older Skills KB and open PR #4 overlap this work but do not land repository-owned references here.

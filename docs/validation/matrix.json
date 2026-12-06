@@ -17,7 +17,7 @@
     {
       "id": "knowledge",
       "label": "Knowledge and package contract",
-      "source": "docs/prd/2026-12-05-pipa-design-system-kb.md",
+      "source": "docs/prd/completed/2026-12-05-pipa-design-system-kb.md",
       "paths": [
         ".claude/skills/pipa-design-system-kb/**",
         "README.md",
@@ -52,7 +52,7 @@
   "inventory": {
     "sources": [
       {
-        "path": "docs/prd/2026-12-05-pipa-design-system-kb.md",
+        "path": "docs/prd/completed/2026-12-05-pipa-design-system-kb.md",
         "heading": "Acceptance",
         "area": "knowledge"
       }
@@ -75,12 +75,12 @@
       "expect": [
         "Tiers, explicit dark selector, inherited aliases and subset bridge are accurate"
       ],
-      "source": "docs/prd/2026-12-05-pipa-design-system-kb.md \u203a FR001",
+      "source": "docs/prd/completed/2026-12-05-pipa-design-system-kb.md \u203a FR001",
       "covers": [
         "2026-12-05-pipa-design-system-kb:fr001"
       ],
       "origin": {
-        "prd": "docs/prd/2026-12-05-pipa-design-system-kb.md"
+        "prd": "docs/prd/completed/2026-12-05-pipa-design-system-kb.md"
       },
       "tests": [
         "tests/test_kb_contract.py \u203a test_theme_claims_against_css"
@@ -103,13 +103,13 @@
         "No lint errors or undocumented runtime dependencies/endpoints",
         "No invented components, environment or deployment proof; measured evaluation result retained"
       ],
-      "source": "docs/prd/2026-12-05-pipa-design-system-kb.md \u203a FR002, FR004",
+      "source": "docs/prd/completed/2026-12-05-pipa-design-system-kb.md \u203a FR002, FR004",
       "covers": [
         "2026-12-05-pipa-design-system-kb:fr002",
         "2026-12-05-pipa-design-system-kb:fr004"
       ],
       "origin": {
-        "prd": "docs/prd/2026-12-05-pipa-design-system-kb.md"
+        "prd": "docs/prd/completed/2026-12-05-pipa-design-system-kb.md"
       },
       "tests": [
         "tests/test_kb_contract.py \u203a test_standing_pages_and_measured_evaluation"
@@ -133,12 +133,12 @@
         "README remains consumption authority and pipa-web hold remains explicit",
         "Skills and PR #4 are untouched"
       ],
-      "source": "docs/prd/2026-12-05-pipa-design-system-kb.md \u203a FR003",
+      "source": "docs/prd/completed/2026-12-05-pipa-design-system-kb.md \u203a FR003",
       "covers": [
         "2026-12-05-pipa-design-system-kb:fr003"
       ],
       "origin": {
-        "prd": "docs/prd/2026-12-05-pipa-design-system-kb.md"
+        "prd": "docs/prd/completed/2026-12-05-pipa-design-system-kb.md"
       },
       "tests": [
         "tests/test_kb_contract.py \u203a test_entry_links_and_unchanged_package"
