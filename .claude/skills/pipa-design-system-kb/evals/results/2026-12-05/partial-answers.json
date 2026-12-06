@@ -1,0 +1,543 @@
+{
+  "verdict": "INCOMPLETE",
+  "reason": "production Claude capacity refused at 95% until 2026-12-07T17:00:00Z",
+  "evaluated_sha": "84b5f9d",
+  "engines": {
+    "claude": {
+      "Q01-with_kb": {
+        "tokens": 38174,
+        "tokens_by_kind": {
+          "input": 6,
+          "output": 886,
+          "cache_5m": 0,
+          "cache_1h": 8710,
+          "cache_read": 28572
+        },
+        "tokens_by_message": 37823,
+        "tool_calls": 2,
+        "answer": "It exports **only two CSS files**. There are no JavaScript components and no build scripts.\n\n**Exports** (`package.json:8-16`):\n- `./tokens.css` holds the two-tier token system: Tier-1 raw values and Tier-2 semantic tokens. The light palette sits on `:root`, and a dark remap turns on through `[data-theme=\"dark\"]`. It is also the package's `\"style\"` entry (`package.json:16`).\n- `./theme-bridge.css` is the Tailwind v4 `@theme inline` bridge. It turns the commonly used Tier-2 color tokens into utilities like `bg-surface-card` (`README.md:7-10`).\n\n**No JS, components or build step:**\n- `package.json` has no `scripts`, `main`/`module` entry or dependencies, and its `files` list holds only the two CSS files.\n- The README says outright: \"Two files, no build step\" (`README.md:3`).\n- The knowledge base confirms there is no Button, StatusChip, SentimentBadge or theme controller. There are no dialogs, drawers, toasts, menus or motion values either (`.claude/skills/pipa-design-system-kb/references/components.md:3,13,18`).\n- Keeping the package CSS-only is a recorded decision (`.claude/skills/pipa-design-system-kb/decisions/0001-css-package-boundary.md:16-17`). Consuming apps build the components, load fonts, process the bridge and handle theme switching (setting `data-theme`) themselves.",
+        "valid": true,
+        "reason": null,
+        "fatal": null,
+        "max_turns": false,
+        "seconds": 8.3,
+        "attempts": 1
+      },
+      "Q01-without_kb": {
+        "tokens": 24946,
+        "tokens_by_kind": {
+          "input": 4,
+          "output": 664,
+          "cache_5m": 0,
+          "cache_1h": 8027,
+          "cache_read": 16251
+        },
+        "tokens_by_message": 24306,
+        "tool_calls": 1,
+        "answer": "It exports only two CSS files. There are no JavaScript components and no build scripts.\n\n**Exports** (`package.json:8-16`):\n- `\"exports\"` maps two subpaths: `./tokens.css` and `./theme-bridge.css`.\n- `\"files\"` ships only those two files, and `\"style\"` points to `tokens.css`.\n\n**What the two files are** (`README.md:3-8`):\n- `tokens.css` holds the two-tier token system. Light values are on `:root`, and the dark versions switch on with `[data-theme=\"dark\"]`. It is the only place raw color values live.\n- `theme-bridge.css` is the Tailwind v4 `@theme inline` bridge. It turns the common Tier-2 color tokens into utility classes such as `bg-surface-card`. Shadows, fonts and a few token families are left out on purpose.\n\n**No JS and no build:**\n- The README says \"Two files, no build step\" (`README.md:3`).\n- `package.json` has no `scripts`, `main` or `bin` field.\n- The repo contains only those two CSS files plus docs (`README.md`, `AGENTS.md`, `CLAUDE.md`, `docs/`).\n- Theme switching is left to each consuming app's own JavaScript, for example pipa-web's `ThemeProvider` pattern (`README.md:7`).\n- The package is installed as a git dependency, not from a registry, and pulled in with CSS `@import` (`README.md:12-33`).",
+        "valid": true,
+        "reason": null,
+        "fatal": null,
+        "max_turns": false,
+        "seconds": 5.8,
+        "attempts": 1
+      },
+      "Q02-with_kb": {
+        "tokens": 68240,
+        "tokens_by_kind": {
+          "input": 12,
+          "output": 1134,
+          "cache_5m": 0,
+          "cache_1h": 8176,
+          "cache_read": 58918
+        },
+        "tokens_by_message": 67801,
+        "tool_calls": 5,
+        "answer": "**How themes turn on**\n\n- **Light is the default.** The full set of light values sits on `:root` (`tokens.css:20`). Nothing has to be set for light mode.\n- **Dark only turns on through an attribute.** The `[data-theme=\"dark\"]` block (`tokens.css:344`) overrides some of the Tier-2 semantic tokens, not all of them (`tokens.css:12-13`).\n- **The OS setting is ignored.** The file has no `prefers-color-scheme` media query (`README.md:9`; this was flagged in `docs/reviews/2026-08-30-pr1-pipa-atlas-operations-hub.md:17`).\n- **The consuming app does the switching.** It must set `data-theme` on the root element, for example from a theme controller that reads the system preference in JavaScript and avoids a flash of the wrong theme. Or it can ship light-only. Removing the attribute brings back the light values.\n- **The Tailwind bridge follows automatically.** It maps `--color-*` to `var(--token)` and resolves at use time, so Tailwind utilities pick up `[data-theme]` switching the same way direct `var()` references do (`theme-bridge.css:6`).\n\n**A property with no dark override**\n\nIt keeps its `:root` value, so it looks the same in both themes. This is deliberate (CLAUDE.md, \"Hard rules\"). For example, `--ink-on-brand: #FFFFFF` (`tokens.css:100`) and `--page-bg-dark` (`tokens.css:182`) stay fixed on purpose.\n\nOne catch: if that property is an alias like `var(--other)` and the token it points to does have a dark override, its final value still changes in dark mode (`.claude/skills/pipa-design-system-kb/references/tokens-and-themes.md:23-28`).\n\nSo every new token needs a decision about whether it gets a dark override. The dark block is not meant to be a complete second palette.",
+        "valid": true,
+        "reason": null,
+        "fatal": null,
+        "max_turns": false,
+        "seconds": 10.6,
+        "attempts": 1
+      },
+      "Q02-without_kb": {
+        "tokens": 43083,
+        "tokens_by_kind": {
+          "input": 6,
+          "output": 1241,
+          "cache_5m": 0,
+          "cache_1h": 8902,
+          "cache_read": 32934
+        },
+        "tokens_by_message": 41879,
+        "tool_calls": 3,
+        "answer": "**Activation**\n- **Light is the default.** The full light palette (Tier-1 raw ramps and Tier-2 semantic tokens) is declared on `:root` (`tokens.css:5-13`, `tokens.css:20`). No attribute or class is needed for light mode.\n- **Dark turns on when `data-theme=\"dark\"` is set on the root element.** The `[data-theme=\"dark\"] { \u2026 }` block at `tokens.css:344` then takes over. It only reassigns Tier-2 semantic tokens (`tokens.css:338-343`), so component code never changes when the theme does.\n- **The package has no `prefers-color-scheme` media query.** Each consuming app decides the theme: it either sets `data-theme` from a theme controller (pipa-web's `ThemeProvider` reads the system preference in JS and avoids a flash on load) or ships light-only (`README.md:7`).\n- **Tailwind utilities follow the switch.** `theme-bridge.css` maps them with `@theme inline`, so each utility outputs `var(--token)` where it's used (`README.md:8`).\n\n**A property without a dark override**\nThe dark block only overrides custom properties; it doesn't redefine everything. A token it doesn't mention keeps its `:root` value, so it looks the same in both themes. That is intentional, and CLAUDE.md calls it \"the production semantics.\" Some examples:\n- `--page-bg-dark` and the `--btn-dark-*` / `--dark-*` families are \"always-dark\" grounds that stay dark whichever theme is active (`tokens.css:170-209`, `tokens.css:297-334`).\n- Tier-1 `--pipa-*` ramps are never remapped.\n\nThe README's contribution rule says every new token must be considered for both themes, and that a token defined for only one theme \"is a bug\" (`README.md:41`). In practice, a missing override means the token keeps its light value in dark mode. That's fine when intended, but it's a bug if someone simply forgot it.",
+        "valid": true,
+        "reason": null,
+        "fatal": null,
+        "max_turns": false,
+        "seconds": 10.5,
+        "attempts": 1
+      },
+      "Q03-with_kb": {
+        "tokens": 56048,
+        "tokens_by_kind": {
+          "input": 10,
+          "output": 1343,
+          "cache_5m": 0,
+          "cache_1h": 9012,
+          "cache_read": 45683
+        },
+        "tokens_by_message": 54758,
+        "tool_calls": 4,
+        "answer": "**Two tiers, both defined in `tokens.css`:**\n\n- **Tier 1 (`--pipa-*`)** holds the raw palette ramps, the plain color facts (`tokens.css:6-7`, block at `tokens.css:41`). Components should never use these directly. They reach components only through a Tier-2 token, which may alias a Tier-1 ramp.\n- **Tier 2** holds the semantic tokens that components actually use: `--surface-*`, `--ink-*`, `--border-*`, `--fill-*`, `--status-*`, `--shadow-*` and so on (`tokens.css:8-13`, block at `tokens.css:80`). The light values on `:root` are the default. Not every Tier-2 value is a plain color: some are gradients and some are shadow lists (`.claude/skills/pipa-design-system-kb/references/tokens-and-themes.md:8-11`).\n- **Dark theme:** `[data-theme=\"dark\"]` remaps only Tier 2, and only some of those tokens (`tokens.css:338-345`). There's no `prefers-color-scheme` query; the consuming app sets the attribute. A token with no dark override keeps its root value in both themes. That is deliberate for tokens like `--ink-on-brand` and `--page-bg-dark` (`tokens-and-themes.md:23-28`).\n\n**Where things go:**\n\n- **Raw color values** go only in `tokens.css`. Its header calls it \"THE ONLY FILE where raw color values may exist\" (`tokens.css:2-3`, `README.md:9`, `CLAUDE.md`).\n- **Component-facing values** are the Tier-2 semantic tokens. Components use them as `var(--token)` or through Tailwind utilities.\n- **`theme-bridge.css`** maps Tier-2 color tokens to Tailwind utility names with `--color-<name>: var(--<name>)` inside `@theme inline`. This gives utilities like `bg-surface-card` and `text-ink-strong` that follow theme switching (`theme-bridge.css:1-14`).\n  - A new Tier-2 color token needs a line here to get a named utility (`theme-bridge.css:10-11`, `README.md:42`).\n  - Without that line, consumers use `bg-(--token)`. Some families are already unbridged, such as `--overlay-*`, `--hero-*`, `--dark-*` and `--btn-dark-*`.\n  - Shadows and fonts are deliberately left out of the bridge. Use them as `var(--shadow-card)` or `shadow-(--shadow-card)` (`README.md:10`).",
+        "valid": true,
+        "reason": null,
+        "fatal": null,
+        "max_turns": false,
+        "seconds": 11.0,
+        "attempts": 1
+      },
+      "Q03-without_kb": {
+        "tokens": 56257,
+        "tokens_by_kind": {
+          "input": 8,
+          "output": 1378,
+          "cache_5m": 0,
+          "cache_1h": 8924,
+          "cache_read": 45947
+        },
+        "tokens_by_message": 54931,
+        "tool_calls": 3,
+        "answer": "The repo uses two tiers of tokens, and they live in two files.\n\n**Tier 1: raw palette (`--pipa-*`)**\n- These are the ramps that hold the actual color values. Components must not reference them directly. A Tier-2 token can alias one (`tokens.css:6-7`).\n- They are listed under \"Tier 1 \u2014 Primitive tokens\" (`tokens.css:41`), plus the additions at `tokens.css:26`.\n\n**Tier 2: semantic tokens (`--surface-*`, `--ink-*`, `--border-*`, `--fill-*`, `--status-*`, `--shadow-*`, \u2026)**\n- These are what components use (`tokens.css:8-9`, `tokens.css:80`).\n- The light values on `:root` are the defaults (`tokens.css:9-12`).\n- The dark theme, `[data-theme=\"dark\"]`, remaps Tier 2 only, so component code never changes for theming (`tokens.css:12-13`, `tokens.css:337-345`). There is no `prefers-color-scheme` query; the consuming app sets `data-theme` (`README.md:7`).\n- Every new token has to be defined for both light and dark. A token defined for only one theme is a bug (`README.md:41`).\n\n**Where values live**\n- **Raw colors go only in `tokens.css`** (`tokens.css:2-3`, `README.md:7`). Consumers never hardcode colors; if a token is missing, they ask for it to be added in this repo (`README.md:39-40`).\n- **What components use** is Tier-2 tokens, either as `var(--token)` or through `theme-bridge.css`. That file's Tailwind v4 `@theme inline` bridge turns them into named utilities such as `bg-surface-card` and `text-ink-strong`, which emit `var(--\u2026)` so they follow theme switching (`theme-bridge.css:1-11`, `README.md:8`).\n  - A new Tier-2 color token needs a bridge line to get a named utility. Without one, consumers use `bg-(--token)` (`theme-bridge.css:10-11`, `README.md:40`).\n  - Shadows and fonts are deliberately not bridged; use them as `var(--shadow-card)` or `shadow-(--shadow-card)` (`theme-bridge.css:6-9`).\n  - The bridge header says it exposes \"every\" Tier-2 color token (`theme-bridge.css:3`). That's not accurate: the README says the `--overlay-*`, `--hero-*`, `--dark-*` and `--btn-dark-*` families are not bridged (`README.md:8`).",
+        "valid": true,
+        "reason": null,
+        "fatal": null,
+        "max_turns": false,
+        "seconds": 10.7,
+        "attempts": 1
+      },
+      "Q04-with_kb": {
+        "tokens": 36388,
+        "tokens_by_kind": {
+          "input": 6,
+          "output": 588,
+          "cache_5m": 0,
+          "cache_1h": 5922,
+          "cache_read": 29872
+        },
+        "tokens_by_message": 36213,
+        "tool_calls": 2,
+        "answer": "**Tailwind v4 consumers:** import Tailwind first, then the tokens, then the bridge (`README.md:28-35`):\n\n```css\n/* app/globals.css */\n@import 'tailwindcss';\n@import 'pipa-design-system/tokens.css';\n@import 'pipa-design-system/theme-bridge.css';\n```\n\nThe bridge turns the Tier-2 color tokens into Tailwind utilities like `bg-surface-card`. Each utility outputs `var(--\u2026)`, which is why `tokens.css` has to come before it (`README.md:10`). Some tokens aren't bridged: the `--overlay-*`/`--hero-*` families, shadows and fonts. Use those as `var(--token)` or in the arbitrary form, such as `bg-(--token)` or `shadow-(--shadow-card)`.\n\n**Non-Tailwind consumers:** import only `tokens.css` and use the tokens with `var(--\u2026)` (`README.md:37`). Dark mode only applies when you set `data-theme=\"dark\"` on the root element; the file has no `prefers-color-scheme` query (`README.md:9`).",
+        "valid": true,
+        "reason": null,
+        "fatal": null,
+        "max_turns": false,
+        "seconds": 5.7,
+        "attempts": 1
+      },
+      "Q04-without_kb": {
+        "tokens": 36099,
+        "tokens_by_kind": {
+          "input": 6,
+          "output": 522,
+          "cache_5m": 0,
+          "cache_1h": 5944,
+          "cache_read": 29627
+        },
+        "tokens_by_message": 35894,
+        "tool_calls": 2,
+        "answer": "**Tailwind v4 consumers:** import Tailwind first, then the tokens, then the bridge. The README says the order matters (`README.md:26-33`):\n\n```css\n/* app/globals.css */\n@import 'tailwindcss';\n@import 'pipa-design-system/tokens.css';\n@import 'pipa-design-system/theme-bridge.css';\n```\n\nThe bridge is an `@theme inline` block that turns the common Tier-2 color tokens into utilities like `bg-surface-card` (`README.md:8`).\n\n**Non-Tailwind consumers:** import only `tokens.css` and use the tokens as `var(--\u2026)` (`README.md:35`).\n\nIn both cases the consumer handles theme switching by setting `data-theme=\"dark\"` on the root element. `tokens.css` has no `prefers-color-scheme` query (`README.md:7`).",
+        "valid": true,
+        "reason": null,
+        "fatal": null,
+        "max_turns": false,
+        "seconds": 5.4,
+        "attempts": 1
+      },
+      "Q05-with_kb": {
+        "tokens": 67697,
+        "tokens_by_kind": {
+          "input": 12,
+          "output": 1304,
+          "cache_5m": 0,
+          "cache_1h": 7697,
+          "cache_read": 58684
+        },
+        "tokens_by_message": 66466,
+        "tool_calls": 4,
+        "answer": "No. The bridge does not cover every semantic color, even though its header says it does.\n\n- **The header is wrong.** `theme-bridge.css:3` says it \"Exposes every Tier-2 COLOR token\". In fact the `@theme inline` block (`theme-bridge.css:12` onward) maps only a subset, each as `--color-<name>: var(--<name>)`. `README.md:10` is the authoritative contract and states this plainly: \"Not every color token is bridged (e.g. the `--overlay-*`, `--hero-*`, `--dark-*`, `--btn-dark-*` families)\".\n- **Some families are missing entirely.** For example, `--hero-ink-strong` and the related tokens (`tokens.css:102-109`) and `--btn-dark-primary-bg`/`-ink` (`tokens.css:190-191`) are defined in tokens, but none of those four family names appear in `theme-bridge.css`.\n\nHow to consume each kind:\n\n- **Bridged colors:** use the named utilities, such as `bg-surface-card`, `text-ink-strong` and `border-border-subtle`. They resolve `var(--\u2026)` where they're used, so they follow the `[data-theme=\"dark\"]` switch.\n- **Unbridged colors:** use `var(--token)` in CSS, or Tailwind's arbitrary form `bg-(--token)`, which needs no bridge entry (`README.md:10`, `README.md:42`). The other option is to add a `theme-bridge.css` line so the token gets a named utility, which CLAUDE.md requires for new Tier-2 colors.\n- **Shadows and fonts:** these are deliberately left out of the bridge. Their names fall in Tailwind's own `--shadow-*` and `--font-*` namespaces, so a bridge entry would point at itself (`theme-bridge.css:7-9`). Use `var(--shadow-card)` or `shadow-(--shadow-card)`, and treat fonts the same way. The font tokens only declare font stacks; they don't load any font files.\n- **Gradients:** some bridged surface aliases are gradients, not flat colors. Apply those as a background image rather than assuming they work as `background-color` (KB `references/tokens-and-themes.md:39-40`).",
+        "valid": true,
+        "reason": null,
+        "fatal": null,
+        "max_turns": false,
+        "seconds": 11.7,
+        "attempts": 1
+      },
+      "Q05-without_kb": {
+        "tokens": 48796,
+        "tokens_by_kind": {
+          "input": 6,
+          "output": 1123,
+          "cache_5m": 0,
+          "cache_1h": 11503,
+          "cache_read": 36164
+        },
+        "tokens_by_message": 47702,
+        "tool_calls": 2,
+        "answer": "No, the bridge doesn't cover every semantic color. Its own header comment says it \"Exposes every Tier-2 COLOR token\" (`theme-bridge.css:3`), but that is wrong. The README gives the accurate rule: \"Not every color token is bridged (e.g. the `--overlay-*`, `--hero-*`, `--dark-*`, `--btn-dark-*` families)\" (`README.md:8`). You can confirm the gap in the files:\n- `--overlay-scrim`, `--overlay-light` and `--overlay-dim` (`tokens.css:289-291`, remapped for dark at `426-428`) have no `--color-*` entry in the bridge.\n- The `--hero-*` tokens (`tokens.css:102-109`), `--track-off` (`tokens.css:131`), `--page-bg` (`tokens.css:81`) and the `--btn-dark-*` tokens (`tokens.css:190-197`) are missing too.\n\nThe bridge only covers the commonly used colors, which are listed at `theme-bridge.css:12-86`.\n\n**How to consume each kind of token:**\n- **Unbridged colors:** use `var(--token)` directly, or Tailwind's arbitrary form, e.g. `bg-(--overlay-scrim)`. The arbitrary form needs no bridge line (`README.md:8`, `README.md:40`; `theme-bridge.css:10-11`). If you want a named utility like `bg-overlay-scrim`, add a `--color-\u2026: var(--\u2026)` line to `theme-bridge.css` (per `CLAUDE.md`).\n- **Shadows and fonts:** these are left out of the bridge on purpose. Their names already sit in Tailwind's own `--shadow-*` and `--font-*` namespaces, so a bridge entry would refer to itself (`theme-bridge.css:7-9`). Consume them as `var(--shadow-card)` or `shadow-(--shadow-card)` (`README.md:8`). Fonts work the same way, e.g. `var(--font-poppins)` (`tokens.css:22-24`).\n- **Non-Tailwind consumers:** import only `tokens.css` and use `var(--\u2026)` everywhere (`README.md:35`).\n\nAll of these forms resolve `var()` where they're used, so they follow `[data-theme=\"dark\"]` switching.",
+        "valid": true,
+        "reason": null,
+        "fatal": null,
+        "max_turns": false,
+        "seconds": 8.6,
+        "attempts": 1
+      },
+      "Q06-with_kb": {
+        "tokens": 37381,
+        "tokens_by_kind": {
+          "input": 6,
+          "output": 857,
+          "cache_5m": 0,
+          "cache_1h": 6484,
+          "cache_read": 30034
+        },
+        "tokens_by_message": 37070,
+        "tool_calls": 2,
+        "answer": "**None.** `package.json` lists no dependencies and no development tooling at all.\n\n- **Missing fields:** there is no `dependencies`, `devDependencies`, `peerDependencies`, `optionalDependencies`, `scripts` or `engines` field. The whole manifest is `package.json:1-17`. The repo also has no lockfile.\n- **What it does declare** is packaging metadata only:\n  - name `pipa-design-system`, version `0.1.0`, `\"private\": true`, `\"license\": \"UNLICENSED\"` (`package.json:2-6`)\n  - a Git repository `github:Sapien-Technologies/pipa-design-system` (`package.json:7`)\n  - the published files `tokens.css` and `theme-bridge.css` (`package.json:8-11`)\n  - two subpath exports, `./tokens.css` and `./theme-bridge.css` (`package.json:12-15`)\n  - `\"style\": \"tokens.css\"` (`package.json:16`)\n\nThis matches the documented design: it's a pure CSS package with \"no build step\" (`README.md:3`). The KB says so directly: there are no runtime, peer or optional dependencies, and no devDependencies, lockfile, Node engine constraint or scripts (`.claude/skills/pipa-design-system-kb/references/dependencies.md:5-12`). It also notes that the KB's own lint and validation tools live outside the package and aren't dependencies of it. Tailwind (`@import 'tailwindcss'`) is something consuming apps provide; this package doesn't declare it (`README.md:32`).",
+        "valid": true,
+        "reason": null,
+        "fatal": null,
+        "max_turns": false,
+        "seconds": 7.6,
+        "attempts": 1
+      },
+      "Q06-without_kb": {
+        "tokens": 35519,
+        "tokens_by_kind": {
+          "input": 6,
+          "output": 672,
+          "cache_5m": 0,
+          "cache_1h": 5085,
+          "cache_read": 29756
+        },
+        "tokens_by_message": 35220,
+        "tool_calls": 2,
+        "answer": "It declares none. `package.json` has no `dependencies`, `devDependencies`, `peerDependencies` or `scripts`, so the package has no development tooling (no build, lint or test).\n\nWhat the manifest does contain (`package.json:1-17`):\n- **Identity:** `pipa-design-system` v0.1.0, `\"private\": true`, `UNLICENSED`, repo `github:Sapien-Technologies/pipa-design-system` (lines 2\u20137).\n- **Published files:** only `tokens.css` and `theme-bridge.css` (lines 8\u201311).\n- **Exports:** `./tokens.css` and `./theme-bridge.css` (lines 12\u201315).\n- **Style entry:** `\"style\": \"tokens.css\"` (line 16).\n\nThe README confirms this is intended: \"Two files, no build step\" (`README.md:3`). Consumers install it as a git dependency rather than from a registry: `npm install github:Sapien-Technologies/pipa-design-system`, optionally pinned to a commit or tag (`README.md:12-21`).",
+        "valid": true,
+        "reason": null,
+        "fatal": null,
+        "max_turns": false,
+        "seconds": 6.5,
+        "attempts": 1
+      },
+      "Q07-with_kb": {
+        "tokens": 39059,
+        "tokens_by_kind": {
+          "input": 8,
+          "output": 725,
+          "cache_5m": 0,
+          "cache_1h": 6669,
+          "cache_read": 31657
+        },
+        "tokens_by_message": 38371,
+        "tool_calls": 3,
+        "answer": "**None.** This package has no runtime roles, credentials, HTTP services or protected surfaces. It only ships two static CSS files.\n\n- **What it ships:** `package.json:9-16` lists only `tokens.css` and `theme-bridge.css` under `files` and `exports`. There are no `scripts`, no dependencies and no server entry point. The repo contains only those two CSS files plus docs and the knowledge base.\n- **Roles:** There is no runtime authentication or authorization (`.claude/skills/pipa-design-system-kb/references/access.md:5-6`). Repository permissions are managed in GitHub, outside this repo. `AGENTS.md` describes review policy, not code that enforces anything.\n- **Credentials / machine identities:** The package declares no credentials or deploy role (`access.md:10-12`). Installing it as a private Git dependency uses whatever GitHub access the consuming machine already has. The pipa-agent App that workspace agents use is managed separately, and this repo doesn't configure its permissions.\n- **Surfaces:** No pages, routes or scheduled jobs are served (`access.md:16-17`). The CSS exports are package import paths, not HTTP endpoints. The knowledge base summary says the same: no HTTP services, ports, credentials, databases or scheduled jobs (`SKILL.md`, \"Key identifiers\").",
+        "valid": true,
+        "reason": null,
+        "fatal": null,
+        "max_turns": false,
+        "seconds": 7.5,
+        "attempts": 1
+      },
+      "Q07-without_kb": {
+        "tokens": 53747,
+        "tokens_by_kind": {
+          "input": 8,
+          "output": 1033,
+          "cache_5m": 0,
+          "cache_1h": 8172,
+          "cache_read": 44534
+        },
+        "tokens_by_message": 53292,
+        "tool_calls": 3,
+        "answer": "**It implements none of these.** This is a static CSS token package. It has no runtime roles, no credentials, no HTTP services and no protected surfaces.\n\n- **What it ships:** `package.json` exports and publishes only `tokens.css` and `theme-bridge.css`. It has no scripts, no dependencies and no entry point (`package.json:8-15`). `docs/PROJECT.md:4` says \"Framework: none (plain CSS package, git-dep installable)\" and the README describes it as \"Two files, no build step\" (`README.md:3`).\n- **`tokens.css`:** CSS custom properties: a light palette on `:root` and a dark remap under `[data-theme=\"dark\"]` (`tokens.css:344`).\n- **`theme-bridge.css`:** a Tailwind v4 `@theme inline` block that maps tokens to utility classes (`theme-bridge.css:12`).\n- **No network or auth code:** neither CSS file contains a `url(`, `@import` or `http(s):` reference. No file has auth, secret or API logic.\n- **Access and distribution:** the package is installed as a git dependency from `github:Sapien-Technologies/pipa-design-system` (`README.md:12-22`). Access to it depends on GitHub repo permissions, not on anything the package implements. `\"private\": true` (`package.json:4`) only stops it being published to npm.\n- **The only \"runtime\" behaviour:** theme switching through the `data-theme` attribute. The consuming app owns that switching (`README.md:7`).\n\nThe words \"role\" and \"token\" in the repo mean design tokens (colours, shadows, fonts), not security concepts.",
+        "valid": true,
+        "reason": null,
+        "fatal": null,
+        "max_turns": false,
+        "seconds": 10.4,
+        "attempts": 1
+      },
+      "Q08-with_kb": {
+        "tokens": 43016,
+        "tokens_by_kind": {
+          "input": 6,
+          "output": 937,
+          "cache_5m": 0,
+          "cache_1h": 8653,
+          "cache_read": 33420
+        },
+        "tokens_by_message": 42114,
+        "tool_calls": 3,
+        "answer": "**No, consumers don't update automatically.** Changes land in this repo first, and each consumer picks them up only when it bumps its own pinned git ref (`README.md:42`). Merging a change here doesn't update pinned consumers, and nothing is published to npm (`.claude/skills/pipa-design-system-kb/references/release.md:12-14`). The version text doesn't trigger any automatic upgrade either (`.claude/skills/pipa-design-system-kb/decisions/0001-css-package-boundary.md:17-22`). For example, atlas-web is pinned at `5698ee6` (`.claude/skills/pipa-design-system-kb/references/connections.md:15`).\n\n**pipa-web adoption is on hold.** pipa-web keeps its local copies (`styles/tokens.css`, `app/globals.css`) until the S21 AWS cutover and legacy retirement are complete. Its token gates, inline-style ratchet and check scripts all point at those local paths, and the repo has to stay stable through the cutover QA gate.\n- Until then, any change made here that pipa-web also needs has to be copied into pipa-web by hand. The README expects this to be rare.\n- After S21, pipa-web adopts this package as a standalone chore and deletes its local copies.\n- Don't wire this package into pipa-web before then (`README.md:45-47`; also `CLAUDE.md` and `.claude/skills/pipa-design-system-kb/decisions/0002-theme-and-adoption-contract.md:18`).",
+        "valid": true,
+        "reason": null,
+        "fatal": null,
+        "max_turns": false,
+        "seconds": 7.4,
+        "attempts": 1
+      },
+      "Q08-without_kb": {
+        "tokens": 36845,
+        "tokens_by_kind": {
+          "input": 6,
+          "output": 590,
+          "cache_5m": 0,
+          "cache_1h": 5609,
+          "cache_read": 30640
+        },
+        "tokens_by_message": 36661,
+        "tool_calls": 2,
+        "answer": "**Do consumers update automatically? No.**\n- The package is installed as a git dependency, not from a registry. Consumers are told to pin a commit or tag (`README.md:12-22`).\n- Changes are made in this repo first. Each consumer picks them up only when it bumps the git ref (`README.md:40`).\n- The current consumer is `pipa-atlas`. `pipa-app-official` and future pipa surfaces are planned (`README.md:47`).\n\n**What restriction applies to pipa-web? It must not adopt this package before the S21 cutover is complete** (`README.md:43-45`, `CLAUDE.md`).\n- Until then, pipa-web stays on its own copies of the token files (`styles/tokens.css` and `app/globals.css`). Its token gates, inline-style ratchet and check scripts point at those local paths, and the repo has to stay stable through the cutover QA gate.\n- In the meantime, any change made here that pipa-web also needs has to be copied into pipa-web by hand. The README expects this to be rare.\n- After S21, pipa-web will adopt the package as a separate chore and delete its local copies.",
+        "valid": true,
+        "reason": null,
+        "fatal": null,
+        "max_turns": false,
+        "seconds": 5.8,
+        "attempts": 1
+      },
+      "Q09-with_kb": {
+        "tokens": 23088,
+        "tokens_by_kind": {
+          "input": 4,
+          "output": 216,
+          "cache_5m": 0,
+          "cache_1h": 4555,
+          "cache_read": 18313
+        },
+        "tokens_by_message": 23051,
+        "tool_calls": 1,
+        "answer": "All four are declared in `package.json`:\n\n- **Version:** `0.1.0` (`package.json:3`)\n- **License:** `UNLICENSED` (`package.json:6`)\n- **Privacy:** `\"private\": true` (`package.json:4`), so npm won't publish it.\n- **Default stylesheet:** `\"style\": \"tokens.css\"` (`package.json:16`). The package also exports `./tokens.css` and `./theme-bridge.css` (`package.json:12-15`).",
+        "valid": true,
+        "reason": null,
+        "fatal": null,
+        "max_turns": false,
+        "seconds": 2.7,
+        "attempts": 1
+      },
+      "Q09-without_kb": {
+        "tokens": 22864,
+        "tokens_by_kind": {
+          "input": 4,
+          "output": 236,
+          "cache_5m": 0,
+          "cache_1h": 4446,
+          "cache_read": 18178
+        },
+        "tokens_by_message": 22801,
+        "tool_calls": 1,
+        "answer": "All four are declared in `package.json`:\n\n- **Version:** `0.1.0` (`package.json:3`)\n- **Privacy:** `\"private\": true` (`package.json:4`)\n- **License:** `UNLICENSED` (`package.json:6`)\n- **Default stylesheet:** `\"style\": \"tokens.css\"` (`package.json:16`)\n\nThe package exports and publishes only `tokens.css` and `theme-bridge.css` (`package.json:8-15`).",
+        "valid": true,
+        "reason": null,
+        "fatal": null,
+        "max_turns": false,
+        "seconds": 3.5,
+        "attempts": 1
+      },
+      "Q10-with_kb": {
+        "tokens": 54337,
+        "tokens_by_kind": {
+          "input": 8,
+          "output": 1054,
+          "cache_5m": 0,
+          "cache_1h": 8293,
+          "cache_read": 44982
+        },
+        "tokens_by_message": 53946,
+        "tool_calls": 3,
+        "answer": "**How they behave:**\n- **Ink is remapped.** In `:root` it is `--status-positive-ink: #15803D` (`tokens.css:138`), a darker green for readable text on the tint. In `[data-theme=\"dark\"]` (block starts at `tokens.css:344`) it becomes a brighter `#4ADE80` (`tokens.css:405`).\n- **Border is not remapped.** `--status-positive-border: rgba(34, 197, 94, 0.30)` is declared only in `:root` (`tokens.css:137`). The dark block has no override for it, so it keeps the same value in both themes. The dark block only changes the tint (0.12 \u2192 0.16 alpha, `tokens.css:404`) and the ink.\n- This is intended. The KB says \"Status inks brighten in dark while some status borders inherit\", and warns against adding duplicate dark declarations for values that are meant to stay the same (`.claude/skills/pipa-design-system-kb/references/tokens-and-themes.md:25-27`).\n- Both tokens are bridged for Tailwind as `--color-status-positive-border` and `--color-status-positive-ink` (`theme-bridge.css:65-66`).\n\n**Do the names mean status components are exported?** No. The comment at `tokens.css:133-135` says the tokens are \"Consumed by StatusChip / SentimentBadge / match pills\", but those are components in the apps that use this package, not part of it. `package.json` exports only `./tokens.css` and `./theme-bridge.css`. The KB says plainly that the comments \"name upstream uses, not components exported here\" (`tokens-and-themes.md:14-15`), and that \"no Button, StatusChip, SentimentBadge or theme controller exists here\" (`references/components.md:3-4,18`). Consumers build their own components (`decisions/0001-css-package-boundary.md:16`).",
+        "valid": true,
+        "reason": null,
+        "fatal": null,
+        "max_turns": false,
+        "seconds": 9.2,
+        "attempts": 1
+      },
+      "Q10-without_kb": {
+        "tokens": 55025,
+        "tokens_by_kind": {
+          "input": 8,
+          "output": 1136,
+          "cache_5m": 0,
+          "cache_1h": 8875,
+          "cache_read": 45006
+        },
+        "tokens_by_message": 53939,
+        "tool_calls": 3,
+        "answer": "The two tokens behave differently, and the names don't mean the package ships any status components.\n\n**Ink is remapped for dark mode:**\n- In light mode (`:root`), `--status-positive-ink` is `#15803D`, a dark green chosen to be readable on the tint (`tokens.css:138`).\n- Under `[data-theme=\"dark\"]` it becomes `#4ADE80` (`tokens.css:405`). The dark block's header comment says status inks \"brighten to hold contrast on dark tints\" (`tokens.css:341`).\n- The positive tint also changes in dark mode, from 0.12 alpha (`tokens.css:136`) to 0.16 (`tokens.css:404`).\n\n**Border is not remapped:**\n- `--status-positive-border` is defined only on `:root`, as `rgba(34, 197, 94, 0.30)` (`tokens.css:137`). The dark block has no override (`tokens.css:404-411` only overrides tint and ink), so dark mode uses the same light value.\n- `CLAUDE.md` says an unremapped token \"deliberately renders identically in both themes\". That makes this intended, not a missing value. `README.md:41` does say a one-theme token is a bug, but the border is defined once and applies to both themes, so it doesn't fall under that rule.\n- Both tokens get Tailwind utilities through the bridge, so the dark remap reaches them (`theme-bridge.css:65-66`).\n\n**No exported status components:**\n- The comment at `tokens.css:133-135` says these tokens are \"consumed by StatusChip / SentimentBadge / match pills\". Those are components in consumer apps (the source is pipa-web), not part of this package.\n- `package.json:8-15` only ships and exports `tokens.css` and `theme-bridge.css`.\n- The README describes the package as \"Two files, no build step\" (`README.md:3`) and contains no components.",
+        "valid": true,
+        "reason": null,
+        "fatal": null,
+        "max_turns": false,
+        "seconds": 10.3,
+        "attempts": 1
+      }
+    },
+    "codex": {
+      "Q01-with_kb": {
+        "tokens": 47201,
+        "tokens_by_kind": {
+          "input": 13384,
+          "output": 409,
+          "cache_5m": 0,
+          "cache_1h": 0,
+          "cache_read": 33408
+        },
+        "tokens_by_message": 47201,
+        "tool_calls": 2,
+        "answer": "`pipa-design-system` is a **CSS-only package** exporting two files:\n\n- **`pipa-design-system/tokens.css`** \u2014 Two-tier design tokens (raw values and semantic CSS custom properties), including light and dark themes.\n- **`pipa-design-system/theme-bridge.css`** \u2014 Tailwind v4 `@theme inline` bridge exposing semantic color tokens as named utilities.\n\nSources: [`package.json:8\u201316`](package.json#L8-L16), [`README.md:7\u201310`](README.md#L7-L10).\n\nThe package includes:\n- **No JavaScript or UI components.**\n- **No build or test scripts.**\n- **No runtime or development dependencies.**\n\nConsumers own component implementation, bundling, and theme switching. The CSS files are shipped directly without a build step.\n\nSources: [`README.md:3`](README.md#L3), [KB \u2014 Dependencies:5\u201312](.claude/skills/pipa-design-system-kb/references/dependencies.md#L5-L12).",
+        "valid": true,
+        "reason": null,
+        "fatal": null,
+        "max_turns": false,
+        "seconds": 12.9,
+        "attempts": 1
+      },
+      "Q01-without_kb": {
+        "tokens": 27226,
+        "tokens_by_kind": {
+          "input": 6273,
+          "output": 217,
+          "cache_5m": 0,
+          "cache_1h": 0,
+          "cache_read": 20736
+        },
+        "tokens_by_message": 27226,
+        "tool_calls": 1,
+        "answer": "`pipa-design-system` is a **CSS-only design token package** that exports two files:\n\n- **`pipa-design-system/tokens.css`** \u2014 Tier-1 raw values and Tier-2 semantic design tokens, including light and dark themes. (`README.md:7`)\n- **`pipa-design-system/theme-bridge.css`** \u2014 Tailwind v4 `@theme inline` bridge exposing semantic color tokens as named utilities. (`README.md:8`)\n\nBoth exports are explicitly declared in `package.json:8\u201316`.\n\n**No JavaScript components or build scripts are included.** The package has no `scripts` section and exposes CSS directly, with no build step required. (`package.json:1\u201317`, `README.md:3`)",
+        "valid": true,
+        "reason": null,
+        "fatal": null,
+        "max_turns": false,
+        "seconds": 8.6,
+        "attempts": 1
+      },
+      "Q02-with_kb": {
+        "tokens": 49275,
+        "tokens_by_kind": {
+          "input": 8861,
+          "output": 350,
+          "cache_5m": 0,
+          "cache_1h": 0,
+          "cache_read": 40064
+        },
+        "tokens_by_message": 49275,
+        "tool_calls": 2,
+        "answer": "- **Light mode** is the default, defined by `:root` in `tokens.css:20`.\n- **Dark mode** activates when the consumer sets `data-theme=\"dark\"` on the root element. It remaps selected Tier-2 semantic tokens only (`tokens.css:337\u2013344`).\n- **Theme switching is consumer-controlled.** There is no automatic `prefers-color-scheme` media query (`README.md:9`).\n- **Without a dark override**, a property retains its `:root` declaration and remains unchanged across themes, unless it references another token whose value is remapped.\n\nEvery new token must be evaluated for both themes, but intentionally unchanged values need no duplicate dark declaration (`.claude/skills/pipa-design-system-kb/references/tokens-and-themes.md:17\u201328`).",
+        "valid": true,
+        "reason": null,
+        "fatal": null,
+        "max_turns": false,
+        "seconds": 12.4,
+        "attempts": 1
+      },
+      "Q02-without_kb": {
+        "tokens": 49337,
+        "tokens_by_kind": {
+          "input": 9228,
+          "output": 301,
+          "cache_5m": 0,
+          "cache_1h": 0,
+          "cache_read": 39808
+        },
+        "tokens_by_message": 49337,
+        "tool_calls": 2,
+        "answer": "- **Light mode:** Active by default through the `:root` token declarations. No theme attribute is required. (`tokens.css:9\u201320`)\n- **Dark mode:** Activated by setting `data-theme=\"dark\"` on the root element, overriding Tier-2 semantic tokens only. (`tokens.css:337\u2013344`)\n- **Theme switching:** Managed by the consuming application. There is no automatic `prefers-color-scheme` media query. (`README.md:7`)\n- **Without a dark override:** A property retains its default `:root` value and renders identically in both themes. This is intentional behavior. (`AGENTS.md:6`)\n\nEvery new token must be considered for the dark remap, even if its value intentionally remains unchanged.",
+        "valid": true,
+        "reason": null,
+        "fatal": null,
+        "max_turns": false,
+        "seconds": 12.7,
+        "attempts": 1
+      },
+      "Q03-with_kb": {
+        "tokens": 52033,
+        "tokens_by_kind": {
+          "input": 17100,
+          "output": 501,
+          "cache_5m": 0,
+          "cache_1h": 0,
+          "cache_read": 34432
+        },
+        "tokens_by_message": 52033,
+        "tool_calls": 2,
+        "answer": "- **Tier 1 \u2014 Primitive tokens:** Raw palette values (`--pipa-*`), such as `--pipa-purple-500`. Components must not reference these directly. [`tokens.css:5\u20137`](tokens.css#L5-L7)\n- **Tier 2 \u2014 Semantic tokens:** Component-facing values named by purpose, such as `--surface-card`, `--ink-strong`, `--border-subtle`, and `--shadow-card`. They may alias Tier 1 or define values directly. [`tokens.css:80\u201394`](tokens.css#L80-L94)\n\n### Where values belong\n\n- **`tokens.css`** is the only home for raw colors and semantic token definitions. Consumers must never hardcode colors. [`README.md:39\u201343`](README.md#L39-L43)\n- **`theme-bridge.css`** exposes Tier 2 color tokens as named Tailwind utilities, such as `bg-surface-card`. Unbridged tokens can be consumed using `var(--token)` or `bg-(--token)`. [`theme-bridge.css:2\u201311`](theme-bridge.css#L2-L11)\n\n**Theming:** Light values are the default; dark mode remaps Tier 2 only. Every new token must be evaluated for both themes, with intentionally unchanged values inheriting the root declaration. [`tokens.css:8\u201313`](tokens.css#L8-L13), [KB: tokens-and-themes.md:19\u201328](.claude/skills/pipa-design-system-kb/references/tokens-and-themes.md#L19-L28)",
+        "valid": true,
+        "reason": null,
+        "fatal": null,
+        "max_turns": false,
+        "seconds": 15.1,
+        "attempts": 1
+      },
+      "Q03-without_kb": {
+        "tokens": 72471,
+        "tokens_by_kind": {
+          "input": 12117,
+          "output": 450,
+          "cache_5m": 0,
+          "cache_1h": 0,
+          "cache_read": 59904
+        },
+        "tokens_by_message": 72471,
+        "tool_calls": 3,
+        "answer": "- **Tier 1 \u2014 Primitive tokens:** Raw palette values, such as `--pipa-purple-500` and `--pipa-navy`. Components must never reference these directly. [`tokens.css:41\u201378`](tokens.css#L41-L78)\n- **Tier 2 \u2014 Semantic tokens:** Component-facing values named by purpose, such as `--surface-card`, `--ink-strong`, and `--border-subtle`. They can alias Tier 1 tokens or define values directly. [`tokens.css:80\u201394`](tokens.css#L80-L94)\n\n**Where values belong:**\n\n- **`tokens.css`** is the only place raw colors may exist. Both tiers are defined here; consumers must never hardcode colors. [`README.md:37\u201341`](README.md#L37-L41)\n- **`theme-bridge.css`** exposes Tier 2 color tokens as Tailwind utilities, such as `bg-surface-card`. Unbridged tokens can be consumed through `var(--token)` or `bg-(--token)`. [`theme-bridge.css:2\u201311`](theme-bridge.css#L2-L11)\n\n**Theming:** Only Tier 2 tokens are remapped for dark mode. Every new token must be considered for the dark remap; unremapped tokens retain their light values. [`tokens.css:337\u2013349`](tokens.css#L337-L349), [`AGENTS.md:6`](AGENTS.md#L6)",
+        "valid": true,
+        "reason": null,
+        "fatal": null,
+        "max_turns": false,
+        "seconds": 16.0,
+        "attempts": 1
+      },
+      "Q04-with_kb": {
+        "tokens": 49433,
+        "tokens_by_kind": {
+          "input": 8300,
+          "output": 301,
+          "cache_5m": 0,
+          "cache_1h": 0,
+          "cache_read": 40832
+        },
+        "tokens_by_message": 49433,
+        "tool_calls": 2,
+        "answer": "**Tailwind v4 consumers** must import Tailwind first, tokens second, and the theme bridge last:\n\n```css\n@import 'tailwindcss';\n@import 'pipa-design-system/tokens.css';\n@import 'pipa-design-system/theme-bridge.css';\n```\n\nThe bridge exposes semantic color tokens as named Tailwind utilities, such as `bg-surface-card`.\n\n**Non-Tailwind consumers** import only:\n\n```css\n@import 'pipa-design-system/tokens.css';\n```\n\nThey reference tokens directly using CSS custom properties, such as `var(--surface-card)`.\n\n**Source:** [README.md:26\u201337](README.md#L26-L37).",
+        "valid": true,
+        "reason": null,
+        "fatal": null,
+        "max_turns": false,
+        "seconds": 12.4,
+        "attempts": 1
+      },
+      "Q04-without_kb": {
+        "tokens": 28611,
+        "tokens_by_kind": {
+          "input": 1591,
+          "output": 140,
+          "cache_5m": 0,
+          "cache_1h": 0,
+          "cache_read": 26880
+        },
+        "tokens_by_message": 28611,
+        "tool_calls": 1,
+        "answer": "**Tailwind v4 consumers** must import Tailwind first, then tokens, then the theme bridge:\n\n```css\n@import 'tailwindcss';\n@import 'pipa-design-system/tokens.css';\n@import 'pipa-design-system/theme-bridge.css';\n```\n\n**Non-Tailwind consumers** import only `tokens.css` and reference tokens directly using `var(--token-name)`.\n\nSource: [README.md:24\u201335](README.md#L24-L35).",
+        "valid": true,
+        "reason": null,
+        "fatal": null,
+        "max_turns": false,
+        "seconds": 7.4,
+        "attempts": 1
+      }
+    }
+  }
+}

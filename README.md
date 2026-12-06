@@ -2,6 +2,8 @@
 
 Canonical home of the pipa design tokens. Two files, no build step:
 
+Implementation references and decisions: [repository knowledge base](.claude/skills/pipa-design-system-kb/SKILL.md). This README remains the consumption contract.
+
 | File | What it is |
 |---|---|
 | `tokens.css` | The two-tier token system: Tier-1 raw values and Tier-2 semantic tokens: the complete light palette on `:root` plus the dark remap, which activates via `[data-theme="dark"]` on the root element — there is **no** `prefers-color-scheme` media query in this file. Consumers own theme switching: set `data-theme` from a theme controller (pipa-web's `ThemeProvider` pattern — system preference resolved in JS, no-flash init) or ship light-only. The **only** place raw color values live. |
@@ -38,7 +40,7 @@ Non-Tailwind consumers import `tokens.css` alone and reference tokens with `var(
 
 - **Colors come from tokens only.** Consumers never hardcode color values; a missing token is a change request here, not a local hex.
 - **Changes land here first.** Edit token values or add Tier-2 tokens in this repo (a new color token needs a matching `theme-bridge.css` line to get a named utility, or consumers use the arbitrary form `bg-(--token)` which needs none). Consumers then upgrade by bumping the git ref.
-- **Both themes always.** Any new token must be defined for light and dark in `tokens.css`; a token defined for one theme only is a bug.
+- **Both themes always.** Evaluate every new token in light and dark. Add a dark remap when needed; without one the root declaration deliberately inherits, including any variable references it contains.
 
 ## pipa-web adoption is deliberately deferred
 
