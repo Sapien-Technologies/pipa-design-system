@@ -1,5 +1,5 @@
 ---
-prd: docs/prd/2026-12-06-brighter-status-tokens.md
+prd: docs/prd/completed/2026-12-06-brighter-status-tokens.md
 open_questions: docs/prd/audits/2026-12-06-brighter-status-tokens-open-questions.md
 predicted: 2026-12-06
 ---
