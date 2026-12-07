@@ -5,7 +5,8 @@
 **PRD:** docs/prd/completed/2026-12-06-brighter-status-tokens.md
 **Verdict:** ✅ — 0 blockers, 0 improvements, 1 nit, fixed
 **Resolution commits:** 4a62e29
-**Merged:** — (driver-owned; this dispatch does not merge)
+**Merged:** 2026-12-07T02:01:11Z — `4123dde51b69f65c9a2d4bd28ec63f3df717300b`, by `glenturner` outside the driver (fresh GitHub PR readback).
+**Validation debt:** Sapien-Technologies/pipa-design-system#11 — inherited P1 KB6 evidence gap; no duplicate debt story existed at epilogue readback.
 
 ## Review evidence and scope
 
@@ -34,6 +35,7 @@ remains. These are disclosed scope/release obligations, not review findings.
 
 ## Merge authority
 
-The chain uses `standing-policy` / `git-hygiene-1e`; the driver must freshly check
-the current head, review record, validation success, other checks and vetoes.
-This record does not claim Glen approved a palette, merge or consumer release.
+GitHub records `glenturner` merging PR #10 outside the driver. This dispatch
+observed the merge and performed artifact coupling only; it merged nothing.
+The earlier standing-policy handoff did not supply merge authority for this base.
+The package merge does not establish palette sign-off or consumer release approval.
