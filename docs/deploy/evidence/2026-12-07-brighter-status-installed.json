@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "host": "Glens-Mac-mini",
+  "sha": "a04b15961346e2a2103236f19b9a4696d766863c",
+  "repo": "Sapien-Technologies/pipa-design-system",
+  "phase": "installed",
+  "tool_sha": "b0836b64c2143a568d0b056b47dac154c2b7cfdb",
+  "launcher_sha": "b0836b64c2143a568d0b056b47dac154c2b7cfdb",
+  "started": 1796666346.9821749,
+  "configuration": "1a4d06d1793b33e635f45c4d115d998774821366162873ea4a09fad8f5db827a",
+  "engines": [
+    {
+      "schema": 1,
+      "run": "00998adf6f6340f288febb27b7500778",
+      "sha": "a04b15961346e2a2103236f19b9a4696d766863c",
+      "host": "Glens-Mac-mini",
+      "started": 1796666371.569442,
+      "finished": 1796666373.7102349,
+      "read": true,
+      "fetch": true,
+      "push": true,
+      "ref": "refs/heads/mini-probe/00998adf6f6340f288febb27b7500778",
+      "probe_sha256": "ea0baf89e62e20e25c00af8f9e9e192f02f3b9dd3a16b62f70050eac6d5d02a7",
+      "readback": true,
+      "cleanup": true,
+      "engine": "codex",
+      "state": "succeeded",
+      "exit_code": 0,
+      "tool_calls": 7,
+      "launcher": "feature-chain/ChainAdapter",
+      "launcher_sha": "b0836b64c2143a568d0b056b47dac154c2b7cfdb",
+      "configuration": "1a4d06d1793b33e635f45c4d115d998774821366162873ea4a09fad8f5db827a",
+      "job": "3f1a1efe-8068-4504-a5e6-8a592bd290d9"
+    },
+    {
+      "schema": 1,
+      "run": "11290bf9309140a5bedad0b8ceab15c6",
+      "sha": "a04b15961346e2a2103236f19b9a4696d766863c",
+      "host": "Glens-Mac-mini",
+      "started": 1796666435.3217611,
+      "finished": 1796666437.648926,
+      "read": true,
+      "fetch": true,
+      "push": true,
+      "ref": "refs/heads/mini-probe/11290bf9309140a5bedad0b8ceab15c6",
+      "probe_sha256": "ea0baf89e62e20e25c00af8f9e9e192f02f3b9dd3a16b62f70050eac6d5d02a7",
+      "readback": true,
+      "cleanup": true,
+      "engine": "claude",
+      "state": "succeeded",
+      "exit_code": 0,
+      "tool_calls": 7,
+      "launcher": "feature-chain/ChainAdapter",
+      "launcher_sha": "b0836b64c2143a568d0b056b47dac154c2b7cfdb",
+      "configuration": "1a4d06d1793b33e635f45c4d115d998774821366162873ea4a09fad8f5db827a",
+      "job": "96a352dd-a803-4ef1-b33c-df09b4b47f28"
+    }
+  ],
+  "probe_sha256": "ea0baf89e62e20e25c00af8f9e9e192f02f3b9dd3a16b62f70050eac6d5d02a7",
+  "verdict": "PASS",
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py"
+      ],
+      "paths": [
+        "tokens.css",
+        "theme-bridge.css",
+        "tests/test_status_tokens.py",
+        "tests/test_kb_contract.py"
+      ],
+      "exit_code": 0,
+      "output_sha256": "811eabda5dc298da232b3c7953fbe433089645edff6f53063d91016c4136c0a2"
+    }
+  ],
+  "attempts": [
+    {
+      "engine": "codex",
+      "run": "00998adf6f6340f288febb27b7500778",
+      "ref": "refs/heads/mini-probe/00998adf6f6340f288febb27b7500778",
+      "sha": "a04b15961346e2a2103236f19b9a4696d766863c"
+    },
+    {
+      "engine": "claude",
+      "run": "11290bf9309140a5bedad0b8ceab15c6",
+      "ref": "refs/heads/mini-probe/11290bf9309140a5bedad0b8ceab15c6",
+      "sha": "a04b15961346e2a2103236f19b9a4696d766863c"
+    }
+  ],
+  "finished": 1796666467.89779,
+  "sha_after": "a04b15961346e2a2103236f19b9a4696d766863c",
+  "configuration_after": "1a4d06d1793b33e635f45c4d115d998774821366162873ea4a09fad8f5db827a"
+}

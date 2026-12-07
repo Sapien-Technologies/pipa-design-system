@@ -5,6 +5,10 @@ or when the active count exceeds 10. See `archive/` for historical handoffs.
 
 ## Active
 
+- [2026-12-07 13:07] [codex-dispatch feature: brighter status token release](2026-12-07-1307-brighter-status-release.md) — Both engines verified; no-environment outcome and Slack receipt recorded; reviewed record PR #13 remains at the merge gate.
+
+- [2026-12-06 21:29] [codex-dispatch feature: brighter status token merge epilogue](2026-12-06-2129-status-token-merge-epilogue.md) — PR #10 merged externally; stamp PR #12 open; KB6 debt #11 captured; release waits automatically for Claude admission.
+
 - [2026-12-06 20:58] [codex-dispatch feature: brighter status tokens PR review](2026-12-06-2058-status-token-pr-review.md) — PR #10 reviewed, sole nit fixed, validation PASS; driver merge and Claude release closure remain.
 
 - [2026-12-06 20:09] [codex-dispatch feature: brighter status tokens](2026-12-06-2009-brighter-status-tokens.md) — candidate built and pushed; timed wait for Claude operational verification, then PR/review.
