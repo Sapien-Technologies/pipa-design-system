@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "host": "Glens-Mac-mini",
+  "sha": "cee658cda31e73bd0243bbc91041ef1ef8a9953a",
+  "repo": "Sapien-Technologies/pipa-design-system",
+  "phase": "candidate",
+  "tool_sha": "8c83c3989672fdbaa71a711408dd950f6c3d23e9",
+  "launcher_sha": "8c83c3989672fdbaa71a711408dd950f6c3d23e9",
+  "started": 1796605553.597395,
+  "configuration": "1a4d06d1793b33e635f45c4d115d998774821366162873ea4a09fad8f5db827a",
+  "engines": [
+    {
+      "schema": 1,
+      "run": "eda2b36ab9274d90901319304b2be799",
+      "sha": "cee658cda31e73bd0243bbc91041ef1ef8a9953a",
+      "host": "Glens-Mac-mini",
+      "started": 1796605580.794646,
+      "finished": 1796605582.842178,
+      "read": true,
+      "fetch": true,
+      "push": true,
+      "ref": "refs/heads/mini-probe/eda2b36ab9274d90901319304b2be799",
+      "probe_sha256": "ea0baf89e62e20e25c00af8f9e9e192f02f3b9dd3a16b62f70050eac6d5d02a7",
+      "readback": true,
+      "cleanup": true,
+      "engine": "codex",
+      "state": "succeeded",
+      "exit_code": 0,
+      "tool_calls": 8,
+      "launcher": "feature-chain/ChainAdapter",
+      "launcher_sha": "8c83c3989672fdbaa71a711408dd950f6c3d23e9",
+      "configuration": "1a4d06d1793b33e635f45c4d115d998774821366162873ea4a09fad8f5db827a",
+      "job": "ccd6bd01-f72d-47cf-890f-33b3ccc66c77"
+    }
+  ],
+  "probe_sha256": "ea0baf89e62e20e25c00af8f9e9e192f02f3b9dd3a16b62f70050eac6d5d02a7",
+  "verdict": "INCOMPLETE",
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py"
+      ],
+      "paths": [
+        "tokens.css",
+        "theme-bridge.css",
+        "tests/test_status_tokens.py",
+        "tests/test_kb_contract.py"
+      ],
+      "exit_code": 0,
+      "output_sha256": "d5c42298542e8087193ca809f6dfcba308030c868c5e717efbc32ab0ad47b9de"
+    }
+  ],
+  "attempts": [
+    {
+      "engine": "codex",
+      "run": "eda2b36ab9274d90901319304b2be799",
+      "ref": "refs/heads/mini-probe/eda2b36ab9274d90901319304b2be799",
+      "sha": "cee658cda31e73bd0243bbc91041ef1ef8a9953a"
+    },
+    {
+      "engine": "claude",
+      "run": "810deb4825b64785871e4426f4f4ae1e",
+      "ref": "refs/heads/mini-probe/810deb4825b64785871e4426f4f4ae1e",
+      "sha": "cee658cda31e73bd0243bbc91041ef1ef8a9953a"
+    }
+  ],
+  "finished": 1796605622.901736
+}

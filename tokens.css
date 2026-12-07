@@ -130,24 +130,39 @@
   /* toggle OFF track — navy-tinted, AA-present */
   --track-off: rgba(0, 18, 65, 0.28);
 
-  /* Semantic status pills — tint (bg) + border use the base status colors at
-     low alpha; ink is a darker shade for accessible text on the tint. Consumed
-     by StatusChip / SentimentBadge / match pills. */
-  --status-positive-tint:   rgba(34, 197, 94, 0.12);
-  --status-positive-border: rgba(34, 197, 94, 0.30);
-  --status-positive-ink:    #15803D;
-  --status-warning-tint:    rgba(245, 158, 11, 0.12);
-  --status-warning-border:  rgba(245, 158, 11, 0.30);
-  --status-warning-ink:     #B45309;
-  --status-negative-tint:   rgba(239, 68, 68, 0.12);
-  --status-negative-border: rgba(239, 68, 68, 0.30);
-  --status-negative-ink:    #B91C1C;
-  --status-info-tint:       rgba(23, 107, 186, 0.12);
-  --status-info-border:     rgba(23, 107, 186, 0.30);
-  --status-info-ink:        #1D4ED8;
-  --status-neutral-tint:    var(--fill-subtle);
-  --status-neutral-border:  var(--border-subtle);
-  --status-neutral-ink:     var(--ink-muted);
+  /* Status candidate: pair ink/tint for soft badges, on-solid/solid for filled
+     badges. Opaque fills keep normal-text contrast independent of host glass.
+     Brand badges have their own pairing; the frozen CTA palette stays separate. */
+  --status-positive-tint:     #BBF7D0;
+  --status-positive-border:   #16A34A;
+  --status-positive-ink:      #14532D;
+  --status-positive-solid:    #22C55E;
+  --status-positive-on-solid: #052E16;
+  --status-warning-tint:      #FDE68A;
+  --status-warning-border:    #D97706;
+  --status-warning-ink:       #78350F;
+  --status-warning-solid:     #FBBF24;
+  --status-warning-on-solid:  #451A03;
+  --status-negative-tint:     #FECDD3;
+  --status-negative-border:   #E11D48;
+  --status-negative-ink:      #881337;
+  --status-negative-solid:    #E11D48;
+  --status-negative-on-solid: #FFFFFF;
+  --status-info-tint:         #BAE6FD;
+  --status-info-border:       #0284C7;
+  --status-info-ink:          #0C4A6E;
+  --status-info-solid:        #38BDF8;
+  --status-info-on-solid:     #082F49;
+  --status-neutral-tint:      #E2E8F0;
+  --status-neutral-border:    #64748B;
+  --status-neutral-ink:       #334155;
+  --status-neutral-solid:     #94A3B8;
+  --status-neutral-on-solid:  #0F172A;
+  --status-brand-tint:        #DDD6FE;
+  --status-brand-border:      #8B5CF6;
+  --status-brand-ink:         #5B21B6;
+  --status-brand-solid:       #A78BFA;
+  --status-brand-on-solid:    #2E1065;
 
   /* AI surface recipe — marks AI-generated content pending user review
      (recommendation panels, suggestion cards). Hue journey mirrors the aurora
@@ -401,14 +416,36 @@
   --fill-teal-tint: rgba(20, 184, 166, 0.18);
   --status-teal-ink: #2DD4BF;
 
-  --status-positive-tint: rgba(34, 197, 94, 0.16);
-  --status-positive-ink: #4ADE80;
-  --status-warning-tint: rgba(245, 158, 11, 0.16);
-  --status-warning-ink: #FBBF24;
-  --status-negative-tint: rgba(239, 68, 68, 0.16);
-  --status-negative-ink: #F87171;
-  --status-info-tint: rgba(23, 107, 186, 0.18);
-  --status-info-ink: #93C5FD;
+  --status-positive-tint:     #14532D;
+  --status-positive-border:   #22C55E;
+  --status-positive-ink:      #BBF7D0;
+  --status-positive-solid:    #4ADE80;
+  --status-positive-on-solid: #052E16;
+  --status-warning-tint:      #78350F;
+  --status-warning-border:    #F59E0B;
+  --status-warning-ink:       #FDE68A;
+  --status-warning-solid:     #FBBF24;
+  --status-warning-on-solid:  #451A03;
+  --status-negative-tint:     #881337;
+  --status-negative-border:   #FB7185;
+  --status-negative-ink:      #FFE4E6;
+  --status-negative-solid:    #FB7185;
+  --status-negative-on-solid: #4C0519;
+  --status-info-tint:         #0C4A6E;
+  --status-info-border:       #38BDF8;
+  --status-info-ink:          #BAE6FD;
+  --status-info-solid:        #38BDF8;
+  --status-info-on-solid:     #082F49;
+  --status-neutral-tint:      #334155;
+  --status-neutral-border:    #94A3B8;
+  --status-neutral-ink:       #E2E8F0;
+  --status-neutral-solid:     #CBD5E1;
+  --status-neutral-on-solid:  #0F172A;
+  --status-brand-tint:        #4C1D95;
+  --status-brand-border:      #A78BFA;
+  --status-brand-ink:         #EDE9FE;
+  --status-brand-solid:       #C4B5FD;
+  --status-brand-on-solid:    #2E1065;
 
   --surface-ai: linear-gradient(135deg, rgba(123, 92, 250, 0.16) 0%, rgba(30, 212, 187, 0.10) 100%);
   --surface-ai-ink: var(--pipa-purple-300);

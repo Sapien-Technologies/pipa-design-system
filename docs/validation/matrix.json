@@ -2,9 +2,9 @@
   "app": {
     "name": "pipa-design-system",
     "repo": "pipa-design-system",
-    "ref": "feat/pipa-design-system-kb @ a3ef894 baseline",
-    "generated": "2026-12-05",
-    "run": "2026-12-05-kb"
+    "ref": "feat/brighter-status-tokens",
+    "generated": "2026-12-06",
+    "run": "2026-12-06-brighter-status"
   },
   "identities": [
     {
@@ -47,6 +47,39 @@
           "KB4"
         ]
       }
+    },
+    {
+      "id": "status",
+      "label": "Semantic status colors",
+      "source": "docs/prd/completed/2026-12-06-brighter-status-tokens.md",
+      "paths": [
+        "tokens.css",
+        "theme-bridge.css"
+      ],
+      "checklist": {
+        "network": "n/a: static CSS has no network calls",
+        "auth": "n/a: host owns auth",
+        "permission": "n/a: no roles or access checks",
+        "data": [
+          "ST1"
+        ],
+        "concurrency": "n/a: immutable CSS declarations",
+        "lifecycle": [
+          "ST3"
+        ],
+        "input": [
+          "ST4"
+        ],
+        "a11y": [
+          "ST2"
+        ],
+        "theme": [
+          "ST1",
+          "ST2",
+          "ST3",
+          "ST7"
+        ]
+      }
     }
   ],
   "inventory": {
@@ -55,6 +88,11 @@
         "path": "docs/prd/completed/2026-12-05-pipa-design-system-kb.md",
         "heading": "Acceptance",
         "area": "knowledge"
+      },
+      {
+        "path": "docs/prd/completed/2026-12-06-brighter-status-tokens.md",
+        "heading": "Functional Requirements",
+        "area": "status"
       }
     ],
     "waived": []
@@ -154,14 +192,17 @@
       "priority": "P1",
       "kind": "regression",
       "steps": [
-        "Compare tokens.css, theme-bridge.css and package.json to a3ef894",
+        "Verify unrelated tokens and package.json against 9452279; check status roles and bridge aliases",
         "Run npm pack --dry-run"
       ],
       "expect": [
-        "All three runtime files unchanged",
+        "Unrelated declarations and exports unchanged; intentional six-family status changes satisfy the current palette PRD",
         "Both CSS exports remain included"
       ],
-      "source": "package.json; README.md; tokens.css; theme-bridge.css"
+      "source": "package.json; README.md; tokens.css; theme-bridge.css",
+      "tests": [
+        "tests/test_status_tokens.py \u203a test_unrelated_contract_preserved"
+      ]
     },
     {
       "id": "KB5",
@@ -206,6 +247,188 @@
       ],
       "source": ".claude/skills/pipa-design-system-kb/decisions/0003-resume-the-kb-chain-on-codex-during-the-claude-quota-hold.md \u203a Decision",
       "tests": []
+    },
+    {
+      "id": "ST1",
+      "area": "status",
+      "title": "Complete semantic families and inline utility aliases",
+      "identities": [
+        "maintainer"
+      ],
+      "priority": "P1",
+      "kind": "happy",
+      "steps": [
+        "Run python3 tests/test_status_tokens.py (test_complete_families_and_bridge)"
+      ],
+      "expect": [
+        "All six families supply tint, border, ink, solid and on-solid in both themes, each exposed through a matching inline bridge alias"
+      ],
+      "source": "docs/prd/completed/2026-12-06-brighter-status-tokens.md \u203a FR001",
+      "origin": {
+        "prd": "docs/prd/completed/2026-12-06-brighter-status-tokens.md"
+      },
+      "covers": [
+        "2026-12-06-brighter-status-tokens:fr001"
+      ],
+      "tests": [
+        "tests/test_status_tokens.py \u203a test_complete_families_and_bridge"
+      ]
+    },
+    {
+      "id": "ST2",
+      "area": "status",
+      "title": "Normal-text contrast on composited soft and solid fills",
+      "identities": [
+        "maintainer"
+      ],
+      "priority": "P1",
+      "kind": "a11y",
+      "steps": [
+        "Run python3 tests/test_status_tokens.py (test_soft_and_solid_contrast)"
+      ],
+      "expect": [
+        "Every one of 24 theme/family/treatment pairs meets unrounded 4.5:1; opaque fill is independent of host backdrop"
+      ],
+      "source": "docs/prd/completed/2026-12-06-brighter-status-tokens.md \u203a FR002",
+      "origin": {
+        "prd": "docs/prd/completed/2026-12-06-brighter-status-tokens.md"
+      },
+      "covers": [
+        "2026-12-06-brighter-status-tokens:fr002"
+      ],
+      "tests": [
+        "tests/test_status_tokens.py \u203a test_soft_and_solid_contrast"
+      ]
+    },
+    {
+      "id": "ST3",
+      "area": "status",
+      "title": "Theme reset and unrelated package behavior preserved",
+      "identities": [
+        "maintainer"
+      ],
+      "priority": "P1",
+      "kind": "regression",
+      "steps": [
+        "Run python3 tests/test_status_tokens.py (test_unrelated_contract_preserved)"
+      ],
+      "expect": [
+        "Removing dark attribute restores root values; no system preference rule; unrelated declarations, primitive colors, exports and pipa-web hold remain"
+      ],
+      "source": "docs/prd/completed/2026-12-06-brighter-status-tokens.md \u203a FR003",
+      "origin": {
+        "prd": "docs/prd/completed/2026-12-06-brighter-status-tokens.md"
+      },
+      "covers": [
+        "2026-12-06-brighter-status-tokens:fr003"
+      ],
+      "tests": [
+        "tests/test_status_tokens.py \u203a test_unrelated_contract_preserved",
+        "tests/status-theme-check.js \u203a test_theme_switch_in_browser"
+      ]
+    },
+    {
+      "id": "ST4",
+      "area": "status",
+      "title": "Contrast checker rejects malformed colors and alias cycles",
+      "identities": [
+        "maintainer"
+      ],
+      "priority": "P1",
+      "kind": "error",
+      "steps": [
+        "Run python3 tests/test_status_tokens.py (test_color_parser_rejects_invalid_input)"
+      ],
+      "expect": [
+        "Malformed or unsupported colors and cycles fail measurement rather than produce a contrast pass"
+      ],
+      "source": "docs/prd/completed/2026-12-06-brighter-status-tokens.md \u203a FR002",
+      "origin": {
+        "prd": "docs/prd/completed/2026-12-06-brighter-status-tokens.md"
+      },
+      "covers": [
+        "2026-12-06-brighter-status-tokens:fr002"
+      ],
+      "tests": [
+        "tests/test_status_tokens.py \u203a test_color_parser_rejects_invalid_input"
+      ]
+    },
+    {
+      "id": "ST5",
+      "area": "status",
+      "title": "Contrast calculation reference cases",
+      "identities": [
+        "maintainer"
+      ],
+      "priority": "P1",
+      "kind": "edge",
+      "steps": [
+        "Run python3 tests/test_status_tokens.py (test_measurement_math)"
+      ],
+      "expect": [
+        "Opaque black/white measures 21:1; identical colors 1:1; half-alpha compositing resolves correctly"
+      ],
+      "source": "docs/prd/completed/2026-12-06-brighter-status-tokens.md \u203a FR002",
+      "origin": {
+        "prd": "docs/prd/completed/2026-12-06-brighter-status-tokens.md"
+      },
+      "covers": [
+        "2026-12-06-brighter-status-tokens:fr002"
+      ],
+      "tests": [
+        "tests/test_status_tokens.py \u203a test_measurement_math"
+      ]
+    },
+    {
+      "id": "ST6",
+      "area": "status",
+      "title": "Immutable pushed candidate matches contrast evidence",
+      "identities": [
+        "maintainer"
+      ],
+      "priority": "P1",
+      "kind": "regression",
+      "steps": [
+        "Read GitHub commit and contents APIs at the full candidate SHA; compare CSS bytes",
+        "Run evidence contract test against recorded source hashes and regenerated measurements"
+      ],
+      "expect": [
+        "Candidate SHA is independently readable on GitHub and measured CSS is byte-identical",
+        "Reproducible contrast evidence and token names exist; Atlas design sign-off remains separate"
+      ],
+      "source": "docs/prd/completed/2026-12-06-brighter-status-tokens.md \u203a FR004",
+      "origin": {
+        "prd": "docs/prd/completed/2026-12-06-brighter-status-tokens.md"
+      },
+      "covers": [
+        "2026-12-06-brighter-status-tokens:fr004"
+      ],
+      "tests": [
+        "tests/test_status_tokens.py \u203a test_candidate_evidence_contract"
+      ]
+    },
+    {
+      "id": "ST7",
+      "area": "status",
+      "title": "Distinct tone accents and crisp borders",
+      "identities": [
+        "maintainer"
+      ],
+      "priority": "P1",
+      "kind": "regression",
+      "steps": [
+        "Run distinct-tone test and read candidate hue inventory"
+      ],
+      "expect": [
+        "Six distinct solid accents per theme; each border differs visibly from its tint with measured ratio greater than 1.5; this numerical check does not substitute for Atlas visual approval"
+      ],
+      "source": "docs/prd/completed/2026-12-06-brighter-status-tokens.md \u203a Goals and Non-Goals",
+      "origin": {
+        "prd": "docs/prd/completed/2026-12-06-brighter-status-tokens.md"
+      },
+      "tests": [
+        "tests/test_status_tokens.py \u203a test_distinct_tones_and_borders"
+      ]
     }
   ],
   "unverified": []

@@ -50,6 +50,7 @@ load the older Skills router. Sealed evaluations do not establish workspace sele
 - Dark selector: `[data-theme="dark"]`; no system preference media query.
 - Checks: `npm pack --dry-run`, `git diff --check`; no npm test/build scripts.
 - KB contract checks: `python3 tests/test_kb_contract.py` (standard library only).
+- Status contract/contrast: `python3 tests/test_status_tokens.py`; `--report` emits 24 pair measurements. Browser theme fixture: `tests/status-theme-check.js`.
 - Plans: `docs/prd/INDEX.md`; history: `docs/changelog/` and `docs/reviews/`.
 - Runtime HTTP services, ports, credentials, databases and scheduled jobs: none.
 

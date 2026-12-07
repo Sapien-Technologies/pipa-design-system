@@ -1,0 +1,207 @@
+{
+  "candidate_sha": "81034035b6db32321154b552b6f1d5edd20f3d18",
+  "remote_readback": "GitHub git/commits and contents APIs; exact byte comparison",
+  "repository": "Sapien-Technologies/pipa-design-system",
+  "source_sha256": {
+    "tokens.css": "52d11ef7d119c00710d4d653c14553c97afa6f9614bc86ae829dce0853c6b33d",
+    "theme-bridge.css": "a4934b1510edad95f0e5d09ff7d1e966f4a377229ca14edde51d47c912530222"
+  },
+  "method": "WCAG normal-text 4.5:1; sRGB 0.04045 linearization; unrounded threshold",
+  "compositing": "All soft and solid fills are opaque; source-over gives identical colors over arbitrary backdrops.",
+  "minimum_ratio": 4.6971121448220625,
+  "measurements": [
+    {
+      "theme": "light",
+      "family": "positive",
+      "treatment": "soft",
+      "background": "#BBF7D0",
+      "ink": "#14532D",
+      "ratio": 7.51780198060693
+    },
+    {
+      "theme": "light",
+      "family": "positive",
+      "treatment": "solid",
+      "background": "#22C55E",
+      "ink": "#052E16",
+      "ratio": 6.541672893849158
+    },
+    {
+      "theme": "light",
+      "family": "negative",
+      "treatment": "soft",
+      "background": "#FECDD3",
+      "ink": "#881337",
+      "ratio": 6.781873163466826
+    },
+    {
+      "theme": "light",
+      "family": "negative",
+      "treatment": "solid",
+      "background": "#E11D48",
+      "ink": "#FFFFFF",
+      "ratio": 4.6971121448220625
+    },
+    {
+      "theme": "light",
+      "family": "warning",
+      "treatment": "soft",
+      "background": "#FDE68A",
+      "ink": "#78350F",
+      "ratio": 7.2846866682628075
+    },
+    {
+      "theme": "light",
+      "family": "warning",
+      "treatment": "solid",
+      "background": "#FBBF24",
+      "ink": "#451A03",
+      "ratio": 8.971907798188035
+    },
+    {
+      "theme": "light",
+      "family": "info",
+      "treatment": "soft",
+      "background": "#BAE6FD",
+      "ink": "#0C4A6E",
+      "ratio": 7.127370839302144
+    },
+    {
+      "theme": "light",
+      "family": "info",
+      "treatment": "solid",
+      "background": "#38BDF8",
+      "ink": "#082F49",
+      "ratio": 6.478356021506126
+    },
+    {
+      "theme": "light",
+      "family": "neutral",
+      "treatment": "soft",
+      "background": "#E2E8F0",
+      "ink": "#334155",
+      "ratio": 8.39949824990323
+    },
+    {
+      "theme": "light",
+      "family": "neutral",
+      "treatment": "solid",
+      "background": "#94A3B8",
+      "ink": "#0F172A",
+      "ratio": 6.9626547485416275
+    },
+    {
+      "theme": "light",
+      "family": "brand",
+      "treatment": "soft",
+      "background": "#DDD6FE",
+      "ink": "#5B21B6",
+      "ratio": 6.4692764166274985
+    },
+    {
+      "theme": "light",
+      "family": "brand",
+      "treatment": "solid",
+      "background": "#A78BFA",
+      "ink": "#2E1065",
+      "ratio": 5.599013395033462
+    },
+    {
+      "theme": "dark",
+      "family": "positive",
+      "treatment": "soft",
+      "background": "#14532D",
+      "ink": "#BBF7D0",
+      "ratio": 7.51780198060693
+    },
+    {
+      "theme": "dark",
+      "family": "positive",
+      "treatment": "solid",
+      "background": "#4ADE80",
+      "ink": "#052E16",
+      "ratio": 8.554138180831067
+    },
+    {
+      "theme": "dark",
+      "family": "negative",
+      "treatment": "soft",
+      "background": "#881337",
+      "ink": "#FFE4E6",
+      "ratio": 7.968422603633768
+    },
+    {
+      "theme": "dark",
+      "family": "negative",
+      "treatment": "solid",
+      "background": "#FB7185",
+      "ink": "#4C0519",
+      "ratio": 5.809622469687812
+    },
+    {
+      "theme": "dark",
+      "family": "warning",
+      "treatment": "soft",
+      "background": "#78350F",
+      "ink": "#FDE68A",
+      "ratio": 7.2846866682628075
+    },
+    {
+      "theme": "dark",
+      "family": "warning",
+      "treatment": "solid",
+      "background": "#FBBF24",
+      "ink": "#451A03",
+      "ratio": 8.971907798188035
+    },
+    {
+      "theme": "dark",
+      "family": "info",
+      "treatment": "soft",
+      "background": "#0C4A6E",
+      "ink": "#BAE6FD",
+      "ratio": 7.127370839302144
+    },
+    {
+      "theme": "dark",
+      "family": "info",
+      "treatment": "solid",
+      "background": "#38BDF8",
+      "ink": "#082F49",
+      "ratio": 6.478356021506126
+    },
+    {
+      "theme": "dark",
+      "family": "neutral",
+      "treatment": "soft",
+      "background": "#334155",
+      "ink": "#E2E8F0",
+      "ratio": 8.39949824990323
+    },
+    {
+      "theme": "dark",
+      "family": "neutral",
+      "treatment": "solid",
+      "background": "#CBD5E1",
+      "ink": "#0F172A",
+      "ratio": 12.024320295980338
+    },
+    {
+      "theme": "dark",
+      "family": "brand",
+      "treatment": "soft",
+      "background": "#4C1D95",
+      "ink": "#EDE9FE",
+      "ratio": 9.226570181042334
+    },
+    {
+      "theme": "dark",
+      "family": "brand",
+      "treatment": "solid",
+      "background": "#C4B5FD",
+      "ink": "#2E1065",
+      "ratio": 8.253559601297795
+    }
+  ],
+  "design_approval": "not granted; Atlas contextual before/after rendering and approval remain required"
+}

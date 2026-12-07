@@ -17,7 +17,9 @@ A package merge does not update pinned consumers or publish to npm.
 
 No environment probes apply. Check `npm pack --dry-run`, exports and
 `git diff --check`; CSS behavior changes need both-theme consumer verification.
-There is no configured npm test/build or automated contrast check here.
+There is no configured npm test/build script. Run the standard-library status
+and KB suites from [consumption](consumption.md); status contrast and browser
+theme evidence are package checks, not consumer visual approval or deployment.
 
 ```json
 {"scopes": {}, "rules": []}
@@ -45,3 +47,9 @@ The [December 6 Codex resume decision](../decisions/0003-resume-the-kb-chain-on-
 permits this KB chain's build and driver merge handoff during the Claude quota hold.
 Incomplete Claude candidate/evaluation evidence remains incomplete; the ruling
 does not establish both-engine operational acceptance or waive installed checks.
+
+For the brighter-status-token candidate, [decision 0004](../decisions/0004-proceed-with-the-status-token-pr-on-codex-claude-evidence-is.md)
+permits Codex PR creation, review, validation and driver handoff during the same
+quota hold. Claude operational evidence stays incomplete and owed at release
+closure after the recorded reset; a package review does not claim both-engine
+acceptance or authorize consumer adoption.
