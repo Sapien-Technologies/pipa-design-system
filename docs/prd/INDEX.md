@@ -4,7 +4,7 @@
 
 | PRD | Status | Active phase | Last update |
 |---|---|---|---|
-| [Brighter semantic status tokens](2026-12-06-brighter-status-tokens.md) | In Progress | Phase 2 — evidence and review | 2026-12-06 |
+| [Brighter semantic status tokens](2026-12-06-brighter-status-tokens.md) | In Progress | All phases built — review pending | 2026-12-06 |
 
 ## Completed
 

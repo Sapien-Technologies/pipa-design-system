@@ -1,6 +1,7 @@
 // Run with Playwright MCP browser_run_code_unsafe filename, serving this repo
 // using python3 -m http.server 8779 --bind 127.0.0.1. No browser dependency ships.
-async (page) => {
+async function test_theme_switch_in_browser(page) {
+  await page.route('**/favicon.ico', route => route.fulfill({ status: 204 }));
   await page.goto('http://127.0.0.1:8779/tokens.css');
   await page.setContent('<link rel="stylesheet" href="/tokens.css"><main></main>');
   await page.locator('link').evaluate(link => new Promise((resolve, reject) => {

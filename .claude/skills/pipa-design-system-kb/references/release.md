@@ -17,7 +17,9 @@ A package merge does not update pinned consumers or publish to npm.
 
 No environment probes apply. Check `npm pack --dry-run`, exports and
 `git diff --check`; CSS behavior changes need both-theme consumer verification.
-There is no configured npm test/build or automated contrast check here.
+There is no configured npm test/build script. Run the standard-library status
+and KB suites from [consumption](consumption.md); status contrast and browser
+theme evidence are package checks, not consumer visual approval or deployment.
 
 ```json
 {"scopes": {}, "rules": []}

@@ -76,7 +76,8 @@
         "theme": [
           "ST1",
           "ST2",
-          "ST3"
+          "ST3",
+          "ST7"
         ]
       }
     }
@@ -322,7 +323,8 @@
         "2026-12-06-brighter-status-tokens:fr003"
       ],
       "tests": [
-        "tests/test_status_tokens.py \u203a test_unrelated_contract_preserved"
+        "tests/test_status_tokens.py \u203a test_unrelated_contract_preserved",
+        "tests/status-theme-check.js \u203a test_theme_switch_in_browser"
       ]
     },
     {
@@ -380,16 +382,18 @@
     {
       "id": "ST6",
       "area": "status",
-      "title": "Candidate evidence records package boundary",
+      "title": "Immutable pushed candidate matches contrast evidence",
       "identities": [
         "maintainer"
       ],
       "priority": "P1",
       "kind": "regression",
       "steps": [
-        "Read owning KB token contract and immutable candidate evidence"
+        "Read GitHub commit and contents APIs at the full candidate SHA; compare CSS bytes",
+        "Run evidence contract test against recorded source hashes and regenerated measurements"
       ],
       "expect": [
+        "Candidate SHA is independently readable on GitHub and measured CSS is byte-identical",
         "Reproducible contrast evidence and token names exist; Atlas design sign-off remains separate"
       ],
       "source": "docs/prd/2026-12-06-brighter-status-tokens.md \u203a FR004",
@@ -401,6 +405,29 @@
       ],
       "tests": [
         "tests/test_status_tokens.py \u203a test_candidate_evidence_contract"
+      ]
+    },
+    {
+      "id": "ST7",
+      "area": "status",
+      "title": "Distinct tone accents and crisp borders",
+      "identities": [
+        "maintainer"
+      ],
+      "priority": "P1",
+      "kind": "regression",
+      "steps": [
+        "Run distinct-tone test and read candidate hue inventory"
+      ],
+      "expect": [
+        "Six distinct solid accents per theme; each border differs visibly from its tint with measured ratio greater than 1.5; this numerical check does not substitute for Atlas visual approval"
+      ],
+      "source": "docs/prd/2026-12-06-brighter-status-tokens.md \u203a Goals and Non-Goals",
+      "origin": {
+        "prd": "docs/prd/2026-12-06-brighter-status-tokens.md"
+      },
+      "tests": [
+        "tests/test_status_tokens.py \u203a test_distinct_tones_and_borders"
       ]
     }
   ],

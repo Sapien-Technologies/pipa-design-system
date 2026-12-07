@@ -1,5 +1,6 @@
 """Measure the actual semantic colors; no palette values are duplicated here."""
 import json
+import hashlib
 from pathlib import Path
 import re
 import subprocess
@@ -140,6 +141,13 @@ class StatusTokens(unittest.TestCase):
         reference = (ROOT / ".claude/skills/pipa-design-system-kb/references/tokens-and-themes.md").read_text()
         for text in ("on-solid", "opaque", "4.5:1", "Atlas", "design approval"):
             self.assertIn(text, reference)
+        report = json.loads((ROOT / "docs/validation/audits/2026-12-06-brighter-status-tokens-contrast.json").read_text())
+        self.assertRegex(report["candidate_sha"], r"^[0-9a-f]{40}$")
+        self.assertEqual(report["measurements"], measurements())
+        for name, digest in report["source_sha256"].items():
+            self.assertEqual(hashlib.sha256((ROOT / name).read_bytes()).hexdigest(), digest)
+        self.assertEqual(set(report["source_sha256"]), {"tokens.css", "theme-bridge.css"})
+        self.assertIn("not granted", report["design_approval"])
 
 
 if __name__ == "__main__":

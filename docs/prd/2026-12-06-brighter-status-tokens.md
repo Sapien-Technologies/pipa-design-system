@@ -1,8 +1,8 @@
 # [IN PROGRESS] PRD: Brighter semantic status tokens
 
 **Status:** In Progress
-**Active phase:** Phase 2 — immutable evidence and review
-**Last transition:** 2026-12-06 (Phase 1 built and checked)
+**Active phase:** All phases built — review pending
+**Last transition:** 2026-12-06 (Immutable candidate and evidence published)
 **Ticket:** [pipa-design-system #9](https://github.com/Sapien-Technologies/pipa-design-system/issues/9)
 **Audit:** [Open questions](audits/2026-12-06-brighter-status-tokens-open-questions.md)
 
@@ -43,7 +43,7 @@ Ship six hue-consistent families with solid accent, visible soft tint, crisp bor
 | FR001 | Complete six semantic families | ✅ | As an Atlas maintainer I reuse status roles | Thirty names resolve in light and dark; existing semantic roles preserved |
 | FR002 | Readable soft and solid badges | ✅ | As a user I read small badge labels | Soft ink/tint and on-solid/solid each meet unrounded 4.5:1 in both themes; compositing and method recorded |
 | FR003 | Preserve package and theme contract | ✅ | As a consumer I upgrade deliberately | Bridge aliases resolve at use time, exports and adoption hold remain, unrelated declarations unchanged |
-| FR004 | Publish reviewable candidate evidence | ⬜ | As an Atlas designer I build contextual frames | Immutable pushed SHA, token inventory, contrast results and owning KB explain usage and consumer impact; no sign-off claimed |
+| FR004 | Publish reviewable candidate evidence | ✅ | As an Atlas designer I build contextual frames | Immutable pushed SHA, token inventory, contrast results and owning KB explain usage and consumer impact; no sign-off claimed |
 
 ## Edge Cases and Failure Scenarios
 
@@ -76,8 +76,9 @@ Small CSS/docs scope, two phases, self-confirmed by the outer auto chain. Implem
 - [x] Update only six status families in `tokens.css`; add fifteen inline bridge aliases.
 - [x] Run Python suites, computed-style light/dark/reset, package dry-run and KB checks.
 - [x] Address gap review: preserve distinct tones/borders; exercise real CSS cascade rather than claim parsed declarations prove it.
-- [ ] Bind immutable pushed candidate to measured CSS hashes; independently read it back.
-- [ ] Record 24 unrounded ratios and candidate usage, update matrix, review and gate.
+- [x] Bind immutable pushed candidate to measured CSS hashes; independently read it back.
+- [x] Record 24 unrounded ratios and candidate usage, update matrix.
+- [ ] Complete PR review and merge validation gate.
 
 Review focus: wrong solid ink, opaque fill assumptions, dark attribute removal, existing consumer triplets and frozen brand primitives. Tests cover each; subjective visual approval remains Atlas-owned.
 
@@ -86,5 +87,5 @@ Review focus: wrong solid ink, opaque fill assumptions, dark attribute removal, 
 - [x] Context and clarification grounded in issue and KB
 - [x] Scope, edge cases, rollback and test plan defined
 - [x] Audit predictions applied as inferred working assumptions; see sibling predictions
-- [ ] All requirements complete
-- [ ] KB and contrast evidence updated
+- [x] All requirements complete
+- [x] KB and contrast evidence updated
