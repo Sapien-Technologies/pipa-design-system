@@ -1,0 +1,8 @@
+{
+  "checks": [
+    {
+      "command": ["python3", "-B", "-m", "unittest", "discover", "-s", "tests", "-p", "test_*.py"],
+      "paths": ["tokens.css", "theme-bridge.css", "tests/test_status_tokens.py", "tests/test_kb_contract.py"]
+    }
+  ]
+}
