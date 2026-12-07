@@ -51,7 +51,7 @@
     {
       "id": "status",
       "label": "Semantic status colors",
-      "source": "docs/prd/2026-12-06-brighter-status-tokens.md",
+      "source": "docs/prd/completed/2026-12-06-brighter-status-tokens.md",
       "paths": [
         "tokens.css",
         "theme-bridge.css"
@@ -90,7 +90,7 @@
         "area": "knowledge"
       },
       {
-        "path": "docs/prd/2026-12-06-brighter-status-tokens.md",
+        "path": "docs/prd/completed/2026-12-06-brighter-status-tokens.md",
         "heading": "Functional Requirements",
         "area": "status"
       }
@@ -263,9 +263,9 @@
       "expect": [
         "All six families supply tint, border, ink, solid and on-solid in both themes, each exposed through a matching inline bridge alias"
       ],
-      "source": "docs/prd/2026-12-06-brighter-status-tokens.md \u203a FR001",
+      "source": "docs/prd/completed/2026-12-06-brighter-status-tokens.md \u203a FR001",
       "origin": {
-        "prd": "docs/prd/2026-12-06-brighter-status-tokens.md"
+        "prd": "docs/prd/completed/2026-12-06-brighter-status-tokens.md"
       },
       "covers": [
         "2026-12-06-brighter-status-tokens:fr001"
@@ -289,9 +289,9 @@
       "expect": [
         "Every one of 24 theme/family/treatment pairs meets unrounded 4.5:1; opaque fill is independent of host backdrop"
       ],
-      "source": "docs/prd/2026-12-06-brighter-status-tokens.md \u203a FR002",
+      "source": "docs/prd/completed/2026-12-06-brighter-status-tokens.md \u203a FR002",
       "origin": {
-        "prd": "docs/prd/2026-12-06-brighter-status-tokens.md"
+        "prd": "docs/prd/completed/2026-12-06-brighter-status-tokens.md"
       },
       "covers": [
         "2026-12-06-brighter-status-tokens:fr002"
@@ -315,9 +315,9 @@
       "expect": [
         "Removing dark attribute restores root values; no system preference rule; unrelated declarations, primitive colors, exports and pipa-web hold remain"
       ],
-      "source": "docs/prd/2026-12-06-brighter-status-tokens.md \u203a FR003",
+      "source": "docs/prd/completed/2026-12-06-brighter-status-tokens.md \u203a FR003",
       "origin": {
-        "prd": "docs/prd/2026-12-06-brighter-status-tokens.md"
+        "prd": "docs/prd/completed/2026-12-06-brighter-status-tokens.md"
       },
       "covers": [
         "2026-12-06-brighter-status-tokens:fr003"
@@ -342,9 +342,9 @@
       "expect": [
         "Malformed or unsupported colors and cycles fail measurement rather than produce a contrast pass"
       ],
-      "source": "docs/prd/2026-12-06-brighter-status-tokens.md \u203a FR002",
+      "source": "docs/prd/completed/2026-12-06-brighter-status-tokens.md \u203a FR002",
       "origin": {
-        "prd": "docs/prd/2026-12-06-brighter-status-tokens.md"
+        "prd": "docs/prd/completed/2026-12-06-brighter-status-tokens.md"
       },
       "covers": [
         "2026-12-06-brighter-status-tokens:fr002"
@@ -368,9 +368,9 @@
       "expect": [
         "Opaque black/white measures 21:1; identical colors 1:1; half-alpha compositing resolves correctly"
       ],
-      "source": "docs/prd/2026-12-06-brighter-status-tokens.md \u203a FR002",
+      "source": "docs/prd/completed/2026-12-06-brighter-status-tokens.md \u203a FR002",
       "origin": {
-        "prd": "docs/prd/2026-12-06-brighter-status-tokens.md"
+        "prd": "docs/prd/completed/2026-12-06-brighter-status-tokens.md"
       },
       "covers": [
         "2026-12-06-brighter-status-tokens:fr002"
@@ -396,9 +396,9 @@
         "Candidate SHA is independently readable on GitHub and measured CSS is byte-identical",
         "Reproducible contrast evidence and token names exist; Atlas design sign-off remains separate"
       ],
-      "source": "docs/prd/2026-12-06-brighter-status-tokens.md \u203a FR004",
+      "source": "docs/prd/completed/2026-12-06-brighter-status-tokens.md \u203a FR004",
       "origin": {
-        "prd": "docs/prd/2026-12-06-brighter-status-tokens.md"
+        "prd": "docs/prd/completed/2026-12-06-brighter-status-tokens.md"
       },
       "covers": [
         "2026-12-06-brighter-status-tokens:fr004"
@@ -422,9 +422,9 @@
       "expect": [
         "Six distinct solid accents per theme; each border differs visibly from its tint with measured ratio greater than 1.5; this numerical check does not substitute for Atlas visual approval"
       ],
-      "source": "docs/prd/2026-12-06-brighter-status-tokens.md \u203a Goals and Non-Goals",
+      "source": "docs/prd/completed/2026-12-06-brighter-status-tokens.md \u203a Goals and Non-Goals",
       "origin": {
-        "prd": "docs/prd/2026-12-06-brighter-status-tokens.md"
+        "prd": "docs/prd/completed/2026-12-06-brighter-status-tokens.md"
       },
       "tests": [
         "tests/test_status_tokens.py \u203a test_distinct_tones_and_borders"

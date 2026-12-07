@@ -1,10 +1,11 @@
-# [IN PROGRESS] PRD: Brighter semantic status tokens
+# [COMPLETE] PRD: Brighter semantic status tokens
 
-**Status:** In Progress
-**Active phase:** All phases built — review pending
-**Last transition:** 2026-12-06 (Immutable candidate and evidence published)
+**Status:** Complete
+**Active phase:** — (shipped)
+**Shipped:** 2026-12-06
+**Last transition:** 2026-12-06 (Completed and archived)
 **Ticket:** [pipa-design-system #9](https://github.com/Sapien-Technologies/pipa-design-system/issues/9)
-**Audit:** [Open questions](audits/2026-12-06-brighter-status-tokens-open-questions.md)
+**Audit:** [Open questions](../audits/2026-12-06-brighter-status-tokens-open-questions.md)
 
 ## Overview
 
