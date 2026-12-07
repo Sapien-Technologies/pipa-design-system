@@ -1,6 +1,7 @@
 # [COMPLETE] PRD: Brighter semantic status tokens
 
 **Status:** Complete
+**Review record:** docs/reviews/2026-12-06-pr10-brighter-status-tokens.md
 **Active phase:** — (shipped)
 **Shipped:** 2026-12-06
 **Last transition:** 2026-12-06 (Completed and archived)
@@ -79,7 +80,7 @@ Small CSS/docs scope, two phases, self-confirmed by the outer auto chain. Implem
 - [x] Address gap review: preserve distinct tones/borders; exercise real CSS cascade rather than claim parsed declarations prove it.
 - [x] Bind immutable pushed candidate to measured CSS hashes; independently read it back.
 - [x] Record 24 unrounded ratios and candidate usage, update matrix.
-- [ ] Complete PR review and merge validation gate.
+- [x] Complete independent PR review; one audit metadata nit fixed in `4a62e29`. Final validation is the chain's next step.
 
 Review focus: wrong solid ink, opaque fill assumptions, dark attribute removal, existing consumer triplets and frozen brand primitives. Tests cover each; subjective visual approval remains Atlas-owned.
 
