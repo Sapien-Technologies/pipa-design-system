@@ -2,6 +2,7 @@
 
 **Status:** Complete
 **Review record:** docs/reviews/2026-12-06-pr10-brighter-status-tokens.md
+**Review record:** docs/reviews/2026-12-07-pr13-brighter-status-release.md (release record)
 **Active phase:** — (shipped)
 **Shipped:** 2026-12-06
 **Last transition:** 2026-12-06 (Completed and archived)

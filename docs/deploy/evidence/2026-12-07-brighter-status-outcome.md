@@ -46,6 +46,8 @@ Accepted decision 0004 at the merged revision scoped the previously owed Claude
 evidence; these receipts satisfy that operational obligation at the tested SHA.
 They do not constitute Atlas contextual rendering approval, Glen's palette
 sign-off, consumer adoption, or clearance of README's pipa-web S21 hold.
-Inherited KB6 debt remains issue #11. The release-record PR still needs its own
-review/validation and driver merge before final archival; no merge authority is
-claimed by this dispatch.
+Inherited KB6 debt remains issue #11. Release-record PR #13 passed independent
+review with zero findings and validation-matrix success; final metadata is audited
+again after push. Driver merge remains before final archival. Automatic record
+authority refuses the KB release-reference path and unlisted base; the chain's
+merge stop preserves that refusal. No merge authority is claimed by this dispatch.
