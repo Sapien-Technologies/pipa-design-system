@@ -1,5 +1,9 @@
 # Brighter status tokens: post-merge closure in progress
 
+Historical December 6 observation, superseded by the
+[December 7 verified outcome](2026-12-07-brighter-status-outcome.md).
+The incomplete evidence below describes that earlier session only.
+
 PR #10 was read fresh from GitHub: merged by glenturner at 2026-12-07T02:01:11Z,
 SHA `4123dde51b69f65c9a2d4bd28ec63f3df717300b`. The dispatch merged nothing.
 

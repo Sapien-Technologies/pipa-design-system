@@ -1,0 +1,23 @@
+{
+  "sha": "4123dde51b69f65c9a2d4bd28ec63f3df717300b",
+  "repo": "Sapien-Technologies/pipa-design-system",
+  "outcome": "none",
+  "verdict": "PASS",
+  "environments": [],
+  "release_reference": ".claude/skills/pipa-design-system-kb/references/release.md",
+  "plan_result": "nothing to release: Environments: none",
+  "tested_sha": "a04b15961346e2a2103236f19b9a4696d766863c",
+  "operational_receipt": "docs/deploy/evidence/2026-12-07-brighter-status-installed.json",
+  "checks": {
+    "unittest": "10 passed through operational verifier",
+    "npm_pack_dry_run": "4 expected files; no archive created",
+    "kb_lint": "0 errors; 4 explained existing import and consumer-path checks",
+    "endpoints": "0 leads; 0 problems",
+    "dependencies": "0 libraries; 0 problems",
+    "documentation_integrity": "no blocking findings",
+    "claude_and_codex": "PASS, including independent remote readback and cleanup"
+  },
+  "slack_receipt": "D0AJ15784CD:1796666492.084339",
+  "consumer_adoption": false,
+  "rollback": "not needed; reviewed package revert or consumer prior Git pin"
+}

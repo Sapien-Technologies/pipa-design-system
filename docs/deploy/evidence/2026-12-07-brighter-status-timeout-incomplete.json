@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "host": "Glens-Mac-mini",
+  "sha": "a04b15961346e2a2103236f19b9a4696d766863c",
+  "repo": "Sapien-Technologies/pipa-design-system",
+  "phase": "installed",
+  "tool_sha": "b0836b64c2143a568d0b056b47dac154c2b7cfdb",
+  "launcher_sha": "b0836b64c2143a568d0b056b47dac154c2b7cfdb",
+  "started": 1796666084.2185202,
+  "configuration": "1a4d06d1793b33e635f45c4d115d998774821366162873ea4a09fad8f5db827a",
+  "engines": [],
+  "probe_sha256": "ea0baf89e62e20e25c00af8f9e9e192f02f3b9dd3a16b62f70050eac6d5d02a7",
+  "verdict": "INCOMPLETE",
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py"
+      ],
+      "paths": [
+        "tokens.css",
+        "theme-bridge.css",
+        "tests/test_status_tokens.py",
+        "tests/test_kb_contract.py"
+      ],
+      "exit_code": 0,
+      "output_sha256": "1173b97f3b4a9b80377ede8e18f44a77ef68eeaa7f7ab530e66e86335111ef8a"
+    }
+  ],
+  "attempts": [
+    {
+      "engine": "codex",
+      "run": "2326a94bb41246988f245b438455f8b6",
+      "ref": "refs/heads/mini-probe/2326a94bb41246988f245b438455f8b6",
+      "sha": "a04b15961346e2a2103236f19b9a4696d766863c"
+    }
+  ],
+  "finished": 1796666325.783186
+}

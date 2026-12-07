@@ -53,3 +53,15 @@ permits Codex PR creation, review, validation and driver handoff during the same
 quota hold. Claude operational evidence stays incomplete and owed at release
 closure after the recorded reset; a package review does not claim both-engine
 acceptance or authorize consumer adoption.
+
+PR #10's no-environment release was verified on December 7 at installed
+descendant `a04b15961346e2a2103236f19b9a4696d766863c`, containing merged
+`4123dde51b69f65c9a2d4bd28ec63f3df717300b`. The
+[operational receipt](../../../../docs/deploy/evidence/2026-12-07-brighter-status-installed.json)
+records successful Claude and Codex production-launcher operations, independent
+GitHub readback and cleanup, and package regression checks. This satisfies the
+scoped outstanding operational evidence at that tested revision; subsequent
+revisions require their own verification when applicable. See the
+[outcome](../../../../docs/deploy/evidence/2026-12-07-brighter-status-outcome.md)
+for the Slack receipt and release limits. Consumer adoption, Atlas contextual
+audit/design approval and README's pipa-web hold remain with their owners.
