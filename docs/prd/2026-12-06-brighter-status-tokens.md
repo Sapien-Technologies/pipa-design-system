@@ -1,8 +1,8 @@
-# [DRAFT] PRD: Brighter semantic status tokens
+# [IN PROGRESS] PRD: Brighter semantic status tokens
 
-**Status:** Draft
-**Active phase:** —
-**Last transition:** 2026-12-06 (Draft created)
+**Status:** In Progress
+**Active phase:** Phase 2 — immutable evidence and review
+**Last transition:** 2026-12-06 (Phase 1 built and checked)
 **Ticket:** [pipa-design-system #9](https://github.com/Sapien-Technologies/pipa-design-system/issues/9)
 **Audit:** [Open questions](audits/2026-12-06-brighter-status-tokens-open-questions.md)
 
@@ -40,9 +40,9 @@ Ship six hue-consistent families with solid accent, visible soft tint, crisp bor
 
 | ID | Description | Status | User story | Expected outcome |
 |---|---|---|---|---|
-| FR001 | Complete six semantic families | ⬜ | As an Atlas maintainer I reuse status roles | Thirty names resolve in light and dark; existing semantic roles preserved |
-| FR002 | Readable soft and solid badges | ⬜ | As a user I read small badge labels | Soft ink/tint and on-solid/solid each meet unrounded 4.5:1 in both themes; compositing and method recorded |
-| FR003 | Preserve package and theme contract | ⬜ | As a consumer I upgrade deliberately | Bridge aliases resolve at use time, exports and adoption hold remain, unrelated declarations unchanged |
+| FR001 | Complete six semantic families | ✅ | As an Atlas maintainer I reuse status roles | Thirty names resolve in light and dark; existing semantic roles preserved |
+| FR002 | Readable soft and solid badges | ✅ | As a user I read small badge labels | Soft ink/tint and on-solid/solid each meet unrounded 4.5:1 in both themes; compositing and method recorded |
+| FR003 | Preserve package and theme contract | ✅ | As a consumer I upgrade deliberately | Bridge aliases resolve at use time, exports and adoption hold remain, unrelated declarations unchanged |
 | FR004 | Publish reviewable candidate evidence | ⬜ | As an Atlas designer I build contextual frames | Immutable pushed SHA, token inventory, contrast results and owning KB explain usage and consumer impact; no sign-off claimed |
 
 ## Edge Cases and Failure Scenarios
@@ -67,6 +67,19 @@ No hosted environments. Publish a pushed Git candidate; consumers upgrade separa
 ## Open Questions
 
 OQ001 and OQ002 are implementation assumptions delegated to independent audit predictions, applied under the joined planning policy. No unknown product scope blocks this package candidate. The exact replacement palette remains unapproved until Atlas's design gate.
+
+## Implementation plan and review focus
+
+Small CSS/docs scope, two phases, self-confirmed by the outer auto chain. Implement directly; independent reviewers cover planning, validation gaps and the final PR. No implementation agents.
+
+- [x] Write failing family and contrast tests; baseline lacked solid roles and explicit borders.
+- [x] Update only six status families in `tokens.css`; add fifteen inline bridge aliases.
+- [x] Run Python suites, computed-style light/dark/reset, package dry-run and KB checks.
+- [x] Address gap review: preserve distinct tones/borders; exercise real CSS cascade rather than claim parsed declarations prove it.
+- [ ] Bind immutable pushed candidate to measured CSS hashes; independently read it back.
+- [ ] Record 24 unrounded ratios and candidate usage, update matrix, review and gate.
+
+Review focus: wrong solid ink, opaque fill assumptions, dark attribute removal, existing consumer triplets and frozen brand primitives. Tests cover each; subjective visual approval remains Atlas-owned.
 
 ## Completion Checklist
 
