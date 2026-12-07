@@ -1,7 +1,7 @@
 # Coverage audit: pipa-design-system
 
 **Verdict:** PASS  
-**Commit:** cee658cda  **Base:** origin/main  **Matrix:** `docs/validation/matrix.json`  
+**Commit:** 541893e65  **Base:** origin/main  **Matrix:** `docs/validation/matrix.json`
 **Affected areas:** knowledge, status  
 **Scenarios in scope:** 13  **Blocking:** 0  **Needs a human:** 0  **Gaps:** 1
 
