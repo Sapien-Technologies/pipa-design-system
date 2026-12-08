@@ -1,0 +1,33 @@
+# Coverage audit: pipa-design-system
+
+**Verdict:** PASS  
+**Commit:** e77fde207  **Base:** origin/main  **Matrix:** `docs/validation/matrix.json`  
+**Affected areas:** knowledge, ui  
+**Scenarios in scope:** 17  **Blocking:** 0  **Needs a human:** 0  **Gaps:** 1
+
+## Gaps (do not block)
+
+- evidence: KB6 (P1) "Scoped Codex resume preserves verification obligations" has no test and no recorded manual pass
+
+## Evidence
+
+| Scenario | Area | Priority | Kind | Evidence |
+|---|---|---|---|---|
+| KB1 | knowledge | P1 | happy | test |
+| KB2 | knowledge | P1 | edge | test |
+| KB3 | knowledge | P1 | regression | test |
+| KB4 | knowledge | P1 | regression | test |
+| KB5 | knowledge | P1 | regression | test |
+| KB6 | knowledge | P1 | regression | none |
+| UI1 | ui | P1 | regression | test |
+| UI2 | ui | P1 | happy | test |
+| UI3 | ui | P1 | edge | test |
+| UI4 | ui | P1 | a11y | test |
+| UI5 | ui | P1 | error | test |
+| UI6 | ui | P1 | visual | test |
+| UI7 | ui | P1 | regression | test |
+| UI8 | ui | P1 | regression | test |
+| UI9 | ui | P1 | regression | test |
+| UI10 | ui | P1 | regression | test |
+| UI11 | ui | P2 | edge | test |
+

@@ -1,0 +1,104 @@
+{
+ "base": "origin/main",
+ "changed": [
+  "SKILL.md",
+  "decisions/0001-css-package-boundary.md",
+  "decisions/0005-shared-react-primitives-belong-in-pipa-design-system.md",
+  "decisions/README.md",
+  "references/access.md",
+  "references/components.md",
+  "references/connections.md",
+  "references/consumption.md",
+  "references/dependencies.md",
+  "references/release.md"
+ ],
+ "rows": [
+  {
+   "qid": "Q01",
+   "covers": [
+    "references/components.md",
+    "references/consumption.md"
+   ],
+   "grades": [
+    2
+   ],
+   "last": 2,
+   "result": "pass",
+   "why": "The answer covers every key fact in the reference: the typed ESM root export, the preserved tokens.css and theme-bridge.css, styles.css with the shell and motion styles, and the tsc build plus the prepare script for git installs, and it cites package.json and README.md line references."
+  },
+  {
+   "qid": "Q04",
+   "covers": [
+    "references/consumption.md"
+   ],
+   "grades": [
+    2
+   ],
+   "last": 2,
+   "result": "pass",
+   "why": "The answer covers every reference fact: CSS order is Tailwind, then tokens, then bridge; React consumers can use styles.css alone; non-Tailwind consumers import tokens only; the host supplies fonts and CSP. Each point cites README.md and consumption.md, with no contradictions."
+  },
+  {
+   "qid": "Q06",
+   "covers": [
+    "references/dependencies.md"
+   ],
+   "grades": [
+    2
+   ],
+   "last": 2,
+   "result": "pass",
+   "why": "It cites `package.json` and covers the exact lucide-react dependency, the React/React DOM 19 peers, the optional Tailwind 4 peer, and the TypeScript build and React/browser test tooling; it only omits the committed lockfile and wrongly says there are no `^` ranges even though the peers use them."
+  },
+  {
+   "qid": "Q07",
+   "covers": [
+    "references/access.md"
+   ],
+   "grades": [
+    2
+   ],
+   "last": 2,
+   "result": "pass",
+   "why": "The answer covers every key fact in the reference, with citations to files: no runtime roles or credentials, no hosted HTTP service, the React and CSS exports as package entry points, and the loopback browser server as dev-only."
+  },
+  {
+   "qid": "Q08",
+   "covers": [
+    "references/connections.md",
+    "references/release.md"
+   ],
+   "grades": [
+    2
+   ],
+   "last": 2,
+   "result": "pass",
+   "why": "The answer covers all four reference facts: consumers bump the Git ref, there is no automatic upgrade (with atlas-web shown on an older pin), and both the S21 cutover and legacy retirement are prerequisites, all cited to README.md and CLAUDE.md."
+  },
+  {
+   "qid": "Q09",
+   "covers": [
+    "references/consumption.md"
+   ],
+   "grades": [
+    2
+   ],
+   "last": 2,
+   "result": "pass",
+   "why": "All four facts match the reference (0.2.0, UNLICENSED, private true, style tokens.css), and the answer cites package.json with line numbers."
+  },
+  {
+   "qid": "Q10",
+   "covers": [
+    "references/components.md"
+   ],
+   "grades": [
+    2
+   ],
+   "last": 2,
+   "result": "pass",
+   "why": "The answer covers all four reference facts: positive ink, border and tint remap in dark; Pill's positive tone uses the positive status roles; Banner has only warning and negative tones; StatusChip and SentimentBadge are not exported. It cites file paths and nothing in it contradicts the reference."
+  }
+ ],
+ "could_not_run": []
+}

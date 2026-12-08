@@ -29,15 +29,15 @@ focus at leave start; the hook does not implement an overlay or focus trap.
 
 | Component | Kind | Motion | Input | Reduced motion |
 |---|---|---|---|---|
-| Button, IconButton | primitive | Named feedback transitions | Native disabled/busy semantics; synchronous caller handler | No transition |
+| Button, IconButton | primitive | Static; no package transition | Native disabled/busy semantics; synchronous caller handler | Static |
 | OrbButton | primitive | Hover scale uses motion-fade/ease-linear | Consumer label supplies aria-label/title; synchronous handler | No scale/transition |
 | Rail, RailItem, RailToggle | primitive | Width uses motion-layout | Consumer brand/collapsed state; click calls handler; accessible count retains total beyond visual 99+ | No resize transition |
 | NavLink, BottomNav/Item | primitive | No enter/leave animation | Injected router link or native anchor; active aria-current; no requests | Static |
 | TopBar, GlassCard, Eyebrow | primitive | No enter/leave animation | Static composition | Static |
 | Pill, Banner, EmptyState | primitive | No enter/leave animation | Intrinsic badge width, status/alert roles; consumer actions | Static |
-| SegmentedControl | primitive | Named feedback transition | Immediate onChange; consumer value determines aria-pressed | No transition |
+| SegmentedControl | primitive | Static; no package transition | Immediate onChange; consumer value determines aria-pressed | Static |
 | Skeleton, LoadingSkeleton/TableRow | primitive | Named shimmer | No input; shapes and screen-reader-only status | Shimmer stopped |
-| Tooltip | primitive | Named hint delay/fade | data-tip on focusable child; fine-pointer hover or keyboard focus | No transition |
+| Tooltip | primitive | Named hint delay/fade in collapsed rail context | Adds data-tip to focusable child; collapsed rail CSS handles fine-pointer hover and keyboard focus | No transition in rail |
 | ThemeProvider, ThemeControl/Status | primitive | No animation | Immediate selection, custom key, blocked storage fallback, OS/cross-tab updates including clear | Static |
 
 `createThemeInitScript({theme, rail})` runs before first paint and uses the same
@@ -46,3 +46,7 @@ string escapes HTML script terminators and Unicode separators. Consumers own
 nonce/hash policy and must keep keys stable. No product brand provider or logo is
 shipped. The [extraction decision](../decisions/0005-shared-react-primitives-belong-in-pipa-design-system.md)
 does not authorize consumer adoption or clear the pipa-web hold.
+
+Tooltip only adds the attribute. The bundled tooltip selector is scoped to the
+collapsed rail and rail toggle; a tooltip on an arbitrary child outside that
+context needs consumer styling. No generic popup or focus trap is implied.

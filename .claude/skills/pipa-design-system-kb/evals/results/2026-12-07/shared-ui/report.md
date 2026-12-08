@@ -13,4 +13,8 @@ supports positive. `committed-ambiguous-key.json` preserves this failed run.
 The corrected question asks the positive remaps and each component's supported
 tones separately. Its key is derived from Banner.tsx, Pill.tsx, shell.css and
 src/index.ts, without changing code, token values, or lowering a grade threshold.
-The corrected committed-source rerun is pending; no pass is claimed yet.
+The corrected committed-source rerun is `changed-results.json`: seven affected
+questions ran, all graded 2, no regression. Q06's judge rationale still notes an
+imprecise statement about peer ranges; `package.json` remains authoritative and
+declares caret ranges for peers. This changed-page evaluation does not replace
+the historical sealed two-engine evaluation or establish full KB quality.
