@@ -2,9 +2,9 @@
   "app": {
     "name": "pipa-design-system",
     "repo": "pipa-design-system",
-    "ref": "feat/brighter-status-tokens",
-    "generated": "2026-12-06",
-    "run": "2026-12-06-brighter-status"
+    "ref": "feat/shared-ui-components",
+    "generated": "2026-12-07",
+    "run": "2026-12-07-shared-ui"
   },
   "identities": [
     {
@@ -80,6 +80,58 @@
           "ST7"
         ]
       }
+    },
+    {
+      "id": "ui",
+      "label": "Shared React package",
+      "source": "docs/prd/2026-12-07-shared-ui-components.md",
+      "paths": [
+        "src/**",
+        "styles.css",
+        "package.json",
+        "tsconfig*.json",
+        "vitest.config.ts",
+        ".npmrc",
+        ".nvmrc",
+        ".github/workflows/**",
+        "scripts/**"
+      ],
+      "checklist": {
+        "network": "n/a: primitives make no requests; Git distribution is installation only",
+        "auth": "n/a: no identity implementation; consumers own sign-in",
+        "permission": "n/a: controls accept disabled props and add no authorization",
+        "data": [
+          "UI2",
+          "UI6"
+        ],
+        "concurrency": [
+          "UI3",
+          "UI4",
+          "UI11"
+        ],
+        "lifecycle": [
+          "UI1",
+          "UI3",
+          "UI4",
+          "UI9",
+          "UI10"
+        ],
+        "input": [
+          "UI2",
+          "UI3",
+          "UI5"
+        ],
+        "a11y": [
+          "UI2",
+          "UI4",
+          "UI6"
+        ],
+        "theme": [
+          "UI3",
+          "UI6",
+          "UI7"
+        ]
+      }
     }
   ],
   "inventory": {
@@ -93,6 +145,11 @@
         "path": "docs/prd/completed/2026-12-06-brighter-status-tokens.md",
         "heading": "Functional Requirements",
         "area": "status"
+      },
+      {
+        "path": "docs/prd/2026-12-07-shared-ui-components.md",
+        "heading": "Functional Requirements",
+        "area": "ui"
       }
     ],
     "waived": []
@@ -429,7 +486,308 @@
       "tests": [
         "tests/test_status_tokens.py \u203a test_distinct_tones_and_borders"
       ]
+    },
+    {
+      "id": "UI1",
+      "area": "ui",
+      "title": "Packed ESM, CommonJS and CSS consumption",
+      "identities": [
+        "maintainer"
+      ],
+      "priority": "P1",
+      "kind": "regression",
+      "source": "docs/prd/2026-12-07-shared-ui-components.md \u203a FR001",
+      "origin": {
+        "prd": "docs/prd/2026-12-07-shared-ui-components.md"
+      },
+      "covers": [
+        "2026-12-07-shared-ui-components:fr001"
+      ],
+      "tests": [
+        "tests/exports.test.ts \u203a exports only the supported entries",
+        "scripts/package-smoke.mjs \u203a packed consumption"
+      ],
+      "steps": [
+        "Install and import the packed package without browser globals",
+        "Typecheck a consumer and compile its stylesheet"
+      ],
+      "expect": [
+        "Both legacy CSS paths survive; Node import/require and declarations work; Git prepare builds output"
+      ]
+    },
+    {
+      "id": "UI2",
+      "area": "ui",
+      "title": "Portable primitives preserve semantics and alternate branding",
+      "identities": [
+        "maintainer"
+      ],
+      "priority": "P1",
+      "kind": "happy",
+      "source": "docs/prd/2026-12-07-shared-ui-components.md \u203a FR002",
+      "origin": {
+        "prd": "docs/prd/2026-12-07-shared-ui-components.md"
+      },
+      "covers": [
+        "2026-12-07-shared-ui-components:fr002"
+      ],
+      "tests": [
+        "tests/primitives.test.tsx",
+        "tests/brand.test.tsx"
+      ],
+      "steps": [
+        "Render every primitive and navigation fallback with alternate brand",
+        "Click controls, exercise disabled actions, counts 0/99/100 and label injection"
+      ],
+      "expect": [
+        "Existing classes and ARIA roles persist; no product name imported; router links injectable; full total accessible"
+      ]
+    },
+    {
+      "id": "UI3",
+      "area": "ui",
+      "title": "Configurable no-flash theme and storage lifecycle",
+      "identities": [
+        "maintainer"
+      ],
+      "priority": "P1",
+      "kind": "edge",
+      "source": "docs/prd/2026-12-07-shared-ui-components.md \u203a FR004",
+      "origin": {
+        "prd": "docs/prd/2026-12-07-shared-ui-components.md"
+      },
+      "covers": [
+        "2026-12-07-shared-ui-components:fr004"
+      ],
+      "tests": [
+        "tests/theme.test.tsx",
+        "tests/theme-script.test.ts"
+      ],
+      "steps": [
+        "Use default and custom keys with stored light/dark/system, unknown values and blocked storage",
+        "Change preference and OS setting; send another-tab event"
+      ],
+      "expect": [
+        "Provider and init script use identical configured keys; instant selection, reload and cross-tab behavior preserved; storage failures never prevent theme fallback"
+      ]
+    },
+    {
+      "id": "UI4",
+      "area": "ui",
+      "title": "Overlay leave, reopen and reduced motion",
+      "identities": [
+        "maintainer"
+      ],
+      "priority": "P1",
+      "kind": "a11y",
+      "source": "docs/prd/2026-12-07-shared-ui-components.md \u203a FR003",
+      "origin": {
+        "prd": "docs/prd/2026-12-07-shared-ui-components.md"
+      },
+      "covers": [
+        "2026-12-07-shared-ui-components:fr003"
+      ],
+      "tests": [
+        "tests/presence.test.tsx",
+        "tests/motion.test.ts"
+      ],
+      "steps": [
+        "Close and reopen while leaving; advance timers; repeat with reduced motion"
+      ],
+      "expect": [
+        "Held overlay leaves for named duration; reopened state is retained; reduced motion closes immediately; closing CSS disables pointer input"
+      ]
+    },
+    {
+      "id": "UI5",
+      "area": "ui",
+      "title": "Configuration cannot terminate an inline script",
+      "identities": [
+        "maintainer"
+      ],
+      "priority": "P1",
+      "kind": "error",
+      "source": "docs/prd/2026-12-07-shared-ui-components.md \u203a FR004",
+      "origin": {
+        "prd": "docs/prd/2026-12-07-shared-ui-components.md"
+      },
+      "covers": [
+        "2026-12-07-shared-ui-components:fr004"
+      ],
+      "tests": [
+        "tests/theme-script.test.ts"
+      ],
+      "steps": [
+        "Generate init script with quotes, Unicode separators and HTML closing-script characters"
+      ],
+      "expect": [
+        "Configuration round-trips safely; script neither terminates HTML nor executes key text; malformed stored preference follows System"
+      ]
+    },
+    {
+      "id": "UI6",
+      "area": "ui",
+      "title": "Original and extracted primitive screenshot equality",
+      "identities": [
+        "maintainer"
+      ],
+      "priority": "P1",
+      "kind": "visual",
+      "source": "docs/prd/2026-12-07-shared-ui-components.md \u203a FR005",
+      "origin": {
+        "prd": "docs/prd/2026-12-07-shared-ui-components.md"
+      },
+      "covers": [
+        "2026-12-07-shared-ui-components:fr005"
+      ],
+      "tests": [
+        "tests/browser/parity.spec.ts"
+      ],
+      "steps": [
+        "Compare original/extracted fixtures with identical tokens and fonts at desktop and phone in both themes",
+        "Exercise collapsed rail, tooltips, reduced motion and theme control"
+      ],
+      "expect": [
+        "Screenshots match exactly; original source revision and equal-token boundary recorded; this does not claim Atlas app adoption"
+      ]
+    },
+    {
+      "id": "UI7",
+      "area": "ui",
+      "title": "Styles retain prototype classes and named motion values",
+      "identities": [
+        "maintainer"
+      ],
+      "priority": "P1",
+      "kind": "regression",
+      "source": "docs/prd/2026-12-07-shared-ui-components.md \u203a FR003",
+      "origin": {
+        "prd": "docs/prd/2026-12-07-shared-ui-components.md"
+      },
+      "covers": [
+        "2026-12-07-shared-ui-components:fr003"
+      ],
+      "tests": [
+        "tests/shell-css.test.ts",
+        "tests/motion.test.ts"
+      ],
+      "steps": [
+        "Compare shell selectors and motion keyframes to bounded immutable source fixtures"
+      ],
+      "expect": [
+        "CSS stays token-based with no raw colors outside tokens.css; named durations/easing and reduced-motion rules persist"
+      ]
+    },
+    {
+      "id": "UI8",
+      "area": "ui",
+      "title": "Contract and consumer separation stay accurate",
+      "identities": [
+        "maintainer"
+      ],
+      "priority": "P1",
+      "kind": "regression",
+      "source": "docs/prd/2026-12-07-shared-ui-components.md \u203a FR006",
+      "origin": {
+        "prd": "docs/prd/2026-12-07-shared-ui-components.md"
+      },
+      "covers": [
+        "2026-12-07-shared-ui-components:fr006"
+      ],
+      "tests": [
+        "tests/test_kb_contract.py \u203a test_entry_links_and_package_exports"
+      ],
+      "steps": [
+        "Read README, KB and manifest; run KB lint and inventories"
+      ],
+      "expect": [
+        "Exports and documented consumption agree; no pipa-web adoption or Atlas upgrade claimed; release remains no-environment"
+      ]
+    },
+    {
+      "id": "UI9",
+      "area": "ui",
+      "title": "Server layouts can read script exports beside client theme boundaries",
+      "priority": "P1",
+      "kind": "regression",
+      "identities": [
+        "maintainer"
+      ],
+      "source": "docs/prd/2026-12-07-shared-ui-components.md \u203a FR001",
+      "origin": {
+        "prd": "docs/prd/2026-12-07-shared-ui-components.md"
+      },
+      "covers": [
+        "2026-12-07-shared-ui-components:fr001"
+      ],
+      "tests": [
+        "tests/exports.test.ts"
+      ],
+      "steps": [
+        "Inspect every emitted client module and render server entry exports without DOM globals"
+      ],
+      "expect": [
+        "Theme and presence modules retain use-client; the root script is server-readable and no import mutates browser state"
+      ]
+    },
+    {
+      "id": "UI10",
+      "area": "ui",
+      "title": "Installed package alone supplies Skeleton width utility scan sources",
+      "priority": "P1",
+      "kind": "regression",
+      "identities": [
+        "maintainer"
+      ],
+      "source": "docs/prd/2026-12-07-shared-ui-components.md \u203a FR001",
+      "origin": {
+        "prd": "docs/prd/2026-12-07-shared-ui-components.md"
+      },
+      "covers": [
+        "2026-12-07-shared-ui-components:fr001"
+      ],
+      "tests": [
+        "scripts/package-smoke.mjs"
+      ],
+      "steps": [
+        "Compile minimal consumer CSS with no utility names in consumer source"
+      ],
+      "expect": [
+        "Built CSS contains all package-only Skeleton width utilities from packed JS source scanning"
+      ]
+    },
+    {
+      "id": "UI11",
+      "area": "ui",
+      "title": "Cross-tab storage clear restores System",
+      "priority": "P2",
+      "kind": "edge",
+      "identities": [
+        "maintainer"
+      ],
+      "source": "docs/prd/2026-12-07-shared-ui-components.md \u203a FR004",
+      "origin": {
+        "prd": "docs/prd/2026-12-07-shared-ui-components.md"
+      },
+      "covers": [
+        "2026-12-07-shared-ui-components:fr004"
+      ],
+      "tests": [
+        "tests/theme.test.tsx"
+      ],
+      "steps": [
+        "Start Dark, clear storage in another tab and dispatch null-key StorageEvent"
+      ],
+      "expect": [
+        "Preference returns to System immediately and follows OS"
+      ]
     }
   ],
-  "unverified": []
+  "unverified": [],
+  "audit": {
+    "test_presence": {
+      "e2e_command": "npm run test:browser",
+      "e2e_timeout": 240
+    }
+  }
 }

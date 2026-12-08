@@ -4,6 +4,7 @@
 
 | PRD | Status | Active phase | Last update |
 |---|---|---|---|
+| [Shared UI components](2026-12-07-shared-ui-components.md) | Draft | — | 2026-12-07 |
 
 ## Completed
 

@@ -1,6 +1,6 @@
 # CSS package boundary
 
-- **Status:** Accepted
+- **Status:** Superseded by [0005](0005-shared-react-primitives-belong-in-pipa-design-system.md) for the CSS-only boundary; existing CSS paths remain supported.
 - **Decided by:** inferred from code and existing README contract
 - **Date:** 2026-12-05
 - **Scope:** package exports and consumer ownership
