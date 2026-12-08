@@ -64,12 +64,12 @@ so the existing source UI is the design baseline.
 
 | ID | Description | Status | User story | Expected outcome |
 |---|---|---|---|---|
-| FR001 | Add typed React ESM entry and styles export; preserve both CSS exports. | ⬜ | Developer installs a pinned ref. | Packed Git package builds and imports through ESM and require without top-level await; CSS users need no JS import. |
+| FR001 | Add typed React ESM entry and styles export; preserve both CSS exports. | ✅ | Developer installs a pinned ref. | Packed Git package builds and imports through ESM and require without top-level await; CSS users need no JS import. |
 | FR002 | Extract Button, IconButton, TopBar, Rail, RailItem, RailToggle, BottomNav/Item, NavLink, GlassCard, Pill, Banner, EmptyState, Eyebrow, OrbButton, SegmentedControl, Skeleton, LoadingSkeleton/TableRow, Tooltip and icons. | ✅ | Products reuse one UI implementation. | All exports render with original classes, semantics and behavior; brand arrives as props. |
 | FR003 | Extract shell, orb and motion CSS, usePresence and named values. | ✅ | Users retain appearance and motion. | Equivalent declarations; enter/leave, immediate interactions and reduced-motion behavior persist. |
 | FR004 | Extract configurable theme provider, controls and no-flash script. | ✅ | Consumers retain stored theme preferences. | System/light/dark, blocked storage, cross-tab changes and custom storage keys work; no product imports. |
 | FR005 | Move portable tests and prove visual compatibility. | ✅ | Maintainers can detect extraction regressions. | Render/theme/presence suites and screenshot comparisons pass in both themes at desktop/phone widths; source provenance recorded. |
-| FR006 | Update contract, KB and validation and provide reviewed PR. | ⬜ | Next consumer can adopt safely. | Package usage and consumer-owned brand/CSP documented; no consumer modified; no merge by this session. |
+| FR006 | Update contract, KB and validation for the PR handoff. | In Progress | Next consumer can adopt safely. | Docs and local checks are complete; workflow activation needs GitHub App Workflows write, then CI/review delivery. No consumer modified or merge performed. |
 
 ## User Stories and Edge Cases
 
@@ -107,6 +107,8 @@ HTML script termination characters. No credentials or user data enter the packag
 Each phase runs relevant local checks, changelog and doc-enforce, commits and pushes.
 CI runs once the PRD is complete. Estimated CI: one self-hosted Linux job, under
 five minutes; no paid service or budget change.
+The chain's separate PR creation/review steps verify the handoff after execution;
+they are delivery gates rather than component implementation requirements.
 
 ## Rollout and Rollback
 
@@ -129,6 +131,6 @@ package's gallery parity does not claim live app adoption or deployment.
 
 - [x] Context collection and clarification self-answered from dispatch and source
 - [x] Independent audit applied (three inferred working defaults, no human confirmation)
-- [ ] Requirements and edge cases validated with tests
-- [ ] All requirements complete
-- [ ] KB, release contract and validation current
+- [x] Requirements and edge cases validated with tests
+- [ ] Delivery complete: GitHub App access currently prevents CI workflow activation
+- [x] KB, release contract and validation current

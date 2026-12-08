@@ -1,7 +1,8 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, describe, expect, it } from 'vitest'
 import { cleanup, render, screen } from '@testing-library/react'
-import { OrbButton, Rail, TopBar } from '../src/index.js'
+import { OrbButton } from '../src/components/ui/OrbButton.js'
+import { Rail, TopBar } from '../src/index.js'
 
 afterEach(cleanup)
 

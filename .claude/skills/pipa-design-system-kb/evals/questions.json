@@ -59,7 +59,7 @@
     {
       "id": "Q04",
       "use_case": "onboarding",
-      "question": "How should a Tailwind v4 consumer order imports, and what should a non-Tailwind consumer import?",
+      "question": "How should CSS-only and React Tailwind v4 consumers import styles, what should a non-Tailwind consumer import, and who supplies fonts and CSP?",
       "reference": [
         "CSS consumers order Tailwind then tokens then bridge",
         "React consumers can import styles.css alone",
@@ -167,7 +167,7 @@
     {
       "id": "Q10",
       "use_case": "job",
-      "question": "How do positive status ink and border behave between root and dark definitions, and do those names imply exported status components?",
+      "question": "How do positive status ink, border and tint behave between themes; which shared components consume them, and are StatusChip or SentimentBadge exported?",
       "reference": [
         "positive ink and border remap in dark",
         "status tint remaps",

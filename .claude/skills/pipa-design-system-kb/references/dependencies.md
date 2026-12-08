@@ -29,3 +29,7 @@ selects Node24 for development. `prepare` builds Git installs. The Python suites
 use only the standard library. Workspace KB/operational helpers are external
 tools, not runtime dependencies. No service client, telemetry SDK or framework
 router is added.
+
+The optional Next consumer smoke installs exact Next16.5.0 only inside its
+disposable test project. It is not a manifest/runtime dependency; it proves server
+layout/client-theme interoperability. Fixture directories are removed after runs.

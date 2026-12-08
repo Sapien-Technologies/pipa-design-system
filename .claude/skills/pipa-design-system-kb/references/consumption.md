@@ -61,6 +61,18 @@ development-only. The existing standalone status fixture remains usable through
 workspace Playwright. See [release](release.md) for the adoption hold and
 [connections](connections.md) for verified consumers.
 
+`node scripts/package-smoke.mjs --next` also installs a pinned Next16.5.0 into
+its disposable consumer fixture and builds a server layout that reads the init
+script while rendering the client theme provider/control. It verifies emitted
+HTML, not just module text. Interactive consumer shells are client components.
+`npm run lint` rejects module-level await, any types and product-package imports;
+its probes exercise both forbidden forms and allowed nested async functions.
+The proposed self-hosted `Package checks` workflow is saved as the PRD's inactive
+`docs/prd/context/shared-ui-components/check.yml` candidate. GitHub rejected
+activation because the mini App lacks Workflows write. No CI workflow is active
+in this candidate; local passes are not described as CI. After access is fixed,
+move that candidate into `.github/workflows/check.yml` and run CI before delivery.
+
 ## Browser extraction parity
 
 `npm run test:browser` starts `scripts/browser-server.mjs` on loopback 4317 and

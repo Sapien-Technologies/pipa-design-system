@@ -37,7 +37,8 @@
     "test:browser": "playwright test",
     "check:package": "publint && attw --pack --entrypoints . --profile esm-only",
     "test:python": "python3 -m unittest discover -s tests -p test_*.py",
-    "check": "npm run build && npm test && npm run test:python && npm run check:package"
+    "lint": "node scripts/check-source.mjs && node --test tests/source-guard.test.mjs",
+    "check": "npm run lint && npm run build && npm test && npm run test:python && npm run check:package"
   },
   "dependencies": {
     "lucide-react": "1.37.0"

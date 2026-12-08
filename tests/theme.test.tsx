@@ -1,6 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
-import { THEME_STORAGE_KEY, ThemeControl, ThemeProvider, ThemeStatus, themeInitScript, themeStatus, useTheme } from '../src/index.js'
+import { THEME_STORAGE_KEY, themeInitScript } from '../src/shared/utils/theme-script.js'
+import { ThemeProvider, useTheme } from '../src/contexts/ThemeProvider.js'
+import { ThemeControl, ThemeStatus, themeStatus } from '../src/contexts/ThemeControl.js'
 
 let dark = false
 const listeners = new Set<() => void>()

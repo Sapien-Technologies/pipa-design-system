@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { mkdtempSync, writeFileSync, readFileSync, rmSync } from 'node:fs'
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve, join } from 'node:path'
 import { spawnSync } from 'node:child_process'
@@ -42,6 +42,18 @@ Button(props); createThemeInitScript({ theme: 'example-theme', rail: 'example-ra
   const css = readFileSync(join(scratch, 'output.css'), 'utf8')
   for (const width of ['75%', '70%', '60%', '40%', '35%']) assert.ok(css.includes(`width:${width}`), `missing package utility: ${width}`)
   for (const file of ['tokens.css', 'theme-bridge.css']) assert.ok(readFileSync(join(scratch, 'node_modules/pipa-design-system', file), 'utf8').length)
+  if (process.argv.includes('--next')) {
+    run('npm', ['install', '--no-audit', '--no-fund', 'next@16.5.0'])
+    mkdirSync(join(scratch, 'app'))
+    writeFileSync(join(scratch, 'app/layout.jsx'), `import { ThemeProvider, createThemeInitScript } from 'pipa-design-system';
+export default function Layout({children}) { return <html><head><script dangerouslySetInnerHTML={{__html:createThemeInitScript()}} /></head><body><ThemeProvider>{children}</ThemeProvider></body></html> }`)
+    writeFileSync(join(scratch, 'app/page.jsx'), `import { Button, ThemeControl } from 'pipa-design-system';
+export default function Page() { return <main><Button>Example</Button><ThemeControl /></main> }`)
+    writeFileSync(join(scratch, 'next.config.mjs'), 'export default { experimental: { cpus: 1 } };')
+    run(join(scratch, 'node_modules/.bin/next'), ['build', '--webpack'])
+    assert.ok(readFileSync(join(scratch, '.next/server/app/index.html'), 'utf8').includes('Example'))
+    console.log('server layout with client theme exports: PASS (Next16.5.0 production build)')
+  }
   console.log(`packed consumption: PASS (${process.version}; ${process.argv[2] === '--git-ref' ? 'Git prepare' : 'tarball'}; import, require, declarations, package-only utility scan)`)
 } finally {
   rmSync(scratch, { recursive: true, force: true })

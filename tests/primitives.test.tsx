@@ -1,9 +1,23 @@
 import { describe, expect, it, afterEach } from 'vitest'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
-import {
-  Banner, BottomNav, BottomNavItem, Button, CircleAlert, EmptyState, Eyebrow, GlassCard, IconButton, Pill, Rail,
-  LoadingSkeleton, LoadingTableRow, RailItem, SegmentedControl, type LinkComponent, Settings, Skeleton, SquareKanban, Tooltip, TopBar,
-} from '../src/index.js'
+import { CircleAlert, Settings, SquareKanban } from '../src/index.js'
+import { Banner } from '../src/components/ui/Banner.js'
+import { BottomNav, BottomNavItem } from '../src/components/ui/BottomNav.js'
+import { Button } from '../src/components/ui/Button.js'
+import { EmptyState } from '../src/components/ui/EmptyState.js'
+import { Eyebrow } from '../src/components/ui/Eyebrow.js'
+import { GlassCard } from '../src/components/ui/GlassCard.js'
+import { IconButton } from '../src/components/ui/IconButton.js'
+import { LoadingSkeleton, LoadingTableRow } from '../src/components/ui/LoadingSkeleton.js'
+import { NavLink, type LinkComponent } from '../src/components/ui/NavLink.js'
+import { Pill } from '../src/components/ui/Pill.js'
+import { Rail } from '../src/components/ui/Rail.js'
+import { RailItem } from '../src/components/ui/RailItem.js'
+import { RailToggle } from '../src/components/ui/RailToggle.js'
+import { SegmentedControl } from '../src/components/ui/SegmentedControl.js'
+import { Skeleton } from '../src/components/ui/Skeleton.js'
+import { Tooltip } from '../src/components/ui/Tooltip.js'
+import { TopBar } from '../src/components/ui/TopBar.js'
 
 afterEach(() => { cleanup(); delete document.documentElement.dataset['theme'] })
 
@@ -16,6 +30,23 @@ const both = (fn: () => void) => {
 }
 
 describe('primitives', () => {
+  it('NavLink forwards router props and falls back to a native anchor', () => {
+    const { rerender } = render(<NavLink href="/example">Example</NavLink>)
+    expect(screen.getByRole('link', { name: 'Example' }).getAttribute('href')).toBe('/example')
+    const Link: LinkComponent = props => <a data-router="custom" {...props} />
+    rerender(<NavLink href="/example" link={Link} aria-current="page">Example</NavLink>)
+    expect(screen.getByRole('link', { name: 'Example' }).getAttribute('data-router')).toBe('custom')
+    expect(screen.getByRole('link', { name: 'Example' }).getAttribute('aria-current')).toBe('page')
+  })
+
+  it('RailToggle calls the consumer and reflects expanded state', () => {
+    let count = 0
+    const { rerender } = render(<RailToggle collapsed onToggle={() => { count++ }} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Expand navigation' }))
+    expect(count).toBe(1)
+    rerender(<RailToggle collapsed={false} onToggle={() => { count++ }} />)
+    expect(screen.getByRole('button', { name: 'Collapse navigation' }).getAttribute('aria-expanded')).toBe('true')
+  })
   it.each([0, 1, 82, 99, 100])('caps the visual count %s without losing the accessible total', (count) => {
     render(<RailItem href="/escalations" icon={CircleAlert} label="Escalations" count={count} />)
     const link = screen.getByRole('link', { name: `Escalations ${count > 99 ? `99+ (${count} total)` : count}` })

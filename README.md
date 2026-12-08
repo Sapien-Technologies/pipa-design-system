@@ -55,6 +55,8 @@ This includes Tailwind and the tokens; do not repeat the three CSS imports above
 Consumers provide fonts, router links and product branding:
 
 ```tsx
+'use client';
+
 import { OrbButton, Rail, ThemeProvider } from 'pipa-design-system';
 
 export const Shell = () => (

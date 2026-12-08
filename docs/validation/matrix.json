@@ -94,7 +94,10 @@
         ".npmrc",
         ".nvmrc",
         ".github/workflows/**",
-        "scripts/**"
+        "scripts/**",
+        ".gitignore",
+        "package-lock.json",
+        "playwright.config.ts"
       ],
       "checklist": {
         "network": "n/a: primitives make no requests; Git distribution is installation only",
@@ -505,7 +508,10 @@
       ],
       "tests": [
         "tests/exports.test.ts \u203a exports only the supported entries",
-        "scripts/package-smoke.mjs \u203a packed consumption"
+        "scripts/package-smoke.mjs \u203a packed consumption",
+        "tests/source-guard.test.mjs \u203a rejects module await even inside initializers and for-await loops",
+        "tests/source-guard.test.mjs \u203a allows async functions without breaking native require of the module graph",
+        "tests/source-guard.test.mjs \u203a rejects unsafe types and product package dependencies"
       ],
       "steps": [
         "Install and import the packed package without browser globals",
@@ -532,8 +538,8 @@
         "2026-12-07-shared-ui-components:fr002"
       ],
       "tests": [
-        "tests/primitives.test.tsx",
-        "tests/brand.test.tsx"
+        "tests/primitives.test.tsx \u203a Rail renders the brand, the items, the toggle and the foot, and flips its collapsed state",
+        "tests/brand.test.tsx \u203a renders a substitute brand throughout shared shell output"
       ],
       "steps": [
         "Render every primitive and navigation fallback with alternate brand",
@@ -560,8 +566,8 @@
         "2026-12-07-shared-ui-components:fr004"
       ],
       "tests": [
-        "tests/theme.test.tsx",
-        "tests/theme-script.test.ts"
+        "tests/theme.test.tsx \u203a reads the stored preference after mount and persists a choice",
+        "tests/theme.test.tsx \u203a reads and writes only its configured key, including other-tab clear events"
       ],
       "steps": [
         "Use default and custom keys with stored light/dark/system, unknown values and blocked storage",
@@ -588,8 +594,9 @@
         "2026-12-07-shared-ui-components:fr003"
       ],
       "tests": [
-        "tests/presence.test.tsx",
-        "tests/motion.test.ts"
+        "tests/presence.test.tsx \u203a keeps the last value for the leave, then lets it go",
+        "tests/presence.test.tsx \u203a shows a new value at once when reopened during a leave, and does not drop it later",
+        "tests/presence.test.tsx \u203a has no leave under reduced motion: closed is gone at once"
       ],
       "steps": [
         "Close and reopen while leaving; advance timers; repeat with reduced motion"
@@ -615,7 +622,7 @@
         "2026-12-07-shared-ui-components:fr004"
       ],
       "tests": [
-        "tests/theme-script.test.ts"
+        "tests/theme-script.test.ts \u203a keeps hostile key text inside a string and inside its HTML script element"
       ],
       "steps": [
         "Generate init script with quotes, Unicode separators and HTML closing-script characters"
@@ -641,7 +648,7 @@
         "2026-12-07-shared-ui-components:fr005"
       ],
       "tests": [
-        "tests/browser/parity.spec.ts"
+        "tests/browser/parity.spec.ts \u203a original/extracted equality"
       ],
       "steps": [
         "Compare original/extracted fixtures with identical tokens and fonts at desktop and phone in both themes",
@@ -668,8 +675,8 @@
         "2026-12-07-shared-ui-components:fr003"
       ],
       "tests": [
-        "tests/shell-css.test.ts",
-        "tests/motion.test.ts"
+        "tests/shell-css.test.ts \u203a keeps every prototype shell class except the gallery and frame classes",
+        "tests/motion.test.ts \u203a draws the same keyframes as the prototype generator"
       ],
       "steps": [
         "Compare shell selectors and motion keyframes to bounded immutable source fixtures"
@@ -721,7 +728,7 @@
         "2026-12-07-shared-ui-components:fr001"
       ],
       "tests": [
-        "tests/exports.test.ts"
+        "scripts/package-smoke.mjs \u203a server layout with client theme exports"
       ],
       "steps": [
         "Inspect every emitted client module and render server entry exports without DOM globals"
@@ -747,7 +754,7 @@
         "2026-12-07-shared-ui-components:fr001"
       ],
       "tests": [
-        "scripts/package-smoke.mjs"
+        "scripts/package-smoke.mjs \u203a missing package utility"
       ],
       "steps": [
         "Compile minimal consumer CSS with no utility names in consumer source"
@@ -773,7 +780,7 @@
         "2026-12-07-shared-ui-components:fr004"
       ],
       "tests": [
-        "tests/theme.test.tsx"
+        "tests/theme.test.tsx \u203a reads and writes only its configured key, including other-tab clear events"
       ],
       "steps": [
         "Start Dark, clear storage in another tab and dispatch null-key StorageEvent"

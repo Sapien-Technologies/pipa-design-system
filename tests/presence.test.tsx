@@ -1,6 +1,7 @@
 import { act, renderHook } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { MOTION_LEAVE_MS, usePresence } from '../src/index.js'
+import { MOTION_LEAVE_MS } from '../src/shared/constants/motion.js'
+import { usePresence } from '../src/lib/hooks/usePresence.js'
 
 const reduceMotion = (on: boolean) => vi.stubGlobal('matchMedia', (query: string) => ({ matches: on && query.includes('reduce'), addEventListener: () => undefined, removeEventListener: () => undefined }))
 
