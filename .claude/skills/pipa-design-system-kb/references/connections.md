@@ -7,6 +7,9 @@
 | GitHub distribution | Pinned Git dependency | `package.json` repository/exports; README install | Reachable ref and repository read access | New installs cannot resolve inaccessible refs |
 | pipa-web source lineage | Static extraction, no runtime import | `tokens.css` comments, README | Shared token semantics, deferred adoption | This package does not update pipa-web's local copies |
 | Host Tailwind v4 | Build-time directive | `theme-bridge.css` | Process inline aliases after tokens | Unprocessed bridge emits no utilities |
+| React and React DOM host | Peer runtime | `src/components/ui/`, `src/contexts/` | React19; client boundaries and injected router | Unsupported peers can break rendering |
+| Lucide | Exact npm dependency | `src/icons.ts` and icon primitives | One icon set | Removed icons break named imports |
+| atlas-web primitive lineage | Static extraction, no runtime dependency | `tests/fixtures/upstream/provenance.json` | Source at f23c2f9; product branding injected | Equal-token package parity is not consumer adoption proof |
 
 ## Downstream: what depends on this repo
 
@@ -22,3 +25,9 @@ pipa-react-mfe `0efe36cc2220077bc498941d77b52546bbd7e6a8`. These are repository
 observations, not live deployment proof. README's pipa-atlas/current and
 pipa-app-official/planned list is historical; their live adoption is not established.
 No HTTP endpoints, queues, databases, schedules or webhooks are served/called here.
+
+The shared React implementation is available in this candidate; atlas-web still
+owns its local `packages/design` copies until its separate adoption chain changes
+the pin and imports. Its inspected source at f23c2f9 uses older tokens 5698ee6.
+That palette difference must be assessed in its own route screenshots. This repo
+does not modify either consumer or clear any deployment/adoption hold.

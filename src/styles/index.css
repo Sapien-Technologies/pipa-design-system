@@ -1,0 +1,12 @@
+/* The order is load-bearing: Tailwind's layers first, then the tokens (light on :root, dark on
+   [data-theme="dark"]), then the bridge that names them for Tailwind, then the shell, which reads both,
+   then the overlay motion. */
+@import "tailwindcss";
+@import "../../tokens.css";
+@import "../../theme-bridge.css";
+@import "./shell.css";
+@import "./motion.css";
+@import "./orb.css";
+
+/* Classes used inside this package are scanned from here, wherever the app's own sources are. */
+@source "../../dist";

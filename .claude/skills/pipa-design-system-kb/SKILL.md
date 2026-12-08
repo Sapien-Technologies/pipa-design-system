@@ -8,8 +8,9 @@ description: >-
 
 # pipa-design-system knowledge base
 
-This private Git dependency ships two CSS files. It owns tokens and a Tailwind v4
-bridge; consumers own components, bundling and theme control. `README.md` remains
+This private Git dependency ships tokens, a Tailwind v4 bridge and shared React
+primitives, styles, motion and theme tools. Consumers own product composition,
+branding, bundling and CSP. `README.md` remains
 the authoritative consumption contract. This repo-owned KB follows the explicit
 bootstrap dispatch; the older Skills KB and PR #4 remain separate, unmodified work.
 
@@ -39,20 +40,21 @@ load the older Skills router. Sealed evaluations do not establish workspace sele
    arbitrary utilities need none. Fonts and shadows are not color aliases.
 4. Preserve README's pipa-web S21 non-adoption hold until the owning repo clears it.
    This KB does not establish the live cutover status.
-5. Changes land here first; consumers upgrade pinned refs separately. There is no
-   component library, theme controller or deployment implementation in this package.
+5. Changes land here first; consumers upgrade pinned refs separately. Shared
+   primitives belong here; product-specific composites and marks stay in consumers.
 6. Use reviewed PRs and push every commit. Policy is not proof of automated checks.
 
 ## Key identifiers
 
-- Manifest: `package.json`, private version `0.1.0`, license `UNLICENSED`.
-- Exports: `pipa-design-system/tokens.css`, `pipa-design-system/theme-bridge.css`.
+- Manifest: `package.json`, private version `0.2.0`, license `UNLICENSED`.
+- Exports: root React ESM/types, `styles.css`, `tokens.css`, `theme-bridge.css`.
 - Dark selector: `[data-theme="dark"]`; no system preference media query.
-- Checks: `npm pack --dry-run`, `git diff --check`; no npm test/build scripts.
+- Checks: `npm run check`, `npm pack --dry-run`, `git diff --check`.
 - KB contract checks: `python3 tests/test_kb_contract.py` (standard library only).
 - Status contract/contrast: `python3 tests/test_status_tokens.py`; `--report` emits 24 pair measurements. Browser theme fixture: `tests/status-theme-check.js`.
 - Plans: `docs/prd/INDEX.md`; history: `docs/changelog/` and `docs/reviews/`.
 - Runtime HTTP services, ports, credentials, databases and scheduled jobs: none.
+- Browser fixtures and packed-consumer smoke test are development tools, not hosted services.
 
 ## Keeping this KB current
 

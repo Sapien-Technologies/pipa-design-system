@@ -1,8 +1,8 @@
-# [DRAFT] PRD: Shared UI components
+# [IN PROGRESS] PRD: Shared UI components
 
-**Status:** Draft
-**Active phase:** —
-**Last transition:** 2026-12-07 (Draft created)
+**Status:** In Progress
+**Active phase:** Phase 2 — Package verification and delivery
+**Last transition:** 2026-12-07 (Phase 1 tests pass; package verification and delivery continue)
 **Audit:** [Open questions](audits/2026-12-07-shared-ui-components-open-questions.md)
 
 ## Overview
@@ -65,10 +65,10 @@ so the existing source UI is the design baseline.
 | ID | Description | Status | User story | Expected outcome |
 |---|---|---|---|---|
 | FR001 | Add typed React ESM entry and styles export; preserve both CSS exports. | ⬜ | Developer installs a pinned ref. | Packed Git package builds and imports through ESM and require without top-level await; CSS users need no JS import. |
-| FR002 | Extract Button, IconButton, TopBar, Rail, RailItem, RailToggle, BottomNav/Item, NavLink, GlassCard, Pill, Banner, EmptyState, Eyebrow, OrbButton, SegmentedControl, Skeleton, LoadingSkeleton/TableRow, Tooltip and icons. | ⬜ | Products reuse one UI implementation. | All exports render with original classes, semantics and behavior; brand arrives as props. |
-| FR003 | Extract shell, orb and motion CSS, usePresence and named values. | ⬜ | Users retain appearance and motion. | Equivalent declarations; enter/leave, immediate interactions and reduced-motion behavior persist. |
-| FR004 | Extract configurable theme provider, controls and no-flash script. | ⬜ | Consumers retain stored theme preferences. | System/light/dark, blocked storage, cross-tab changes and custom storage keys work; no product imports. |
-| FR005 | Move portable tests and prove visual compatibility. | ⬜ | Maintainers can detect extraction regressions. | Render/theme/presence suites and screenshot comparisons pass in both themes at desktop/phone widths; source provenance recorded. |
+| FR002 | Extract Button, IconButton, TopBar, Rail, RailItem, RailToggle, BottomNav/Item, NavLink, GlassCard, Pill, Banner, EmptyState, Eyebrow, OrbButton, SegmentedControl, Skeleton, LoadingSkeleton/TableRow, Tooltip and icons. | ✅ | Products reuse one UI implementation. | All exports render with original classes, semantics and behavior; brand arrives as props. |
+| FR003 | Extract shell, orb and motion CSS, usePresence and named values. | ✅ | Users retain appearance and motion. | Equivalent declarations; enter/leave, immediate interactions and reduced-motion behavior persist. |
+| FR004 | Extract configurable theme provider, controls and no-flash script. | ✅ | Consumers retain stored theme preferences. | System/light/dark, blocked storage, cross-tab changes and custom storage keys work; no product imports. |
+| FR005 | Move portable tests and prove visual compatibility. | ✅ | Maintainers can detect extraction regressions. | Render/theme/presence suites and screenshot comparisons pass in both themes at desktop/phone widths; source provenance recorded. |
 | FR006 | Update contract, KB and validation and provide reviewed PR. | ⬜ | Next consumer can adopt safely. | Package usage and consumer-owned brand/CSP documented; no consumer modified; no merge by this session. |
 
 ## User Stories and Edge Cases

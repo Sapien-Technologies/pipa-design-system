@@ -2,13 +2,30 @@
 
 ## Libraries
 
-none: `package.json` has no dependencies, peerDependencies or optionalDependencies.
-CSS custom properties are platform features; Tailwind v4 belongs to consumer builds.
+| Library | Manifest | What it does here | Why this one | Used by | Version rule |
+|---|---|---|---|---|---|
+| lucide-react | package.json | Icon set | Matches source, one icon library | src/icons.ts and primitives | Exact 1.37.0 |
+| react | package.json | Host component runtime | Existing React19 source | Components and hooks | Peer ^19.0.0; dev 19.3.1 |
+| react-dom | package.json | Host renderer | Same host runtime | React consumers | Peer ^19.0.0; dev 19.3.1 |
+| tailwindcss | package.json | Host CSS build | Existing v4 bridge | Optional styles.css consumer | Optional peer ^4.0.0; dev 4.3.5 |
 
 ## Development only
 
-none: no devDependencies, lockfile, Node engine constraint or package scripts are
-declared. `npm pack --dry-run` is an inspection command, not an npm test script.
-Workspace KB tools are external validation tooling rather than runtime dependencies.
-The bootstrap's `tests/test_kb_contract.py` uses Python's standard library only;
-run it directly with Python 3. It is not an npm script or a package dependency.
+| Library | Purpose | Pin |
+|---|---|---|
+| typescript | tsc project build and declarations | 5.9.3 |
+| @types/react, @types/react-dom, @types/node | Build and consumer type checks | 19.3.3 / 19.3.0 / 24.19.4 |
+| vitest | Portable component/theme/presence tests; Node20-compatible fixed release | 4.1.12 |
+| jsdom | DOM fixture for React tests; supports Git prepare installation floor | 26.1.0 |
+| @testing-library/react | Render and user-event assertions | 16.3.3 |
+| @playwright/test | Development-only browser parity | 1.65.2 |
+| @tailwindcss/cli | Compile installed consumer CSS | 4.3.5 |
+| publint, @arethetypeswrong/cli | Built archive and type-resolution checks | 0.3.25 / 0.18.5 |
+| tsx | Source fixture generation tooling | 4.23.15 |
+| esbuild | Bundle browser test fixture only; published library still uses tsc, no bundler | 0.28.2 |
+
+`package-lock.json` pins the graph. `.npmrc` enforces Node >=20.19; `.nvmrc`
+selects Node24 for development. `prepare` builds Git installs. The Python suites
+use only the standard library. Workspace KB/operational helpers are external
+tools, not runtime dependencies. No service client, telemetry SDK or framework
+router is added.

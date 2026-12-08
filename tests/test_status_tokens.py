@@ -112,7 +112,11 @@ class StatusTokens(unittest.TestCase):
                 if not any(name.startswith(f"--status-{family}-") for family in FAMILIES):
                     self.assertEqual(now[name], value, name)
         baseline = subprocess.check_output(["git", "show", "9452279:package.json"], cwd=ROOT, text=True)
-        self.assertEqual((ROOT / "package.json").read_text(), baseline)
+        old_exports = json.loads(baseline)["exports"]
+        new_manifest = json.loads((ROOT / "package.json").read_text())
+        for name, target in old_exports.items():
+            self.assertEqual(new_manifest["exports"][name], target)
+            self.assertIn(target.removeprefix("./"), new_manifest["files"])
         self.assertNotIn("@media", current)
         self.assertIn("Do not wire this package into pipa-web", (ROOT / "README.md").read_text())
 

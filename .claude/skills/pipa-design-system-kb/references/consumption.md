@@ -8,10 +8,10 @@ Sources: `package.json` and authoritative `README.md`.
 npm install github:Sapien-Technologies/pipa-design-system#<commit-or-tag>
 ```
 
-The private `0.1.0` manifest lists `tokens.css` and `theme-bridge.css`, exposes each
-CSS subpath and sets `style` to `tokens.css`. No JavaScript root export or registry
-publish workflow exists. npm also includes standard package metadata; the CSS
-allowlist is not the complete archive listing. Pin a Git ref for reproducibility.
+The private `0.2.0` manifest retains both CSS subpaths and `style: tokens.css`,
+adds root ESM/types and `styles.css`, and lists CSS side effects. A TypeScript
+prepare build supplies `dist` for Git installs. Only built modules and public CSS
+are packed; no registry publish workflow exists. Pin a Git ref for reproducibility.
 
 ## Import order
 
@@ -22,7 +22,23 @@ allowlist is not the complete archive listing. Pin a Git ref for reproducibility
 ```
 
 Tailwind v4 belongs to the host build. Non-Tailwind consumers import tokens alone
-and read custom properties. Hosts own fonts, components, bundling and theme control.
+and read custom properties. React consumers instead import the single
+`pipa-design-system/styles.css` entry, including Tailwind and all shared CSS. Its
+source scan points to packed `dist`, including Skeleton's width utility classes.
+Hosts own fonts, composition, branding, router links, bundling and CSP.
+
+## React contract
+
+Root exports are in `src/index.ts`; tsc emits NodeNext ESM with declarations and
+.js relative paths. React/React DOM 19 are peers. Node floor is 20.19, development
+baseline 24. No module-level await or browser side effects occur on import;
+client boundaries stay on theme/presence modules. There is no root use-client
+directive, so server layouts can read the theme initialization string.
+
+`OrbButton` requires label; `Rail` accepts brand. `ThemeProvider` accepts storageKey;
+`createThemeInitScript({theme,rail})` must use the matching key. Default keys are
+pipa-theme/pipa-rail. Consumers keep their existing stored-key identifiers when
+adopting and own their inline-script nonce/hash. See [components](components.md).
 
 ## Change checks
 
@@ -35,10 +51,24 @@ and read custom properties. Hosts own fonts, components, bundling and theme cont
    and run `tests/status-theme-check.js` with Playwright MCP for the cascade check.
 4. Merge through a reviewed PR, then upgrade consumer Git refs independently.
 
-No local npm test/build scripts, lockfile or CI workflows exist in the baseline.
-The KB bootstrap adds `python3 tests/test_kb_contract.py` to check theme claims,
-entry links, measured evaluation artifacts and the package export contract.
-Both Python suites use only the standard library. No browser dependency is
-published; the theme fixture runs through the workspace Playwright tool.
-Policy requirements do not prove checks are automated. See [release](release.md)
-for the adoption hold and [connections](connections.md) for verified consumers.
+`npm run check` builds, runs portable React tests and the Python suites, then
+publint and attw for the JavaScript entry. attw's ESM profile excludes unsupported
+Node10/16 require resolution; the actual native require contract is exercised by
+`node scripts/package-smoke.mjs` on Node20 and Node24. CSS paths are exercised by
+that installed-consumer smoke, rather than treated as JavaScript declarations.
+The committed lockfile and engine-strict install apply. Browser tooling is
+development-only. The existing standalone status fixture remains usable through
+workspace Playwright. See [release](release.md) for the adoption hold and
+[connections](connections.md) for verified consumers.
+
+## Browser extraction parity
+
+`npm run test:browser` starts `scripts/browser-server.mjs` on loopback 4317 and
+compares immutable upstream markup/CSS with current built components. Both sides
+use this candidate's exact tokens and the same browser/font setup. The suite
+checks light/dark, desktop/phone and expanded/collapsed rail plus immediate theme
+and rail response, tooltip focus and reduced-motion skeleton behavior. It makes
+no claim about real Atlas route adoption or its old-token palette difference.
+`scripts/capture-upstream.mjs` regenerates baseline markup only from files that
+match `tests/fixtures/upstream/provenance.json`'s pinned source revision; run it
+with tsx and that source repo's tsconfig. Tests do not require the source checkout.

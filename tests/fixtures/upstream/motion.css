@@ -1,0 +1,41 @@
+/* Motion for every overlay. Source: MOTION in docs/design-system/generators/shared/css.py (same names and
+   values; packages/design/tests/motion.test.ts holds them together).
+   An overlay opts in with data-motion and says it is leaving with data-state="closing"; usePresence keeps it
+   on the page for the leave and removes it after. Under reduced motion nothing animates. */
+:root {
+  --motion-enter: 200ms;
+  --motion-leave: 160ms;
+  --motion-fade: 120ms;
+  --motion-feedback: 150ms;
+  --motion-shimmer: 1400ms;
+  --motion-pulse: 1800ms;
+  --ease-linear: linear;
+  --ease-out: ease-out;
+  --motion-layout: 240ms;
+  --motion-hint-delay: 150ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-leave: cubic-bezier(0.4, 0, 1, 1);
+}
+@keyframes overlay-fade-in { from { opacity: 0; } }
+@keyframes overlay-fade-out { to { opacity: 0; } }
+@keyframes overlay-panel-in { from { transform: translateX(100%); } }
+@keyframes overlay-panel-out { to { transform: translateX(100%); } }
+@keyframes overlay-sheet-in { from { transform: translateY(100%); } }
+@keyframes overlay-sheet-out { to { transform: translateY(100%); } }
+@keyframes overlay-rise-in { from { opacity: 0; transform: translateY(12px); } }
+@keyframes overlay-rise-out { to { opacity: 0; transform: translateY(12px); } }
+
+[data-motion="backdrop"] { animation: overlay-fade-in var(--motion-fade) var(--ease-linear); }
+[data-motion="backdrop"][data-state="closing"] { animation: overlay-fade-out var(--motion-leave) var(--ease-linear) forwards; }
+[data-motion="panel"] { animation: overlay-panel-in var(--motion-enter) var(--ease-enter); }
+[data-motion="panel"][data-state="closing"] { animation: overlay-panel-out var(--motion-leave) var(--ease-leave) forwards; }
+[data-motion="rise"] { animation: overlay-rise-in var(--motion-enter) var(--ease-enter); }
+[data-motion="rise"][data-state="closing"] { animation: overlay-rise-out var(--motion-leave) var(--ease-leave) forwards; }
+/* A leaving overlay is already out of the way: the next click goes to what is under it. */
+[data-motion][data-state="closing"] { pointer-events: none; }
+@media (max-width: 640px) {
+  [data-motion="panel"] { animation-name: overlay-sheet-in; }
+  [data-motion="panel"][data-state="closing"] { animation-name: overlay-sheet-out; }
+}
+@media (prefers-reduced-motion: reduce) { [data-motion] { animation: none !important; } }
