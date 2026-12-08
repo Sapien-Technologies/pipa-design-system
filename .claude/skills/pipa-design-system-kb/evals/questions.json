@@ -167,17 +167,19 @@
     {
       "id": "Q10",
       "use_case": "job",
-      "question": "How do positive status ink, border and tint behave between themes; which shared components consume them, and are StatusChip or SentimentBadge exported?",
+      "question": "How do positive status ink, border and tint change by theme; what status tones do Pill and Banner render, and are StatusChip or SentimentBadge exported?",
       "reference": [
-        "positive ink and border remap in dark",
-        "status tint remaps",
-        "Pill and Banner consume semantic status tokens",
+        "positive ink, border and tint remap in dark",
+        "Pill positive tone consumes positive status roles",
+        "Banner supports warning and negative tones, not positive",
         "no StatusChip or SentimentBadge exports"
       ],
       "citations": [
         "tokens.css",
-        "package.json:12",
-        "references/tokens-and-themes.md"
+        "src/components/ui/Pill.tsx",
+        "src/components/ui/Banner.tsx",
+        "src/styles/shell.css",
+        "src/index.ts"
       ],
       "covers": [
         "references/tokens-and-themes.md",

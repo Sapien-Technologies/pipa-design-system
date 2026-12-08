@@ -19,7 +19,7 @@ backdrop, panel or rise and `data-state="closing"` for leave. CSS removes pointe
 input while closing. Consumers own inertness, keyboard/focus release and restoring
 focus at leave start; the hook does not implement an overlay or focus trap.
 
-| Overlay | Enter | Leave | Reduced motion | Input |
+| Component | Enter | Leave | Reduced motion | Input |
 |---|---|---|---|---|
 | backdrop | Named fade | Named fade-out | No animation | Closing pointer events disabled |
 | panel | Named slide; sheet on phone | Named slide-out | No animation | Consumer releases focus and keyboard input |
@@ -27,18 +27,18 @@ focus at leave start; the hook does not implement an overlay or focus trap.
 
 ## Components
 
-| Component | Motion | Input | Reduced motion |
-|---|---|---|---|
-| Button, IconButton | Named feedback transitions | Native disabled/busy semantics; synchronous caller handler | No transition |
-| OrbButton | Hover scale uses motion-fade/ease-linear | Consumer label supplies aria-label/title; synchronous handler | No scale/transition |
-| Rail, RailItem, RailToggle | Width uses motion-layout | Consumer brand/collapsed state; click calls handler; accessible count retains total beyond visual 99+ | No resize transition |
-| NavLink, BottomNav/Item | No enter/leave animation | Injected router link or native anchor; active aria-current; no requests | Static |
-| TopBar, GlassCard, Eyebrow | No enter/leave animation | Static composition | Static |
-| Pill, Banner, EmptyState | No enter/leave animation | Intrinsic badge width, status/alert roles; consumer actions | Static |
-| SegmentedControl | Named feedback transition | Immediate onChange; consumer value determines aria-pressed | No transition |
-| Skeleton, LoadingSkeleton/TableRow | Named shimmer | No input; shapes and screen-reader-only status | Shimmer stopped |
-| Tooltip | Named hint delay/fade | data-tip on focusable child; fine-pointer hover or keyboard focus | No transition |
-| ThemeProvider, ThemeControl/Status | No animation | Immediate selection, custom key, blocked storage fallback, OS/cross-tab updates including clear | Static |
+| Component | Kind | Motion | Input | Reduced motion |
+|---|---|---|---|---|
+| Button, IconButton | primitive | Named feedback transitions | Native disabled/busy semantics; synchronous caller handler | No transition |
+| OrbButton | primitive | Hover scale uses motion-fade/ease-linear | Consumer label supplies aria-label/title; synchronous handler | No scale/transition |
+| Rail, RailItem, RailToggle | primitive | Width uses motion-layout | Consumer brand/collapsed state; click calls handler; accessible count retains total beyond visual 99+ | No resize transition |
+| NavLink, BottomNav/Item | primitive | No enter/leave animation | Injected router link or native anchor; active aria-current; no requests | Static |
+| TopBar, GlassCard, Eyebrow | primitive | No enter/leave animation | Static composition | Static |
+| Pill, Banner, EmptyState | primitive | No enter/leave animation | Intrinsic badge width, status/alert roles; consumer actions | Static |
+| SegmentedControl | primitive | Named feedback transition | Immediate onChange; consumer value determines aria-pressed | No transition |
+| Skeleton, LoadingSkeleton/TableRow | primitive | Named shimmer | No input; shapes and screen-reader-only status | Shimmer stopped |
+| Tooltip | primitive | Named hint delay/fade | data-tip on focusable child; fine-pointer hover or keyboard focus | No transition |
+| ThemeProvider, ThemeControl/Status | primitive | No animation | Immediate selection, custom key, blocked storage fallback, OS/cross-tab updates including clear | Static |
 
 `createThemeInitScript({theme, rail})` runs before first paint and uses the same
 theme key as ThemeProvider. Defaults are `pipa-theme` and `pipa-rail`. Its returned

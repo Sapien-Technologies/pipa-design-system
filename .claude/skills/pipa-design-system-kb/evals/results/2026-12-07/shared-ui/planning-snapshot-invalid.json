@@ -1,0 +1,110 @@
+{
+ "base": "origin/main",
+ "changed": [
+  "SKILL.md",
+  "decisions/0001-css-package-boundary.md",
+  "decisions/0005-shared-react-primitives-belong-in-pipa-design-system.md",
+  "decisions/README.md",
+  "references/access.md",
+  "references/components.md",
+  "references/connections.md",
+  "references/consumption.md",
+  "references/dependencies.md",
+  "references/release.md"
+ ],
+ "rows": [
+  {
+   "qid": "Q01",
+   "covers": [
+    "references/components.md",
+    "references/consumption.md"
+   ],
+   "grades": [
+    0,
+    0
+   ],
+   "last": 2,
+   "result": "regression",
+   "why": "The answer says the package exports only the two CSS files with no JS components or build scripts, which contradicts the reference's root typed React ESM export, styles.css with shell and motion, and the tsc build plus Git prepare; it only gets the preserved tokens.css and theme-bridge.css right and dismisses the docs that describe the rest."
+  },
+  {
+   "qid": "Q04",
+   "covers": [
+    "references/consumption.md"
+   ],
+   "grades": [
+    1,
+    1
+   ],
+   "last": 2,
+   "result": "regression",
+   "why": "The answer correctly gives the Tailwind \u2192 tokens \u2192 bridge order, says React consumers can use styles.css alone and non-Tailwind consumers import tokens.css only, and cites files, but it omits that the host must supply fonts and the CSP."
+  },
+  {
+   "qid": "Q06",
+   "covers": [
+    "references/dependencies.md"
+   ],
+   "grades": [
+    0,
+    0
+   ],
+   "last": 2,
+   "result": "regression",
+   "why": "The answer says the manifest declares no dependencies or tooling. That contradicts the reference: lucide-react is an exact runtime dependency, React and React DOM 19 are peers, Tailwind 4 is an optional peer, and TypeScript and the React/browser test tools are dev dependencies backed by a committed lockfile."
+  },
+  {
+   "qid": "Q07",
+   "covers": [
+    "references/access.md"
+   ],
+   "grades": [
+    1,
+    1
+   ],
+   "last": 2,
+   "result": "regression",
+   "why": "The answer correctly states there are no runtime roles, credentials or hosted HTTP service and that the loopback fixture is development-only, with citations, but it wrongly says the package ships only CSS and so misses the shared React exports as entry points."
+  },
+  {
+   "qid": "Q08",
+   "covers": [
+    "references/connections.md",
+    "references/release.md"
+   ],
+   "grades": [
+    2
+   ],
+   "last": 2,
+   "result": "pass",
+   "why": "The answer covers all four reference facts (consumers bump the Git ref, no automatic upgrade, and both the S21 cutover and legacy retirement as prerequisites for pipa-web adoption) and cites README.md line ranges and CLAUDE.md."
+  },
+  {
+   "qid": "Q09",
+   "covers": [
+    "references/consumption.md"
+   ],
+   "grades": [
+    1,
+    1
+   ],
+   "last": 2,
+   "result": "regression",
+   "why": "The answer gets the license (UNLICENSED), privacy (private: true) and default stylesheet (tokens.css) right with package.json citations, but it gives the version as 0.1.0 instead of the reference's 0.2.0, which is a material error on one of the four facts."
+  },
+  {
+   "qid": "Q10",
+   "covers": [
+    "references/components.md"
+   ],
+   "grades": [
+    1,
+    1
+   ],
+   "last": 2,
+   "result": "regression",
+   "why": "The answer correctly shows with citations that positive ink, border and tint remap in dark, but it omits that Pill and Banner consume the semantic status tokens and admits it never checked the React exports, so its 'no exported component' claim is unverified."
+  }
+ ],
+ "could_not_run": []
+}

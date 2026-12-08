@@ -1,7 +1,7 @@
 ---
 name: pipa-design-system-kb
 description: >-
-  pipa-design-system token tiers, dark remaps, Tailwind color bridge, CSS exports,
+  pipa-design-system shared React primitives, themes, motion, typed ESM, CSS exports,
   consumers and release contract. Read before changing this repository or opening
   its PRs; update the owning references with the same change.
 ---

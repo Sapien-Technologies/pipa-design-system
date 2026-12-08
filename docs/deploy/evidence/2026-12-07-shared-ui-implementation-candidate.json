@@ -1,0 +1,159 @@
+{
+  "schema": 1,
+  "host": "Glens-Mac-mini",
+  "sha": "af2e3b9b0277df5eb5d9c937d0dc0bf54feaa697",
+  "repo": "Sapien-Technologies/pipa-design-system",
+  "phase": "candidate",
+  "tool_sha": "29bc1ab26e252644d149f6bcfbce6b5b9e772db8",
+  "launcher_sha": "29bc1ab26e252644d149f6bcfbce6b5b9e772db8",
+  "started": 1796691262.043495,
+  "configuration": "ce3de1f301f2de39b78cf7b86958beec3075723c80a340ce0d14ddf4952ecf3c",
+  "engines": [
+    {
+      "schema": 1,
+      "run": "0f42d7dcd8fc4c2aaa8487f482ae116e",
+      "sha": "af2e3b9b0277df5eb5d9c937d0dc0bf54feaa697",
+      "host": "Glens-Mac-mini",
+      "started": 1796691324.5322099,
+      "finished": 1796691326.6882071,
+      "read": true,
+      "fetch": true,
+      "push": true,
+      "ref": "refs/heads/mini-probe/0f42d7dcd8fc4c2aaa8487f482ae116e",
+      "probe_sha256": "ea0baf89e62e20e25c00af8f9e9e192f02f3b9dd3a16b62f70050eac6d5d02a7",
+      "readback": true,
+      "cleanup": true,
+      "engine": "codex",
+      "state": "succeeded",
+      "exit_code": 0,
+      "tool_calls": 8,
+      "launcher": "feature-chain/ChainAdapter",
+      "launcher_sha": "29bc1ab26e252644d149f6bcfbce6b5b9e772db8",
+      "configuration": "ce3de1f301f2de39b78cf7b86958beec3075723c80a340ce0d14ddf4952ecf3c",
+      "job": "a68ee596-23c3-453a-a5ae-4c83be96c431"
+    },
+    {
+      "schema": 1,
+      "run": "3f04cbf6ee29410eb5f10d2346df92a6",
+      "sha": "af2e3b9b0277df5eb5d9c937d0dc0bf54feaa697",
+      "host": "Glens-Mac-mini",
+      "started": 1796691387.311147,
+      "finished": 1796691390.1497111,
+      "read": true,
+      "fetch": true,
+      "push": true,
+      "ref": "refs/heads/mini-probe/3f04cbf6ee29410eb5f10d2346df92a6",
+      "probe_sha256": "ea0baf89e62e20e25c00af8f9e9e192f02f3b9dd3a16b62f70050eac6d5d02a7",
+      "readback": true,
+      "cleanup": true,
+      "engine": "claude",
+      "state": "succeeded",
+      "exit_code": 0,
+      "tool_calls": 7,
+      "launcher": "feature-chain/ChainAdapter",
+      "launcher_sha": "29bc1ab26e252644d149f6bcfbce6b5b9e772db8",
+      "configuration": "ce3de1f301f2de39b78cf7b86958beec3075723c80a340ce0d14ddf4952ecf3c",
+      "job": "04d4515d-dde0-4ba2-91d5-69eb2c212db0"
+    }
+  ],
+  "probe_sha256": "ea0baf89e62e20e25c00af8f9e9e192f02f3b9dd3a16b62f70050eac6d5d02a7",
+  "verdict": "PASS",
+  "checks": [
+    {
+      "command": [
+        "env",
+        "PATH=/Users/openclaw/.nvm/versions/node/v24.22.3/bin:/opt/homebrew/bin:/usr/bin:/bin",
+        "npm",
+        "run",
+        "check"
+      ],
+      "paths": [
+        "src/index.ts",
+        "src/icons.ts",
+        "src/components/ui/Banner.tsx",
+        "src/components/ui/BottomNav.tsx",
+        "src/components/ui/Button.tsx",
+        "src/components/ui/EmptyState.tsx",
+        "src/components/ui/Eyebrow.tsx",
+        "src/components/ui/GlassCard.tsx",
+        "src/components/ui/IconButton.tsx",
+        "src/components/ui/LoadingSkeleton.tsx",
+        "src/components/ui/NavLink.tsx",
+        "src/components/ui/OrbButton.tsx",
+        "src/components/ui/Pill.tsx",
+        "src/components/ui/Rail.tsx",
+        "src/components/ui/RailItem.tsx",
+        "src/components/ui/RailToggle.tsx",
+        "src/components/ui/SegmentedControl.tsx",
+        "src/components/ui/Skeleton.tsx",
+        "src/components/ui/Tooltip.tsx",
+        "src/components/ui/TopBar.tsx",
+        "src/contexts/ThemeControl.tsx",
+        "src/contexts/ThemeProvider.tsx",
+        "src/lib/hooks/usePresence.ts",
+        "src/shared/constants/motion.ts",
+        "src/shared/utils/theme-script.ts",
+        "src/styles/index.css",
+        "src/styles/motion.css",
+        "src/styles/orb.css",
+        "src/styles/shell.css",
+        "package.json",
+        "styles.css",
+        "tsconfig.json",
+        "vitest.config.ts",
+        "scripts/check-source.mjs"
+      ],
+      "exit_code": 0,
+      "output_sha256": "d9b88e2a3b6a2ff23465478451899b70994b29942a150ca48eeff21f68016fb4"
+    },
+    {
+      "command": [
+        "env",
+        "PATH=/Users/openclaw/.nvm/versions/node/v24.22.3/bin:/opt/homebrew/bin:/usr/bin:/bin",
+        "npm",
+        "run",
+        "test:browser"
+      ],
+      "paths": [
+        "playwright.config.ts",
+        "scripts/browser-server.mjs"
+      ],
+      "exit_code": 0,
+      "output_sha256": "96e14391668d6ab5f79e98586df2bcbfd662412de626553853ee7e913fd8f15b"
+    },
+    {
+      "command": [
+        "env",
+        "PATH=/Users/openclaw/.nvm/versions/node/v24.22.3/bin:/opt/homebrew/bin:/usr/bin:/bin",
+        "node",
+        "scripts/package-smoke.mjs",
+        "--next"
+      ],
+      "paths": [
+        "scripts/package-smoke.mjs",
+        "package-lock.json",
+        ".npmrc",
+        ".nvmrc"
+      ],
+      "exit_code": 0,
+      "output_sha256": "dbe7997ce7c32bd7f01ce854e509583e820670d574d38848e9dd0b03f02daecf"
+    }
+  ],
+  "attempts": [
+    {
+      "engine": "codex",
+      "run": "0f42d7dcd8fc4c2aaa8487f482ae116e",
+      "ref": "refs/heads/mini-probe/0f42d7dcd8fc4c2aaa8487f482ae116e",
+      "sha": "af2e3b9b0277df5eb5d9c937d0dc0bf54feaa697"
+    },
+    {
+      "engine": "claude",
+      "run": "3f04cbf6ee29410eb5f10d2346df92a6",
+      "ref": "refs/heads/mini-probe/3f04cbf6ee29410eb5f10d2346df92a6",
+      "sha": "af2e3b9b0277df5eb5d9c937d0dc0bf54feaa697"
+    }
+  ],
+  "finished": 1796691422.9322891,
+  "sha_after": "af2e3b9b0277df5eb5d9c937d0dc0bf54feaa697",
+  "configuration_after": "ce3de1f301f2de39b78cf7b86958beec3075723c80a340ce0d14ddf4952ecf3c"
+}
