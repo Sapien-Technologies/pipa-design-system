@@ -1,8 +1,9 @@
-# [IN PROGRESS] PRD: Optional stylesheet with the previous status colours
+# [COMPLETE] PRD: Optional stylesheet with the previous status colours
 
-**Status:** In Progress
-**Active phase:** Phase 1 — Build
-**Last transition:** 2026-12-11 (Drafted and built by the fix chain)
+**Status:** Complete
+**Active phase:** — (shipped)
+**Shipped:** 2026-12-11
+**Last transition:** 2026-12-11 (Completed and archived)
 **Release approval:** feature-chain pre-flight 2026-12-11; nothing deploys from this package
 
 Short form (bug fix or one-off change).

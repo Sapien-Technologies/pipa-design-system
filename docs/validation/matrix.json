@@ -805,9 +805,9 @@
       "identities": [
         "maintainer"
       ],
-      "source": "docs/prd/2026-12-11-status-previous-export.md › FR002",
+      "source": "docs/prd/completed/2026-12-11-status-previous-export.md › FR002",
       "origin": {
-        "prd": "docs/prd/2026-12-11-status-previous-export.md"
+        "prd": "docs/prd/completed/2026-12-11-status-previous-export.md"
       },
       "tests": [
         "tests/test_status_previous.py › test_light_restores_the_fifteen_earlier_values",
@@ -830,9 +830,9 @@
       "identities": [
         "maintainer"
       ],
-      "source": "docs/prd/2026-12-11-status-previous-export.md › FR001, FR003",
+      "source": "docs/prd/completed/2026-12-11-status-previous-export.md › FR001, FR003",
       "origin": {
-        "prd": "docs/prd/2026-12-11-status-previous-export.md"
+        "prd": "docs/prd/completed/2026-12-11-status-previous-export.md"
       },
       "tests": [
         "tests/test_status_previous.py › test_the_default_stylesheets_do_not_import_it",
