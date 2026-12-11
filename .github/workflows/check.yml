@@ -12,16 +12,18 @@ jobs:
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     # A public repo: GitHub-hosted minutes are free, and a fork's pull request never runs on the org's own machines.
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version-file: .nvmrc
       - run: npm ci
       - run: npm run check
       - run: node scripts/package-smoke.mjs --next
-      - run: npx playwright install chromium
+      # The path a consumer takes: a Git install at one commit, built by the prepare script.
+      - run: node scripts/package-smoke.mjs --git-ref "$(git rev-parse HEAD)"
+      - run: npx playwright install --with-deps chromium
       - run: npm run test:browser

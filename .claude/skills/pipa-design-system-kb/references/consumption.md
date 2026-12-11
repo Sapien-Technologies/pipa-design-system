@@ -40,6 +40,13 @@ directive, so server layouts can read the theme initialization string.
 pipa-theme/pipa-rail. Consumers keep their existing stored-key identifiers when
 adopting and own their inline-script nonce/hash. See [components](components.md).
 
+The consumer also owns the rail's state. The init script sets `html[data-rail=collapsed]`
+from the stored rail key and the stylesheet collapses on it; the package neither clears
+that attribute nor writes the key, and `RailToggle` advertises Cmd/Ctrl+B without
+handling it. The consumer's own hook does all three (atlas-web's `useRailCollapsed`).
+React and react-dom are optional peers: a consumer that imports only the CSS exports
+is not asked to install React.
+
 ## Change checks
 
 1. Change tokens here first; review root/dark resolution and CSS value types.

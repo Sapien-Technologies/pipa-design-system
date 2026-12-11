@@ -110,6 +110,35 @@ five minutes; no paid service or budget change.
 The chain's separate PR creation/review steps verify the handoff after execution;
 they are delivery gates rather than component implementation requirements.
 
+## Gap review (2026-12-11)
+
+A read-only gap review of the built package returned about forty findings. Folded:
+
+- The workflow also installs the package from Git at the commit under test, so the
+  `prepare` build a consumer depends on runs in CI. It installs the browser with its
+  system libraries, reads the Node version from `.nvmrc` and has 15 minutes.
+- React and react-dom are optional peers, so a CSS-only consumer is not asked for React.
+- `tests/contract.test.ts` pins the default storage keys, refuses a product name in any
+  shipped source or stylesheet, and holds that every module calling a hook is a client module.
+- The KB says the consumer owns the rail's state, its stored key and the Cmd/Ctrl+B handler.
+
+Answered without a test here:
+
+- Stored theme and rail keys, the rail's collapsed state on load, the script's CSP hash,
+  the keyboard shortcut and every real screen belong to the atlas-web adoption chain,
+  which passes its own keys and keeps `useRailCollapsed`. Its PRD lists them as acceptance.
+- Stylesheet parity is held by `tests/shell-css.test.ts` (equivalent declarations) and the
+  screenshot pairs; the vendored fixtures are the pinned originals and differ from `src/styles`
+  only where the extraction intended.
+- A Git install needs Node 20.19 or later and runs the build: that is the shipping format
+  the audit chose (OQ003). The minimum Node line was checked by hand on 2026-12-07, not in CI.
+- Bundlers other than the Tailwind CLI and Next with webpack, Turbopack included, are first
+  exercised by the adoption chain's own build.
+- Per-prop pass-through, count and column boundaries, and tooltip hover states are unchanged
+  code from the originals, whose tests moved with them; no new test is added for them.
+- A documentation-only pull request runs the whole job. It is under five minutes on free
+  minutes, so no changed-paths step is added.
+
 ## Rollout and Rollback
 
 **Release approval:** none needed, nothing deploys from this package. Consumers

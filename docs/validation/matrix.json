@@ -173,7 +173,7 @@
       "expect": [
         "Tiers, explicit dark selector, inherited aliases and subset bridge are accurate"
       ],
-      "source": "docs/prd/completed/2026-12-05-pipa-design-system-kb.md \u203a FR001",
+      "source": "docs/prd/completed/2026-12-05-pipa-design-system-kb.md › FR001",
       "covers": [
         "2026-12-05-pipa-design-system-kb:fr001"
       ],
@@ -181,7 +181,7 @@
         "prd": "docs/prd/completed/2026-12-05-pipa-design-system-kb.md"
       },
       "tests": [
-        "tests/test_kb_contract.py \u203a test_theme_claims_against_css"
+        "tests/test_kb_contract.py › test_theme_claims_against_css"
       ]
     },
     {
@@ -201,7 +201,7 @@
         "No lint errors or undocumented runtime dependencies/endpoints",
         "No invented components, environment or deployment proof; measured evaluation result retained"
       ],
-      "source": "docs/prd/completed/2026-12-05-pipa-design-system-kb.md \u203a FR002, FR004",
+      "source": "docs/prd/completed/2026-12-05-pipa-design-system-kb.md › FR002, FR004",
       "covers": [
         "2026-12-05-pipa-design-system-kb:fr002",
         "2026-12-05-pipa-design-system-kb:fr004"
@@ -210,7 +210,7 @@
         "prd": "docs/prd/completed/2026-12-05-pipa-design-system-kb.md"
       },
       "tests": [
-        "tests/test_kb_contract.py \u203a test_standing_pages_and_measured_evaluation"
+        "tests/test_kb_contract.py › test_standing_pages_and_measured_evaluation"
       ]
     },
     {
@@ -231,7 +231,7 @@
         "README remains consumption authority and pipa-web hold remains explicit",
         "Skills and PR #4 are untouched"
       ],
-      "source": "docs/prd/completed/2026-12-05-pipa-design-system-kb.md \u203a FR003",
+      "source": "docs/prd/completed/2026-12-05-pipa-design-system-kb.md › FR003",
       "covers": [
         "2026-12-05-pipa-design-system-kb:fr003"
       ],
@@ -239,7 +239,7 @@
         "prd": "docs/prd/completed/2026-12-05-pipa-design-system-kb.md"
       },
       "tests": [
-        "tests/test_kb_contract.py \u203a test_entry_links_and_package_exports"
+        "tests/test_kb_contract.py › test_entry_links_and_package_exports"
       ]
     },
     {
@@ -261,7 +261,7 @@
       ],
       "source": "package.json; README.md; tokens.css; theme-bridge.css",
       "tests": [
-        "tests/test_status_tokens.py \u203a test_unrelated_contract_preserved"
+        "tests/test_status_tokens.py › test_unrelated_contract_preserved"
       ]
     },
     {
@@ -282,9 +282,9 @@
         "Local router acknowledges the older installed alias",
         "Evaluation is not claimed to prove normal workspace skill selection"
       ],
-      "source": ".claude/skills/pipa-design-system-kb/SKILL.md \u203a exact-path instruction",
+      "source": ".claude/skills/pipa-design-system-kb/SKILL.md › exact-path instruction",
       "tests": [
-        "tests/test_kb_contract.py \u203a test_entry_links_and_package_exports"
+        "tests/test_kb_contract.py › test_entry_links_and_package_exports"
       ]
     },
     {
@@ -305,7 +305,7 @@
         "Incomplete Claude evidence remains incomplete; no both-engine or installed pass is claimed",
         "Session does not merge; the driver retains merge authority"
       ],
-      "source": ".claude/skills/pipa-design-system-kb/decisions/0003-resume-the-kb-chain-on-codex-during-the-claude-quota-hold.md \u203a Decision",
+      "source": ".claude/skills/pipa-design-system-kb/decisions/0003-resume-the-kb-chain-on-codex-during-the-claude-quota-hold.md › Decision",
       "tests": []
     },
     {
@@ -323,7 +323,7 @@
       "expect": [
         "All six families supply tint, border, ink, solid and on-solid in both themes, each exposed through a matching inline bridge alias"
       ],
-      "source": "docs/prd/completed/2026-12-06-brighter-status-tokens.md \u203a FR001",
+      "source": "docs/prd/completed/2026-12-06-brighter-status-tokens.md › FR001",
       "origin": {
         "prd": "docs/prd/completed/2026-12-06-brighter-status-tokens.md"
       },
@@ -331,7 +331,7 @@
         "2026-12-06-brighter-status-tokens:fr001"
       ],
       "tests": [
-        "tests/test_status_tokens.py \u203a test_complete_families_and_bridge"
+        "tests/test_status_tokens.py › test_complete_families_and_bridge"
       ]
     },
     {
@@ -349,7 +349,7 @@
       "expect": [
         "Every one of 24 theme/family/treatment pairs meets unrounded 4.5:1; opaque fill is independent of host backdrop"
       ],
-      "source": "docs/prd/completed/2026-12-06-brighter-status-tokens.md \u203a FR002",
+      "source": "docs/prd/completed/2026-12-06-brighter-status-tokens.md › FR002",
       "origin": {
         "prd": "docs/prd/completed/2026-12-06-brighter-status-tokens.md"
       },
@@ -357,7 +357,7 @@
         "2026-12-06-brighter-status-tokens:fr002"
       ],
       "tests": [
-        "tests/test_status_tokens.py \u203a test_soft_and_solid_contrast"
+        "tests/test_status_tokens.py › test_soft_and_solid_contrast"
       ]
     },
     {
@@ -375,7 +375,7 @@
       "expect": [
         "Removing dark attribute restores root values; no system preference rule; unrelated declarations, primitive colors, exports and pipa-web hold remain"
       ],
-      "source": "docs/prd/completed/2026-12-06-brighter-status-tokens.md \u203a FR003",
+      "source": "docs/prd/completed/2026-12-06-brighter-status-tokens.md › FR003",
       "origin": {
         "prd": "docs/prd/completed/2026-12-06-brighter-status-tokens.md"
       },
@@ -383,8 +383,8 @@
         "2026-12-06-brighter-status-tokens:fr003"
       ],
       "tests": [
-        "tests/test_status_tokens.py \u203a test_unrelated_contract_preserved",
-        "tests/status-theme-check.js \u203a test_theme_switch_in_browser"
+        "tests/test_status_tokens.py › test_unrelated_contract_preserved",
+        "tests/status-theme-check.js › test_theme_switch_in_browser"
       ]
     },
     {
@@ -402,7 +402,7 @@
       "expect": [
         "Malformed or unsupported colors and cycles fail measurement rather than produce a contrast pass"
       ],
-      "source": "docs/prd/completed/2026-12-06-brighter-status-tokens.md \u203a FR002",
+      "source": "docs/prd/completed/2026-12-06-brighter-status-tokens.md › FR002",
       "origin": {
         "prd": "docs/prd/completed/2026-12-06-brighter-status-tokens.md"
       },
@@ -410,7 +410,7 @@
         "2026-12-06-brighter-status-tokens:fr002"
       ],
       "tests": [
-        "tests/test_status_tokens.py \u203a test_color_parser_rejects_invalid_input"
+        "tests/test_status_tokens.py › test_color_parser_rejects_invalid_input"
       ]
     },
     {
@@ -428,7 +428,7 @@
       "expect": [
         "Opaque black/white measures 21:1; identical colors 1:1; half-alpha compositing resolves correctly"
       ],
-      "source": "docs/prd/completed/2026-12-06-brighter-status-tokens.md \u203a FR002",
+      "source": "docs/prd/completed/2026-12-06-brighter-status-tokens.md › FR002",
       "origin": {
         "prd": "docs/prd/completed/2026-12-06-brighter-status-tokens.md"
       },
@@ -436,7 +436,7 @@
         "2026-12-06-brighter-status-tokens:fr002"
       ],
       "tests": [
-        "tests/test_status_tokens.py \u203a test_measurement_math"
+        "tests/test_status_tokens.py › test_measurement_math"
       ]
     },
     {
@@ -456,7 +456,7 @@
         "Candidate SHA is independently readable on GitHub and measured CSS is byte-identical",
         "Reproducible contrast evidence and token names exist; Atlas design sign-off remains separate"
       ],
-      "source": "docs/prd/completed/2026-12-06-brighter-status-tokens.md \u203a FR004",
+      "source": "docs/prd/completed/2026-12-06-brighter-status-tokens.md › FR004",
       "origin": {
         "prd": "docs/prd/completed/2026-12-06-brighter-status-tokens.md"
       },
@@ -464,7 +464,7 @@
         "2026-12-06-brighter-status-tokens:fr004"
       ],
       "tests": [
-        "tests/test_status_tokens.py \u203a test_candidate_evidence_contract"
+        "tests/test_status_tokens.py › test_candidate_evidence_contract"
       ]
     },
     {
@@ -482,12 +482,12 @@
       "expect": [
         "Six distinct solid accents per theme; each border differs visibly from its tint with measured ratio greater than 1.5; this numerical check does not substitute for Atlas visual approval"
       ],
-      "source": "docs/prd/completed/2026-12-06-brighter-status-tokens.md \u203a Goals and Non-Goals",
+      "source": "docs/prd/completed/2026-12-06-brighter-status-tokens.md › Goals and Non-Goals",
       "origin": {
         "prd": "docs/prd/completed/2026-12-06-brighter-status-tokens.md"
       },
       "tests": [
-        "tests/test_status_tokens.py \u203a test_distinct_tones_and_borders"
+        "tests/test_status_tokens.py › test_distinct_tones_and_borders"
       ]
     },
     {
@@ -499,7 +499,7 @@
       ],
       "priority": "P1",
       "kind": "regression",
-      "source": "docs/prd/2026-12-07-shared-ui-components.md \u203a FR001",
+      "source": "docs/prd/2026-12-07-shared-ui-components.md › FR001",
       "origin": {
         "prd": "docs/prd/2026-12-07-shared-ui-components.md"
       },
@@ -507,11 +507,12 @@
         "2026-12-07-shared-ui-components:fr001"
       ],
       "tests": [
-        "tests/exports.test.ts \u203a exports only the supported entries",
-        "scripts/package-smoke.mjs \u203a packed consumption",
-        "tests/source-guard.test.mjs \u203a rejects module await even inside initializers and for-await loops",
-        "tests/source-guard.test.mjs \u203a allows async functions without breaking native require of the module graph",
-        "tests/source-guard.test.mjs \u203a rejects unsafe types and product package dependencies"
+        "tests/exports.test.ts › exports only the supported entries",
+        "scripts/package-smoke.mjs › packed consumption",
+        "tests/source-guard.test.mjs › rejects module await even inside initializers and for-await loops",
+        "tests/source-guard.test.mjs › allows async functions without breaking native require of the module graph",
+        "tests/source-guard.test.mjs › rejects unsafe types and product package dependencies",
+        "tests/contract.test.ts › asks for React only from a consumer that renders the components"
       ],
       "steps": [
         "Install and import the packed package without browser globals",
@@ -530,7 +531,7 @@
       ],
       "priority": "P1",
       "kind": "happy",
-      "source": "docs/prd/2026-12-07-shared-ui-components.md \u203a FR002",
+      "source": "docs/prd/2026-12-07-shared-ui-components.md › FR002",
       "origin": {
         "prd": "docs/prd/2026-12-07-shared-ui-components.md"
       },
@@ -538,8 +539,8 @@
         "2026-12-07-shared-ui-components:fr002"
       ],
       "tests": [
-        "tests/primitives.test.tsx \u203a Rail renders the brand, the items, the toggle and the foot, and flips its collapsed state",
-        "tests/brand.test.tsx \u203a renders a substitute brand throughout shared shell output"
+        "tests/primitives.test.tsx › Rail renders the brand, the items, the toggle and the foot, and flips its collapsed state",
+        "tests/brand.test.tsx › renders a substitute brand throughout shared shell output"
       ],
       "steps": [
         "Render every primitive and navigation fallback with alternate brand",
@@ -558,7 +559,7 @@
       ],
       "priority": "P1",
       "kind": "edge",
-      "source": "docs/prd/2026-12-07-shared-ui-components.md \u203a FR004",
+      "source": "docs/prd/2026-12-07-shared-ui-components.md › FR004",
       "origin": {
         "prd": "docs/prd/2026-12-07-shared-ui-components.md"
       },
@@ -566,8 +567,8 @@
         "2026-12-07-shared-ui-components:fr004"
       ],
       "tests": [
-        "tests/theme.test.tsx \u203a reads the stored preference after mount and persists a choice",
-        "tests/theme.test.tsx \u203a reads and writes only its configured key, including other-tab clear events"
+        "tests/theme.test.tsx › reads the stored preference after mount and persists a choice",
+        "tests/theme.test.tsx › reads and writes only its configured key, including other-tab clear events"
       ],
       "steps": [
         "Use default and custom keys with stored light/dark/system, unknown values and blocked storage",
@@ -586,7 +587,7 @@
       ],
       "priority": "P1",
       "kind": "a11y",
-      "source": "docs/prd/2026-12-07-shared-ui-components.md \u203a FR003",
+      "source": "docs/prd/2026-12-07-shared-ui-components.md › FR003",
       "origin": {
         "prd": "docs/prd/2026-12-07-shared-ui-components.md"
       },
@@ -594,9 +595,9 @@
         "2026-12-07-shared-ui-components:fr003"
       ],
       "tests": [
-        "tests/presence.test.tsx \u203a keeps the last value for the leave, then lets it go",
-        "tests/presence.test.tsx \u203a shows a new value at once when reopened during a leave, and does not drop it later",
-        "tests/presence.test.tsx \u203a has no leave under reduced motion: closed is gone at once"
+        "tests/presence.test.tsx › keeps the last value for the leave, then lets it go",
+        "tests/presence.test.tsx › shows a new value at once when reopened during a leave, and does not drop it later",
+        "tests/presence.test.tsx › has no leave under reduced motion: closed is gone at once"
       ],
       "steps": [
         "Close and reopen while leaving; advance timers; repeat with reduced motion"
@@ -614,7 +615,7 @@
       ],
       "priority": "P1",
       "kind": "error",
-      "source": "docs/prd/2026-12-07-shared-ui-components.md \u203a FR004",
+      "source": "docs/prd/2026-12-07-shared-ui-components.md › FR004",
       "origin": {
         "prd": "docs/prd/2026-12-07-shared-ui-components.md"
       },
@@ -622,7 +623,8 @@
         "2026-12-07-shared-ui-components:fr004"
       ],
       "tests": [
-        "tests/theme-script.test.ts \u203a keeps hostile key text inside a string and inside its HTML script element"
+        "tests/theme-script.test.ts › keeps hostile key text inside a string and inside its HTML script element",
+        "tests/contract.test.ts › keeps its default storage keys, which a consumer with its own stored keys must override"
       ],
       "steps": [
         "Generate init script with quotes, Unicode separators and HTML closing-script characters"
@@ -640,7 +642,7 @@
       ],
       "priority": "P1",
       "kind": "visual",
-      "source": "docs/prd/2026-12-07-shared-ui-components.md \u203a FR005",
+      "source": "docs/prd/2026-12-07-shared-ui-components.md › FR005",
       "origin": {
         "prd": "docs/prd/2026-12-07-shared-ui-components.md"
       },
@@ -648,7 +650,7 @@
         "2026-12-07-shared-ui-components:fr005"
       ],
       "tests": [
-        "tests/browser/parity.spec.ts \u203a original/extracted equality"
+        "tests/browser/parity.spec.ts › original/extracted equality"
       ],
       "steps": [
         "Compare original/extracted fixtures with identical tokens and fonts at desktop and phone in both themes",
@@ -667,7 +669,7 @@
       ],
       "priority": "P1",
       "kind": "regression",
-      "source": "docs/prd/2026-12-07-shared-ui-components.md \u203a FR003",
+      "source": "docs/prd/2026-12-07-shared-ui-components.md › FR003",
       "origin": {
         "prd": "docs/prd/2026-12-07-shared-ui-components.md"
       },
@@ -675,8 +677,8 @@
         "2026-12-07-shared-ui-components:fr003"
       ],
       "tests": [
-        "tests/shell-css.test.ts \u203a keeps every prototype shell class except the gallery and frame classes",
-        "tests/motion.test.ts \u203a draws the same keyframes as the prototype generator"
+        "tests/shell-css.test.ts › keeps every prototype shell class except the gallery and frame classes",
+        "tests/motion.test.ts › draws the same keyframes as the prototype generator"
       ],
       "steps": [
         "Compare shell selectors and motion keyframes to bounded immutable source fixtures"
@@ -694,7 +696,7 @@
       ],
       "priority": "P1",
       "kind": "regression",
-      "source": "docs/prd/2026-12-07-shared-ui-components.md \u203a FR006",
+      "source": "docs/prd/2026-12-07-shared-ui-components.md › FR006",
       "origin": {
         "prd": "docs/prd/2026-12-07-shared-ui-components.md"
       },
@@ -702,7 +704,7 @@
         "2026-12-07-shared-ui-components:fr006"
       ],
       "tests": [
-        "tests/test_kb_contract.py \u203a test_entry_links_and_package_exports"
+        "tests/test_kb_contract.py › test_entry_links_and_package_exports"
       ],
       "steps": [
         "Read README, KB and manifest; run KB lint and inventories"
@@ -720,7 +722,7 @@
       "identities": [
         "maintainer"
       ],
-      "source": "docs/prd/2026-12-07-shared-ui-components.md \u203a FR001",
+      "source": "docs/prd/2026-12-07-shared-ui-components.md › FR001",
       "origin": {
         "prd": "docs/prd/2026-12-07-shared-ui-components.md"
       },
@@ -728,7 +730,8 @@
         "2026-12-07-shared-ui-components:fr001"
       ],
       "tests": [
-        "scripts/package-smoke.mjs \u203a server layout with client theme exports"
+        "scripts/package-smoke.mjs › server layout with client theme exports",
+        "tests/contract.test.ts › marks every module that calls a React hook as a client module"
       ],
       "steps": [
         "Inspect every emitted client module and render server entry exports without DOM globals"
@@ -746,7 +749,7 @@
       "identities": [
         "maintainer"
       ],
-      "source": "docs/prd/2026-12-07-shared-ui-components.md \u203a FR001",
+      "source": "docs/prd/2026-12-07-shared-ui-components.md › FR001",
       "origin": {
         "prd": "docs/prd/2026-12-07-shared-ui-components.md"
       },
@@ -754,7 +757,7 @@
         "2026-12-07-shared-ui-components:fr001"
       ],
       "tests": [
-        "scripts/package-smoke.mjs \u203a missing package utility"
+        "scripts/package-smoke.mjs › missing package utility"
       ],
       "steps": [
         "Compile minimal consumer CSS with no utility names in consumer source"
@@ -772,7 +775,7 @@
       "identities": [
         "maintainer"
       ],
-      "source": "docs/prd/2026-12-07-shared-ui-components.md \u203a FR004",
+      "source": "docs/prd/2026-12-07-shared-ui-components.md › FR004",
       "origin": {
         "prd": "docs/prd/2026-12-07-shared-ui-components.md"
       },
@@ -780,7 +783,7 @@
         "2026-12-07-shared-ui-components:fr004"
       ],
       "tests": [
-        "tests/theme.test.tsx \u203a reads and writes only its configured key, including other-tab clear events"
+        "tests/theme.test.tsx › reads and writes only its configured key, including other-tab clear events"
       ],
       "steps": [
         "Start Dark, clear storage in another tab and dispatch null-key StorageEvent"
