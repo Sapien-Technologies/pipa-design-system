@@ -84,7 +84,7 @@
     {
       "id": "ui",
       "label": "Shared React package",
-      "source": "docs/prd/2026-12-07-shared-ui-components.md",
+      "source": "docs/prd/completed/2026-12-07-shared-ui-components.md",
       "paths": [
         "src/**",
         "styles.css",
@@ -150,7 +150,7 @@
         "area": "status"
       },
       {
-        "path": "docs/prd/2026-12-07-shared-ui-components.md",
+        "path": "docs/prd/completed/2026-12-07-shared-ui-components.md",
         "heading": "Functional Requirements",
         "area": "ui"
       }
@@ -499,9 +499,9 @@
       ],
       "priority": "P1",
       "kind": "regression",
-      "source": "docs/prd/2026-12-07-shared-ui-components.md › FR001",
+      "source": "docs/prd/completed/2026-12-07-shared-ui-components.md › FR001",
       "origin": {
-        "prd": "docs/prd/2026-12-07-shared-ui-components.md"
+        "prd": "docs/prd/completed/2026-12-07-shared-ui-components.md"
       },
       "covers": [
         "2026-12-07-shared-ui-components:fr001"
@@ -531,9 +531,9 @@
       ],
       "priority": "P1",
       "kind": "happy",
-      "source": "docs/prd/2026-12-07-shared-ui-components.md › FR002",
+      "source": "docs/prd/completed/2026-12-07-shared-ui-components.md › FR002",
       "origin": {
-        "prd": "docs/prd/2026-12-07-shared-ui-components.md"
+        "prd": "docs/prd/completed/2026-12-07-shared-ui-components.md"
       },
       "covers": [
         "2026-12-07-shared-ui-components:fr002"
@@ -559,9 +559,9 @@
       ],
       "priority": "P1",
       "kind": "edge",
-      "source": "docs/prd/2026-12-07-shared-ui-components.md › FR004",
+      "source": "docs/prd/completed/2026-12-07-shared-ui-components.md › FR004",
       "origin": {
-        "prd": "docs/prd/2026-12-07-shared-ui-components.md"
+        "prd": "docs/prd/completed/2026-12-07-shared-ui-components.md"
       },
       "covers": [
         "2026-12-07-shared-ui-components:fr004"
@@ -587,9 +587,9 @@
       ],
       "priority": "P1",
       "kind": "a11y",
-      "source": "docs/prd/2026-12-07-shared-ui-components.md › FR003",
+      "source": "docs/prd/completed/2026-12-07-shared-ui-components.md › FR003",
       "origin": {
-        "prd": "docs/prd/2026-12-07-shared-ui-components.md"
+        "prd": "docs/prd/completed/2026-12-07-shared-ui-components.md"
       },
       "covers": [
         "2026-12-07-shared-ui-components:fr003"
@@ -615,9 +615,9 @@
       ],
       "priority": "P1",
       "kind": "error",
-      "source": "docs/prd/2026-12-07-shared-ui-components.md › FR004",
+      "source": "docs/prd/completed/2026-12-07-shared-ui-components.md › FR004",
       "origin": {
-        "prd": "docs/prd/2026-12-07-shared-ui-components.md"
+        "prd": "docs/prd/completed/2026-12-07-shared-ui-components.md"
       },
       "covers": [
         "2026-12-07-shared-ui-components:fr004"
@@ -642,9 +642,9 @@
       ],
       "priority": "P1",
       "kind": "visual",
-      "source": "docs/prd/2026-12-07-shared-ui-components.md › FR005",
+      "source": "docs/prd/completed/2026-12-07-shared-ui-components.md › FR005",
       "origin": {
-        "prd": "docs/prd/2026-12-07-shared-ui-components.md"
+        "prd": "docs/prd/completed/2026-12-07-shared-ui-components.md"
       },
       "covers": [
         "2026-12-07-shared-ui-components:fr005"
@@ -669,9 +669,9 @@
       ],
       "priority": "P1",
       "kind": "regression",
-      "source": "docs/prd/2026-12-07-shared-ui-components.md › FR003",
+      "source": "docs/prd/completed/2026-12-07-shared-ui-components.md › FR003",
       "origin": {
-        "prd": "docs/prd/2026-12-07-shared-ui-components.md"
+        "prd": "docs/prd/completed/2026-12-07-shared-ui-components.md"
       },
       "covers": [
         "2026-12-07-shared-ui-components:fr003"
@@ -696,9 +696,9 @@
       ],
       "priority": "P1",
       "kind": "regression",
-      "source": "docs/prd/2026-12-07-shared-ui-components.md › FR006",
+      "source": "docs/prd/completed/2026-12-07-shared-ui-components.md › FR006",
       "origin": {
-        "prd": "docs/prd/2026-12-07-shared-ui-components.md"
+        "prd": "docs/prd/completed/2026-12-07-shared-ui-components.md"
       },
       "covers": [
         "2026-12-07-shared-ui-components:fr006"
@@ -722,9 +722,9 @@
       "identities": [
         "maintainer"
       ],
-      "source": "docs/prd/2026-12-07-shared-ui-components.md › FR001",
+      "source": "docs/prd/completed/2026-12-07-shared-ui-components.md › FR001",
       "origin": {
-        "prd": "docs/prd/2026-12-07-shared-ui-components.md"
+        "prd": "docs/prd/completed/2026-12-07-shared-ui-components.md"
       },
       "covers": [
         "2026-12-07-shared-ui-components:fr001"
@@ -749,9 +749,9 @@
       "identities": [
         "maintainer"
       ],
-      "source": "docs/prd/2026-12-07-shared-ui-components.md › FR001",
+      "source": "docs/prd/completed/2026-12-07-shared-ui-components.md › FR001",
       "origin": {
-        "prd": "docs/prd/2026-12-07-shared-ui-components.md"
+        "prd": "docs/prd/completed/2026-12-07-shared-ui-components.md"
       },
       "covers": [
         "2026-12-07-shared-ui-components:fr001"
@@ -775,9 +775,9 @@
       "identities": [
         "maintainer"
       ],
-      "source": "docs/prd/2026-12-07-shared-ui-components.md › FR004",
+      "source": "docs/prd/completed/2026-12-07-shared-ui-components.md › FR004",
       "origin": {
-        "prd": "docs/prd/2026-12-07-shared-ui-components.md"
+        "prd": "docs/prd/completed/2026-12-07-shared-ui-components.md"
       },
       "covers": [
         "2026-12-07-shared-ui-components:fr004"

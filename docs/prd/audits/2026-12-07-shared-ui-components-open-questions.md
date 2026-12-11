@@ -1,5 +1,5 @@
 ---
-prd: docs/prd/2026-12-07-shared-ui-components.md
+prd: docs/prd/completed/2026-12-07-shared-ui-components.md
 audited: 2026-12-07
 status: resolved
 ---

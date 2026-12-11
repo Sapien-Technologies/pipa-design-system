@@ -1,9 +1,10 @@
-# [IN PROGRESS] PRD: Shared UI components
+# [COMPLETE] PRD: Shared UI components
 
-**Status:** In Progress
-**Active phase:** Phase 2 — Package verification and delivery
-**Last transition:** 2026-12-07 (Phase 1 tests pass; package verification and delivery continue)
-**Audit:** [Open questions](audits/2026-12-07-shared-ui-components-open-questions.md)
+**Status:** Complete
+**Active phase:** — (shipped)
+**Shipped:** 2026-12-11
+**Last transition:** 2026-12-11 (Completed and archived)
+**Audit:** [Open questions](../audits/2026-12-07-shared-ui-components-open-questions.md)
 
 ## Overview
 
