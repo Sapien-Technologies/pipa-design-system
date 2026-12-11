@@ -61,7 +61,7 @@ class KnowledgeContract(unittest.TestCase):
             self.assertIn("exact checkout path", content)
             self.assertIn("Do NOT wire this package into pipa-web", content)
         manifest = json.loads((ROOT / "package.json").read_text())
-        self.assertEqual(set(manifest["exports"]), {".", "./styles.css", "./tokens.css", "./theme-bridge.css"})
+        self.assertEqual(set(manifest["exports"]), {".", "./styles.css", "./tokens.css", "./theme-bridge.css", "./status-previous.css"})
         for name, target in manifest["exports"].items():
             if name == ".":
                 self.assertEqual(target["types"], "./dist/index.d.ts")

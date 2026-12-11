@@ -9,7 +9,7 @@ const files = (directory: string): string[] =>
     const path = join(directory, entry.name)
     return entry.isDirectory() ? files(path) : [path]
   })
-const shipped = [...files(join(root, 'src')), ...['styles.css', 'tokens.css', 'theme-bridge.css'].map((name) => join(root, name))]
+const shipped = [...files(join(root, 'src')), ...['styles.css', 'tokens.css', 'theme-bridge.css', 'status-previous.css'].map((name) => join(root, name))]
 
 describe('the package contract a consumer relies on', () => {
   it('keeps its default storage keys, which a consumer with its own stored keys must override', () => {

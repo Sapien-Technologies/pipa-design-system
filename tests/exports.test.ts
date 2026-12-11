@@ -8,7 +8,7 @@ const root = join(__dirname, '..')
 describe('the package surface', () => {
   it('exports only the supported entries', () => {
     const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as { exports: Record<string, string> }
-    expect(Object.keys(pkg.exports)).toEqual(['.', './styles.css', './tokens.css', './theme-bridge.css'])
+    expect(Object.keys(pkg.exports)).toEqual(['.', './styles.css', './tokens.css', './theme-bridge.css', './status-previous.css'])
   })
 
   it('re-exports the shell icon set by name, from lucide', () => {

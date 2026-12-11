@@ -1,0 +1,45 @@
+/* The status colours this package shipped before its brighter palette (commit 5698ee6).
+   Optional. A consumer whose screens are approved with the earlier colours imports this file
+   AFTER styles.css or tokens.css, and removes the import when its own design approval for the
+   brighter palette lands. It restores the fifteen tint, border and ink values in both themes;
+   the solid, on-solid and brand roles added with the brighter palette are left as they are.
+   In the dark theme the borders and the neutral tone repeat the light declarations, because
+   that is what the earlier file resolved to.
+   One exception: a dark scope nested inside a light page. There the three neutral values
+   follow the dark fill, border and ink, where the earlier file inherited the light ones.
+   With the theme set on the root element, every value matches the earlier file. */
+:root {
+  --status-positive-tint: rgba(34, 197, 94, 0.12);
+  --status-positive-border: rgba(34, 197, 94, 0.30);
+  --status-positive-ink: #15803D;
+  --status-warning-tint: rgba(245, 158, 11, 0.12);
+  --status-warning-border: rgba(245, 158, 11, 0.30);
+  --status-warning-ink: #B45309;
+  --status-negative-tint: rgba(239, 68, 68, 0.12);
+  --status-negative-border: rgba(239, 68, 68, 0.30);
+  --status-negative-ink: #B91C1C;
+  --status-info-tint: rgba(23, 107, 186, 0.12);
+  --status-info-border: rgba(23, 107, 186, 0.30);
+  --status-info-ink: #1D4ED8;
+  --status-neutral-tint: var(--fill-subtle);
+  --status-neutral-border: var(--border-subtle);
+  --status-neutral-ink: var(--ink-muted);
+}
+
+[data-theme="dark"] {
+  --status-positive-tint: rgba(34, 197, 94, 0.16);
+  --status-positive-border: rgba(34, 197, 94, 0.30);
+  --status-positive-ink: #4ADE80;
+  --status-warning-tint: rgba(245, 158, 11, 0.16);
+  --status-warning-border: rgba(245, 158, 11, 0.30);
+  --status-warning-ink: #FBBF24;
+  --status-negative-tint: rgba(239, 68, 68, 0.16);
+  --status-negative-border: rgba(239, 68, 68, 0.30);
+  --status-negative-ink: #F87171;
+  --status-info-tint: rgba(23, 107, 186, 0.18);
+  --status-info-border: rgba(23, 107, 186, 0.30);
+  --status-info-ink: #93C5FD;
+  --status-neutral-tint: var(--fill-subtle);
+  --status-neutral-border: var(--border-subtle);
+  --status-neutral-ink: var(--ink-muted);
+}
