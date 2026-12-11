@@ -4,6 +4,7 @@
 **Active phase:** — (shipped)
 **Shipped:** 2026-12-11
 **Last transition:** 2026-12-11 (Completed and archived)
+**Review record:** docs/reviews/2026-12-11-pr18-status-previous-export.md
 **Release approval:** feature-chain pre-flight 2026-12-11; nothing deploys from this package
 
 Short form (bug fix or one-off change).
