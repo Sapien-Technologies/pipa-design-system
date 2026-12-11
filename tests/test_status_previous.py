@@ -4,8 +4,6 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TONES = ("positive", "warning", "negative", "info", "neutral")
-ROLES = ("tint", "border", "ink")
 LIGHT = {
     "positive-tint": "rgba(34, 197, 94, 0.12)", "positive-border": "rgba(34, 197, 94, 0.30)", "positive-ink": "#15803D",
     "warning-tint": "rgba(245, 158, 11, 0.12)", "warning-border": "rgba(245, 158, 11, 0.30)", "warning-ink": "#B45309",
@@ -42,11 +40,6 @@ class StatusPreviousTest(unittest.TestCase):
 
     def test_dark_restores_every_value_the_earlier_dark_theme_resolved_to(self):
         self.assertEqual(self.blocks['[data-theme="dark"]'], {f"--status-{k}": v for k, v in DARK.items()})
-
-    def test_both_blocks_cover_the_same_names_so_light_never_leaks_into_dark(self):
-        names = {f"--status-{t}-{r}" for t in TONES for r in ROLES}
-        self.assertEqual(set(self.blocks[":root"]), names)
-        self.assertEqual(set(self.blocks['[data-theme="dark"]']), names)
 
     def test_it_leaves_the_newer_roles_alone(self):
         text = (ROOT / "status-previous.css").read_text()

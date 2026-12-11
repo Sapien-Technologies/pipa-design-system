@@ -812,13 +812,14 @@
       "tests": [
         "tests/test_status_previous.py › test_light_restores_the_fifteen_earlier_values",
         "tests/test_status_previous.py › test_dark_restores_every_value_the_earlier_dark_theme_resolved_to",
-        "tests/test_status_previous.py › test_both_blocks_cover_the_same_names_so_light_never_leaks_into_dark"
+        "tests/test_status_previous.py › test_it_leaves_the_newer_roles_alone",
+        "tests/test_status_previous.py › test_it_declares_only_the_two_theme_blocks"
       ],
       "steps": [
         "Read status-previous.css and compare each declaration with the values at 5698ee6"
       ],
       "expect": [
-        "Fifteen names in :root and the same fifteen in the dark block; dark borders and the neutral tone repeat the light declarations; no solid, on-solid or brand role appears"
+        "Fifteen names in :root and the same fifteen in the dark block; dark borders and the neutral tone repeat the light declarations; no solid, on-solid or brand role appears. In a dark scope nested in a light page the neutral tone follows the dark values"
       ]
     },
     {

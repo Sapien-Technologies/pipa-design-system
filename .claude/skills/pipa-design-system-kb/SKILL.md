@@ -46,7 +46,7 @@ load the older Skills router. Sealed evaluations do not establish workspace sele
 
 ## Key identifiers
 
-- Manifest: `package.json`, private version `0.2.0`, license `UNLICENSED`.
+- Manifest: `package.json`, private version `0.2.1`, license `UNLICENSED`.
 - Exports: root React ESM/types, `styles.css`, `tokens.css`, `theme-bridge.css`, and the optional `status-previous.css` (the status colours before the brighter palette; see [consumption](references/consumption.md)).
 - Dark selector: `[data-theme="dark"]`; no system preference media query.
 - Checks: `npm run check`, `npm pack --dry-run`, `git diff --check`.

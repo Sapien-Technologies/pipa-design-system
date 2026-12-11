@@ -106,5 +106,8 @@ Import it after `styles.css` (or after `tokens.css`):
 
 Use it only while a consumer's own design approval for the brighter palette is
 open, and remove the import when that approval lands. No default stylesheet
-imports it. `tests/test_status_previous.py` pins every value. When no consumer
+imports it. `tests/test_status_previous.py` pins every value. Import it
+unlayered. With the theme on the root element every value matches `5698ee6`;
+in a dark scope nested inside a light page the three neutral values follow the
+dark fill, border and ink, where the earlier file inherited the light ones. When no consumer
 imports it, the file and its export are deleted here.

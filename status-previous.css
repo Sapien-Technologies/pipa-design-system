@@ -4,7 +4,10 @@
    brighter palette lands. It restores the fifteen tint, border and ink values in both themes;
    the solid, on-solid and brand roles added with the brighter palette are left as they are.
    In the dark theme the borders and the neutral tone repeat the light declarations, because
-   that is what the earlier file resolved to. */
+   that is what the earlier file resolved to.
+   One exception: a dark scope nested inside a light page. There the three neutral values
+   follow the dark fill, border and ink, where the earlier file inherited the light ones.
+   With the theme set on the root element, every value matches the earlier file. */
 :root {
   --status-positive-tint: rgba(34, 197, 94, 0.12);
   --status-positive-border: rgba(34, 197, 94, 0.30);

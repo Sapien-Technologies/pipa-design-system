@@ -152,7 +152,7 @@
       "use_case": "onboarding",
       "question": "What package version, license, privacy setting and default stylesheet are declared?",
       "reference": [
-        "version 0.2.0",
+        "version 0.2.1",
         "UNLICENSED",
         "private true",
         "style tokens.css"
