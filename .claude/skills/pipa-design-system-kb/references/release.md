@@ -20,12 +20,11 @@ No environment probes apply. Check `npm pack --dry-run`, exports and
 Run `npm run check` and the installed-package smoke from [consumption](consumption.md);
 status contrast and browser
 theme evidence are package checks, not consumer visual approval or deployment.
-The inactive PRD workflow candidate `docs/prd/context/shared-ui-components/check.yml`
-would run lint/build, React/Python tests, packed Next consumer smoke and browser
-parity on existing self-hosted runners. Its activation was rejected because the
-mini App lacks Workflows write; no CI pass is claimed. It never publishes or
+The `Package checks` workflow (`.github/workflows/check.yml`) runs lint/build,
+React/Python tests, the packed Next consumer smoke and browser parity on a
+GitHub-hosted runner, free because the repo is public. It never publishes or
 deploys. Estimated runtime is under five minutes with a ten-minute job timeout;
-no hosted-runner budget is introduced.
+no paid minutes are used.
 
 ```json
 {"scopes": {}, "rules": []}

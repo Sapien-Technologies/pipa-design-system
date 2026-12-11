@@ -10,7 +10,8 @@ concurrency:
 jobs:
   check:
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
-    runs-on: [self-hosted, sapien-ci]
+    # A public repo: GitHub-hosted minutes are free, and a fork's pull request never runs on the org's own machines.
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4

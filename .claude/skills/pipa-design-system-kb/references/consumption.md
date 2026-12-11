@@ -67,11 +67,11 @@ script while rendering the client theme provider/control. It verifies emitted
 HTML, not just module text. Interactive consumer shells are client components.
 `npm run lint` rejects module-level await, any types and product-package imports;
 its probes exercise both forbidden forms and allowed nested async functions.
-The proposed self-hosted `Package checks` workflow is saved as the PRD's inactive
-`docs/prd/context/shared-ui-components/check.yml` candidate. GitHub rejected
-activation because the mini App lacks Workflows write. No CI workflow is active
-in this candidate; local passes are not described as CI. After access is fixed,
-move that candidate into `.github/workflows/check.yml` and run CI before delivery.
+The `Package checks` workflow (`.github/workflows/check.yml`) runs on every
+ready pull request and on a push to `main`: `npm ci`, `npm run check`, the packed
+Next consumer smoke and the browser suite. The repo is public, so the job runs
+on a GitHub-hosted runner (free for a public repo; a fork's pull request never
+runs on the org's own machines). A draft pull request runs nothing.
 
 ## Browser extraction parity
 
