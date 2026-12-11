@@ -4,6 +4,7 @@
 **Active phase:** — (shipped)
 **Shipped:** 2026-12-11
 **Last transition:** 2026-12-11 (Completed and archived)
+**Review record:** docs/reviews/2026-12-11-pr16-shared-ui-components.md
 **Audit:** [Open questions](../audits/2026-12-07-shared-ui-components-open-questions.md)
 
 ## Overview
