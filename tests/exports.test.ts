@@ -11,7 +11,7 @@ describe('the package surface', () => {
     expect(Object.keys(pkg.exports)).toEqual(['.', './styles.css', './tokens.css', './theme-bridge.css'])
   })
 
-  it('re-exports the shell icon set by name and nothing else from lucide', () => {
+  it('re-exports the shell icon set by name, from lucide', () => {
     const icons = Object.keys(design).filter((k) => /^[A-Z]/.test(k) && typeof (design as Record<string, unknown>)[k] === 'object')
       .filter((k) => !['Rail', 'RailItem'].includes(k))
     expect(readFileSync(join(root, 'src/icons.ts'), 'utf8')).toMatch(/from 'lucide-react'/)

@@ -97,14 +97,14 @@ body { margin: 0; background: var(--page-bg); background-attachment: fixed; font
 .pill-warn { color: var(--status-warning-ink); background: var(--status-warning-tint); border-color: var(--status-warning-border); }
 .pill-info { color: var(--status-info-ink); background: var(--status-info-tint); border-color: var(--status-info-border); }
 .pill-neu { color: var(--status-neutral-ink); background: var(--status-neutral-tint); border-color: var(--status-neutral-border); }
-/* A badge holds its own contents and never stretches to its container's width (decision 0098). */
+/* A badge holds its own contents and never stretches to its container's width (the first consumer's KB decision 0098). */
 .pill, .chip, .src { width: fit-content; max-width: 100%; box-sizing: border-box; }
 .pill-brand { color: var(--ink-action); background: var(--fill-purple-badge); border-color: var(--fill-purple-border); }
 .eyebrow { font: 500 11px/1.2 var(--font-poppins); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
 .skeleton { background: linear-gradient(90deg, var(--fill-subtle) 25%, var(--fill-purple-track) 50%, var(--fill-subtle) 75%); background-size: 200% 100%; border-radius: 6px; animation: shimmer var(--motion-shimmer) var(--ease-standard) infinite; display: block; height: 12px; }
 @keyframes shimmer { to { background-position: -200% 0; } }
 @media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
-/* A loading frame is the shape of what replaces it; its words are for screen readers only (decision 0104). */
+/* A loading frame is the shape of what replaces it; its words are for screen readers only (the first consumer's KB decision 0104). */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 .loading { display: flex; flex-direction: column; gap: 10px; padding: 4px 0; }
 .loading-item { display: flex; flex-direction: column; gap: 6px; padding: 8px 0; border-bottom: 1px solid var(--border-subtle); }

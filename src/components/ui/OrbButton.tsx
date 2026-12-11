@@ -7,7 +7,7 @@ export interface OrbButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElem
   label: string
 }
 
-/** Asking the product: the orb alone, named for screen readers and in its tooltip, never with words beside it (decision 0099). */
+/** Asking the product: the orb alone, named for screen readers and in its tooltip, never with words beside it (the first consumer's KB decision 0099). */
 export const OrbButton = ({ label, className, type = 'button', ...rest }: OrbButtonProps): JSX.Element => (
   <button type={type} className={className ? `talkbtn ${className}` : 'talkbtn'} aria-label={label} title={label} {...rest}>
     <span className="orb" aria-hidden="true" />

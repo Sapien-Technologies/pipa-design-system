@@ -31,7 +31,8 @@ Skills PR [603](https://github.com/Sapien-Technologies/Skills/pull/603), head
 `5ce949f87cdf32932c168eba2d279f8226122abf`; that PR is open, not merged policy.
 This repo-owned record preserves the supplied authority without depending on a
 global KB alias. [Components](../references/components.md) distinguishes the
-current CSS implementation from planned React exports.
+CSS exports from the React exports (planned when this record was written; built by the
+pull request that carries it, #16).
 > Yeah the entire point was to not have to build another design system again and it seems like we are doing that instead of having one source of truth
 
 (Glen, conversation 2026-12-07 codex-dispatch shared-ui-components; Skills PR 603 at 5ce949f87cdf32932c168eba2d279f8226122abf)

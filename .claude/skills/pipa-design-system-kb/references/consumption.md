@@ -76,7 +76,7 @@ HTML, not just module text. Interactive consumer shells are client components.
 its probes exercise both forbidden forms and allowed nested async functions.
 The `Package checks` workflow (`.github/workflows/check.yml`) runs on every
 ready pull request and on a push to `main`: `npm ci`, `npm run check`, the packed
-Next consumer smoke and the browser suite. The repo is public, so the job runs
+Next consumer smoke, a Git install at the commit under test and the browser suite. The repo is public, so the job runs
 on a GitHub-hosted runner (free for a public repo; a fork's pull request never
 runs on the org's own machines). A draft pull request runs nothing.
 

@@ -1,5 +1,5 @@
 /* The orb, ported from docs/design-system/generators/shared/chat.py (.orb-wrap .orb, idle) and .talkbtn.
-   Asking the product is the orb, with no words beside it (KB decision 0099). Departures: the glow is the design
+   Asking the product is the orb, with no words beside it (the first consumer's KB decision 0099). Departures: the glow is the design
    system's own purple glow (--shadow-cta), not a literal; the idle breathing is left out (a still orb reads as a
    control). */
 :root, [data-theme] {

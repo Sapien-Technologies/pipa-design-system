@@ -6,7 +6,7 @@
     "exactOptionalPropertyTypes": true, "verbatimModuleSyntax": true,
     "isolatedModules": true, "skipLibCheck": true, "declaration": true,
     "rootDir": "src", "outDir": "dist", "composite": true,
-    "tsBuildInfoFile": "dist/.tsbuildinfo"
+    "tsBuildInfoFile": "node_modules/.cache/pipa-design-system.tsbuildinfo"
   },
   "include": ["src"]
 }
