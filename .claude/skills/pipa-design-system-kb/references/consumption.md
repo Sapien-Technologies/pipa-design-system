@@ -8,7 +8,7 @@ Sources: `package.json` and authoritative `README.md`.
 npm install github:Sapien-Technologies/pipa-design-system#<commit-or-tag>
 ```
 
-The private `0.2.0` manifest retains both CSS subpaths and `style: tokens.css`,
+The private `0.2.1` manifest retains both CSS subpaths and `style: tokens.css`,
 adds root ESM/types and `styles.css`, and lists CSS side effects. A TypeScript
 prepare build supplies `dist` for Git installs. Only built modules and public CSS
 are packed; no registry publish workflow exists. Pin a Git ref for reproducibility.
@@ -91,3 +91,20 @@ no claim about real Atlas route adoption or its old-token palette difference.
 `scripts/capture-upstream.mjs` regenerates baseline markup only from files that
 match `tests/fixtures/upstream/provenance.json`'s pinned source revision; run it
 with tsx and that source repo's tsconfig. Tests do not require the source checkout.
+
+## Keeping the earlier status colours
+
+`pipa-design-system/status-previous.css` is optional. It restores the fifteen
+status tint, border and ink values to what the package shipped at `5698ee6`,
+in both themes, and leaves the `solid`, `on-solid` and `brand` roles alone.
+Import it after `styles.css` (or after `tokens.css`):
+
+```css
+@import 'pipa-design-system/styles.css';
+@import 'pipa-design-system/status-previous.css';
+```
+
+Use it only while a consumer's own design approval for the brighter palette is
+open, and remove the import when that approval lands. No default stylesheet
+imports it. `tests/test_status_previous.py` pins every value. When no consumer
+imports it, the file and its export are deleted here.

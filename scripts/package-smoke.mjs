@@ -41,7 +41,7 @@ Button(props); createThemeInitScript({ theme: 'example-theme', rail: 'example-ra
   run(join(scratch, 'node_modules/.bin/tailwindcss'), ['-i', 'input.css', '-o', 'output.css', '--minify'])
   const css = readFileSync(join(scratch, 'output.css'), 'utf8')
   for (const width of ['75%', '70%', '60%', '40%', '35%']) assert.ok(css.includes(`width:${width}`), `missing package utility: ${width}`)
-  for (const file of ['tokens.css', 'theme-bridge.css']) assert.ok(readFileSync(join(scratch, 'node_modules/pipa-design-system', file), 'utf8').length)
+  for (const file of ['tokens.css', 'theme-bridge.css', 'status-previous.css']) assert.ok(readFileSync(join(scratch, 'node_modules/pipa-design-system', file), 'utf8').length)
   if (process.argv.includes('--next')) {
     run('npm', ['install', '--no-audit', '--no-fund', 'next@16.5.0'])
     mkdirSync(join(scratch, 'app'))

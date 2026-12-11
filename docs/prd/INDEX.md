@@ -4,6 +4,7 @@
 
 | PRD | Status | Active phase | Last update |
 |---|---|---|---|
+| [Optional stylesheet with the previous status colours](2026-12-11-status-previous-export.md) | In Progress | Phase 1 — Build | 2026-12-11 |
 
 ## Completed
 

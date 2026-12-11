@@ -54,7 +54,9 @@
       "source": "docs/prd/completed/2026-12-06-brighter-status-tokens.md",
       "paths": [
         "tokens.css",
-        "theme-bridge.css"
+        "theme-bridge.css",
+        "status-previous.css",
+        "tests/test_status_previous.py"
       ],
       "checklist": {
         "network": "n/a: static CSS has no network calls",
@@ -65,7 +67,8 @@
         ],
         "concurrency": "n/a: immutable CSS declarations",
         "lifecycle": [
-          "ST3"
+          "ST3",
+          "ST9"
         ],
         "input": [
           "ST4"
@@ -77,7 +80,8 @@
           "ST1",
           "ST2",
           "ST3",
-          "ST7"
+          "ST7",
+          "ST8"
         ]
       }
     },
@@ -790,6 +794,56 @@
       ],
       "expect": [
         "Preference returns to System immediately and follows OS"
+      ]
+    },
+    {
+      "id": "ST8",
+      "area": "status",
+      "title": "The optional stylesheet restores the earlier status colours in both themes",
+      "priority": "P1",
+      "kind": "regression",
+      "identities": [
+        "maintainer"
+      ],
+      "source": "docs/prd/2026-12-11-status-previous-export.md › FR002",
+      "origin": {
+        "prd": "docs/prd/2026-12-11-status-previous-export.md"
+      },
+      "tests": [
+        "tests/test_status_previous.py › test_light_restores_the_fifteen_earlier_values",
+        "tests/test_status_previous.py › test_dark_restores_every_value_the_earlier_dark_theme_resolved_to",
+        "tests/test_status_previous.py › test_both_blocks_cover_the_same_names_so_light_never_leaks_into_dark"
+      ],
+      "steps": [
+        "Read status-previous.css and compare each declaration with the values at 5698ee6"
+      ],
+      "expect": [
+        "Fifteen names in :root and the same fifteen in the dark block; dark borders and the neutral tone repeat the light declarations; no solid, on-solid or brand role appears"
+      ]
+    },
+    {
+      "id": "ST9",
+      "area": "status",
+      "title": "The earlier colours are opt-in and packed",
+      "priority": "P1",
+      "kind": "regression",
+      "identities": [
+        "maintainer"
+      ],
+      "source": "docs/prd/2026-12-11-status-previous-export.md › FR001, FR003",
+      "origin": {
+        "prd": "docs/prd/2026-12-11-status-previous-export.md"
+      },
+      "tests": [
+        "tests/test_status_previous.py › test_the_default_stylesheets_do_not_import_it",
+        "tests/test_status_previous.py › test_the_package_exports_and_ships_it",
+        "tests/exports.test.ts › exports only the supported entries"
+      ],
+      "steps": [
+        "Read the manifest and every default stylesheet"
+      ],
+      "expect": [
+        "The export and the packed file exist; styles.css, tokens.css, theme-bridge.css and the styles index never import it"
       ]
     }
   ],
