@@ -13,5 +13,7 @@ separately managed pipa-agent App; this repository does not configure its grants
 
 ## Surfaces and who may reach them
 
-none: no pages, routes or scheduled jobs are served. Manifest CSS exports are
-package subpaths, not HTTP endpoints or protected application pages.
+none: no application pages, routes or scheduled jobs are served. Manifest exports
+are package entry points, not protected application pages. The development-only
+browser test fixture listens on loopback port 4317 while its test command runs;
+it accepts no credentials and is not a deployed service.

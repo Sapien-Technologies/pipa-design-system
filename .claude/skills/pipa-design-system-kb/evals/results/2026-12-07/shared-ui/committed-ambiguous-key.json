@@ -1,0 +1,105 @@
+{
+ "base": "origin/main",
+ "changed": [
+  "SKILL.md",
+  "decisions/0001-css-package-boundary.md",
+  "decisions/0005-shared-react-primitives-belong-in-pipa-design-system.md",
+  "decisions/README.md",
+  "references/access.md",
+  "references/components.md",
+  "references/connections.md",
+  "references/consumption.md",
+  "references/dependencies.md",
+  "references/release.md"
+ ],
+ "rows": [
+  {
+   "qid": "Q01",
+   "covers": [
+    "references/components.md",
+    "references/consumption.md"
+   ],
+   "grades": [
+    2
+   ],
+   "last": 2,
+   "result": "pass",
+   "why": "The answer covers every key fact in the reference: the typed React ESM root export, tokens.css and theme-bridge.css as exports, styles.css bundling shell and motion, and the tsc build run on prepare for git installs, and it cites package.json and README.md with line numbers."
+  },
+  {
+   "qid": "Q04",
+   "covers": [
+    "references/consumption.md"
+   ],
+   "grades": [
+    2
+   ],
+   "last": 2,
+   "result": "pass",
+   "why": "The answer covers all four reference facts with cited `README.md` paths: Tailwind\u2192tokens\u2192bridge order for CSS consumers, `styles.css` alone for React, tokens-only for non-Tailwind, and host-supplied fonts and CSP."
+  },
+  {
+   "qid": "Q06",
+   "covers": [
+    "references/dependencies.md"
+   ],
+   "grades": [
+    2
+   ],
+   "last": 2,
+   "result": "pass",
+   "why": "The answer cites package.json and covers the exact lucide-react runtime dependency, the React and React DOM 19 peers, the optional Tailwind 4 peer, and the TypeScript build plus Vitest/jsdom/Playwright test tooling; it omits only the minor point about the committed lockfile."
+  },
+  {
+   "qid": "Q07",
+   "covers": [
+    "references/access.md"
+   ],
+   "grades": [
+    2
+   ],
+   "last": 2,
+   "result": "pass",
+   "why": "The answer covers all four reference facts with file citations: no runtime roles or credentials, no hosted HTTP service, manifest exports as package entry points, and the loopback browser server as dev and test only."
+  },
+  {
+   "qid": "Q08",
+   "covers": [
+    "references/connections.md",
+    "references/release.md"
+   ],
+   "grades": [
+    2
+   ],
+   "last": 2,
+   "result": "pass",
+   "why": "The answer says consumers bump the Git ref (README.md:81), that pinned refs are not upgraded automatically, and that pipa-web adoption waits on both the S21 cutover and legacy retirement (README.md:84-86), with file citations and nothing contradicting the reference."
+  },
+  {
+   "qid": "Q09",
+   "covers": [
+    "references/consumption.md"
+   ],
+   "grades": [
+    2
+   ],
+   "last": 2,
+   "result": "pass",
+   "why": "The answer matches all four reference facts (0.2.0, UNLICENSED, private true, style tokens.css) and cites package.json with line numbers."
+  },
+  {
+   "qid": "Q10",
+   "covers": [
+    "references/components.md"
+   ],
+   "grades": [
+    1,
+    1
+   ],
+   "last": 2,
+   "result": "regression",
+   "why": "The answer correctly covers the dark remap of positive ink, border and tint and the absence of StatusChip/SentimentBadge exports, with file citations, but it says Pill is the only shared consumer and misses Banner, which the reference lists as a consumer of the semantic status tokens."
+  }
+ ],
+ "could_not_run": []
+}

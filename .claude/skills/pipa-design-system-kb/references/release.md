@@ -1,11 +1,11 @@
 # Release
 
-`package.json` distributes static CSS by Git ref. The baseline has no hosted app,
+`package.json` distributes CSS and built React ESM/types by Git ref. The package has no hosted app,
 deployment scripts, publish workflow or runtime environment.
 
 ## Environments
 
-none: this private Git-installed CSS package deploys no service.
+none: this private Git-installed UI package deploys no service.
 
 ## Promotion path
 
@@ -17,9 +17,15 @@ A package merge does not update pinned consumers or publish to npm.
 
 No environment probes apply. Check `npm pack --dry-run`, exports and
 `git diff --check`; CSS behavior changes need both-theme consumer verification.
-There is no configured npm test/build script. Run the standard-library status
-and KB suites from [consumption](consumption.md); status contrast and browser
+Run `npm run check` and the installed-package smoke from [consumption](consumption.md);
+status contrast and browser
 theme evidence are package checks, not consumer visual approval or deployment.
+The `Package checks` workflow (`.github/workflows/check.yml`) runs lint/build,
+React/Python tests, the packed Next consumer smoke, a Git install at the commit
+under test and browser parity (its pictures are kept for 3 days on a failure) on a
+GitHub-hosted runner, free because the repo is public. It never publishes or
+deploys. Estimated runtime is under five minutes with a 15-minute job timeout;
+no paid minutes are used.
 
 ```json
 {"scopes": {}, "rules": []}

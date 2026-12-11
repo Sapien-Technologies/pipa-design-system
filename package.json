@@ -1,17 +1,80 @@
 {
   "name": "pipa-design-system",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "Canonical pipa design tokens: two-tier CSS custom properties (light + dark) and the Tailwind v4 @theme color bridge",
+  "description": "Shared pipa React primitives, themes, motion and design tokens",
   "license": "UNLICENSED",
   "repository": "github:Sapien-Technologies/pipa-design-system",
   "files": [
+    "dist",
+    "src/styles",
+    "styles.css",
     "tokens.css",
     "theme-bridge.css"
   ],
   "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./styles.css",
     "./tokens.css": "./tokens.css",
     "./theme-bridge.css": "./theme-bridge.css"
   },
-  "style": "tokens.css"
+  "style": "tokens.css",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "prepare": "npm run build",
+    "test": "vitest run",
+    "test:browser": "playwright test",
+    "check:package": "publint && attw --pack --entrypoints . --profile esm-only",
+    "test:python": "python3 -m unittest discover -s tests -p test_*.py",
+    "lint": "node scripts/check-source.mjs && node --test tests/source-guard.test.mjs",
+    "check": "npm run lint && npm run build && npm test && npm run test:python && npm run check:package"
+  },
+  "dependencies": {
+    "lucide-react": "1.37.0"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwindcss": "^4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    },
+    "tailwindcss": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@types/node": "24.19.4",
+    "typescript": "5.9.3",
+    "vitest": "4.1.12",
+    "jsdom": "26.1.0",
+    "@testing-library/react": "16.3.3",
+    "@playwright/test": "1.65.2",
+    "tailwindcss": "4.3.5",
+    "@tailwindcss/cli": "4.3.5",
+    "publint": "0.3.25",
+    "@arethetypeswrong/cli": "0.18.5",
+    "tsx": "4.23.15"
+  }
 }

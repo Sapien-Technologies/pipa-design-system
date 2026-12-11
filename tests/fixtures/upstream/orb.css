@@ -1,0 +1,21 @@
+/* The orb, ported from docs/design-system/generators/shared/chat.py (.orb-wrap .orb, idle) and .talkbtn.
+   Asking the product is the orb, with no words beside it (KB decision 0099). Departures: the glow is the design
+   system's own purple glow (--shadow-cta), not a literal; the idle breathing is left out (a still orb reads as a
+   control). */
+:root, [data-theme] {
+  --orb-body: radial-gradient(circle at 35% 35%, var(--pipa-purple-500) 0%, var(--pipa-cyan-400) 100%);
+  --orb-glow-idle: var(--shadow-cta);
+}
+.talkbtn { width: 32px; height: 32px; flex: none; border-radius: 50%; display: inline-grid; place-items: center; padding: 0; cursor: pointer; border: 0; background: transparent; }
+.talkbtn:focus-visible { outline: none; box-shadow: var(--shadow-focus-ring); }
+.talkbtn .orb { display: block; width: 26px; height: 26px; border-radius: 50%; background: var(--orb-body); box-shadow: var(--orb-glow-idle); transition: transform var(--motion-fade) var(--ease-linear); }
+.talkbtn:hover .orb { transform: scale(1.08); }
+.talkbtn:disabled { cursor: default; }
+@media (prefers-reduced-motion: reduce) { .talkbtn .orb { transition: none; } .talkbtn:hover .orb { transform: none; } }
+
+/* The floating Ask Atlas launcher, ported from chat.py .orb-fab: the orb alone (34px) in a glass pill at the
+   launcher-slot position, above the phone bar on narrow screens. */
+.talkbtn.orb-fab { position: fixed; right: 24px; bottom: 24px; z-index: 7; width: auto; height: auto; padding: 6px; border: 1px solid var(--surface-card-border); background: var(--surface-panel); box-shadow: var(--shadow-panel); backdrop-filter: var(--blur-glass); }
+.talkbtn.orb-fab .orb { width: 34px; height: 34px; }
+.talkbtn.orb-fab:focus-visible { box-shadow: var(--shadow-panel), var(--shadow-focus-ring); }
+@media (max-width: 640px) { .talkbtn.orb-fab { right: 16px; bottom: 80px; } }

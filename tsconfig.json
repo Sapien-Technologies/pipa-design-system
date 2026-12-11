@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "NodeNext", "moduleResolution": "NodeNext", "jsx": "react-jsx",
+    "strict": true, "noImplicitAny": true, "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true, "verbatimModuleSyntax": true,
+    "isolatedModules": true, "skipLibCheck": true, "declaration": true,
+    "rootDir": "src", "outDir": "dist", "composite": true,
+    "tsBuildInfoFile": "node_modules/.cache/pipa-design-system.tsbuildinfo"
+  },
+  "include": ["src"]
+}

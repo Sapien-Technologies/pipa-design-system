@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "host": "Glens-Mac-mini",
+  "sha": "46af1a9484b9fd4237ef2bf91fe380450f96b4a2",
+  "repo": "Sapien-Technologies/pipa-design-system",
+  "phase": "candidate",
+  "tool_sha": "29bc1ab26e252644d149f6bcfbce6b5b9e772db8",
+  "launcher_sha": "29bc1ab26e252644d149f6bcfbce6b5b9e772db8",
+  "started": 1796689940.115987,
+  "configuration": "ce3de1f301f2de39b78cf7b86958beec3075723c80a340ce0d14ddf4952ecf3c",
+  "engines": [
+    {
+      "schema": 1,
+      "run": "487f7b12ff6b427faadc1a29e12b0458",
+      "sha": "46af1a9484b9fd4237ef2bf91fe380450f96b4a2",
+      "host": "Glens-Mac-mini",
+      "started": 1796689976.0294,
+      "finished": 1796689978.030496,
+      "read": true,
+      "fetch": true,
+      "push": true,
+      "ref": "refs/heads/mini-probe/487f7b12ff6b427faadc1a29e12b0458",
+      "probe_sha256": "ea0baf89e62e20e25c00af8f9e9e192f02f3b9dd3a16b62f70050eac6d5d02a7",
+      "readback": true,
+      "cleanup": true,
+      "engine": "codex",
+      "state": "succeeded",
+      "exit_code": 0,
+      "tool_calls": 7,
+      "launcher": "feature-chain/ChainAdapter",
+      "launcher_sha": "29bc1ab26e252644d149f6bcfbce6b5b9e772db8",
+      "configuration": "ce3de1f301f2de39b78cf7b86958beec3075723c80a340ce0d14ddf4952ecf3c",
+      "job": "24dcc5f5-0d7c-4ec7-b719-511ab5d747e6"
+    },
+    {
+      "schema": 1,
+      "run": "4d4885a73d6a40da96b74762831ac6ae",
+      "sha": "46af1a9484b9fd4237ef2bf91fe380450f96b4a2",
+      "host": "Glens-Mac-mini",
+      "started": 1796690046.259537,
+      "finished": 1796690048.113707,
+      "read": true,
+      "fetch": true,
+      "push": true,
+      "ref": "refs/heads/mini-probe/4d4885a73d6a40da96b74762831ac6ae",
+      "probe_sha256": "ea0baf89e62e20e25c00af8f9e9e192f02f3b9dd3a16b62f70050eac6d5d02a7",
+      "readback": true,
+      "cleanup": true,
+      "engine": "claude",
+      "state": "succeeded",
+      "exit_code": 0,
+      "tool_calls": 6,
+      "launcher": "feature-chain/ChainAdapter",
+      "launcher_sha": "29bc1ab26e252644d149f6bcfbce6b5b9e772db8",
+      "configuration": "ce3de1f301f2de39b78cf7b86958beec3075723c80a340ce0d14ddf4952ecf3c",
+      "job": "fe11fda8-c2d8-4dc5-8725-b11ba953862d"
+    }
+  ],
+  "probe_sha256": "ea0baf89e62e20e25c00af8f9e9e192f02f3b9dd3a16b62f70050eac6d5d02a7",
+  "verdict": "PASS",
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "tests/test_kb_contract.py"
+      ],
+      "paths": [
+        ".claude/skills/pipa-design-system-kb/references/components.md",
+        ".claude/skills/pipa-design-system-kb/decisions/0005-shared-react-primitives-belong-in-pipa-design-system.md"
+      ],
+      "exit_code": 0,
+      "output_sha256": "372ee57a30b8a8b17bb056a0814266786a922da7dcf4139f4f9a2457745d6424"
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test_status_tokens.py"
+      ],
+      "paths": [
+        "tokens.css",
+        "theme-bridge.css"
+      ],
+      "exit_code": 0,
+      "output_sha256": "896778449a9e01573f59972127df4bdc6c456d1bb3c50ee583288f3cbbbe92b3"
+    }
+  ],
+  "attempts": [
+    {
+      "engine": "codex",
+      "run": "487f7b12ff6b427faadc1a29e12b0458",
+      "ref": "refs/heads/mini-probe/487f7b12ff6b427faadc1a29e12b0458",
+      "sha": "46af1a9484b9fd4237ef2bf91fe380450f96b4a2"
+    },
+    {
+      "engine": "claude",
+      "run": "4d4885a73d6a40da96b74762831ac6ae",
+      "ref": "refs/heads/mini-probe/4d4885a73d6a40da96b74762831ac6ae",
+      "sha": "46af1a9484b9fd4237ef2bf91fe380450f96b4a2"
+    }
+  ],
+  "finished": 1796690076.164557,
+  "sha_after": "46af1a9484b9fd4237ef2bf91fe380450f96b4a2",
+  "configuration_after": "ce3de1f301f2de39b78cf7b86958beec3075723c80a340ce0d14ddf4952ecf3c"
+}
