@@ -33,18 +33,25 @@ const read = (page: Page) => page.evaluate((families) => {
     const style = getComputedStyle(el)
     const back = paint(page, style.backgroundColor)
     const out = {
-      name: `${name}${fill}`, color: style.color, background: style.backgroundColor, size: style.fontSize,
+      name: `${name}${fill}`, color: style.color, background: style.backgroundColor,
       wantColor: themed(`--status-${family}-${fill ? 'on-solid' : 'ink'}`),
       wantBackground: themed(`--status-${family}-${fill ? 'solid' : 'tint'}`),
       contrast: contrast(paint(style.color), back),
     }
+    const dot = el.insertBefore(document.createElement('span'), el.firstChild)
+    dot.className = 'pill-dot'
+    const box = () => ({ font: style.fontSize, padding: style.padding, gap: style.columnGap, height: style.height })
+    const medium = box()
+    const spot = getComputedStyle(dot)
+    const mark = { width: spot.width, height: spot.height, radius: spot.borderRadius, color: spot.backgroundColor }
     el.classList.add('pill-sm')
-    const small = getComputedStyle(el).fontSize
+    const small = box()
     el.remove()
-    return { ...out, small }
+    return { ...out, medium, small, mark }
   }))
   const count = getComputedStyle(document.querySelector('.rail-item .count')!)
   return {
+    theme: document.documentElement.dataset['theme'],
     badges,
     count: { color: count.color, background: count.backgroundColor, contrast: contrast(paint(count.color), paint(count.backgroundColor)) },
     warning: { color: themed('--status-warning-on-solid'), background: themed('--status-warning-solid') },
@@ -53,16 +60,21 @@ const read = (page: Page) => page.evaluate((families) => {
 
 for (const theme of ['light', 'dark'] as const) for (const collapsed of [0, 1]) {
   test(`badges and the menu count use their status colours and stay readable, ${theme} ${collapsed ? 'collapsed' : 'expanded'}`, async ({ page }) => {
+    // The gallery follows the browser's own light or dark setting once it loads, so the URL alone does not hold a theme.
+    await page.emulateMedia({ colorScheme: theme })
     await page.goto(`/?source=current&theme=${theme}&collapsed=${collapsed}`)
     await expect(page.locator('html')).toHaveAttribute('data-theme', theme)
     await expect(page.locator('.rail-item .count').first()).toBeVisible()
-    const { badges, count, warning } = await read(page)
+    const { theme: measured, badges, count, warning } = await read(page)
+    expect(measured).toBe(theme)
     expect(badges).toHaveLength(12)
     for (const badge of badges) {
       expect.soft(badge.color, badge.name).toBe(badge.wantColor)
       expect.soft(badge.background, badge.name).toBe(badge.wantBackground)
       expect.soft(badge.contrast, badge.name).toBeGreaterThanOrEqual(4.5)
-      expect.soft([badge.size, badge.small], badge.name).toEqual(['12px', '11px'])
+      expect.soft(badge.medium, badge.name).toEqual({ font: '12px', padding: '0px 9px', gap: '5px', height: '22px' })
+      expect.soft(badge.small, badge.name).toEqual({ font: '11px', padding: '3px 7px', gap: '5px', height: '22px' })
+      expect.soft(badge.mark, badge.name).toEqual({ width: '5px', height: '5px', radius: '50%', color: badge.color })
     }
     expect(count).toMatchObject(warning)
     expect(count.contrast).toBeGreaterThanOrEqual(4.5)
