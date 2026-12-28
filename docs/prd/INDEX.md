@@ -4,6 +4,7 @@
 
 | PRD | Status | Active phase | Last update |
 |---|---|---|---|
+| [Bright status badges and the warning menu count](2026-12-28-bright-status-badges.md) | In progress | Phase 1 | 2026-12-28 |
 
 ## Completed
 

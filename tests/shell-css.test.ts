@@ -36,6 +36,19 @@ describe('shell.css against the prototype', () => {
     expect(shell.slice(media, hover)).not.toContain('}')
   })
 
+  it('paints every badge, soft and solid, from its own status family', () => {
+    for (const [name, family] of Object.entries({ pos: 'positive', neg: 'negative', warn: 'warning', info: 'info', neu: 'neutral', brand: 'brand' })) {
+      const v = (role: string) => `var(--status-${family}-${role})`
+      expect(shell).toContain(`.pill-${name} { color: ${v('ink')}; background: ${v('tint')}; border-color: ${v('border')}; }`)
+      expect(shell).toContain(`.pill-${name}.pill-solid { color: ${v('on-solid')}; background: ${v('solid')}; border-color: ${v('border')}; }`)
+    }
+  })
+
+  it('reads the menu count from its two roles, set to the warning solid pair', () => {
+    expect(shell).toContain('--rail-badge-bg: var(--status-warning-solid); --rail-badge-ink: var(--status-warning-on-solid);')
+    expect(shell).toMatch(/\n\.rail-item \.count \{[^}]*color: var\(--rail-badge-ink\); background: var\(--rail-badge-bg\);/)
+  })
+
   it('imports Tailwind, the tokens, the bridge and the shell in that order', () => {
     const index = readFileSync(join(__dirname, '..', 'src', 'styles', 'index.css'), 'utf8')
     const order = ['"tailwindcss"', 'tokens.css', 'theme-bridge.css', './shell.css'].map((s) => index.indexOf(s))

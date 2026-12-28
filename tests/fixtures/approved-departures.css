@@ -1,0 +1,7 @@
+/* The approved differences from the original drawing in tests/fixtures/upstream, and nothing else.
+   The browser comparison applies this file to the original side only, so any other change still fails.
+   Approved 2026-12-24: atlas-web design gate 418, decision 0133. */
+:root, [data-theme] { --rail-badge-bg: var(--status-warning-solid); --rail-badge-ink: var(--status-warning-on-solid); }
+.rail-item .count { color: var(--rail-badge-ink); background: var(--rail-badge-bg); }
+.pill { font-size: 12px; gap: 5px; }
+.pill-brand { color: var(--status-brand-ink); background: var(--status-brand-tint); border-color: var(--status-brand-border); }

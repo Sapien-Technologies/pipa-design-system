@@ -846,6 +846,87 @@
       "expect": [
         "The export and the packed file exist; styles.css, tokens.css, theme-bridge.css and the styles index never import it"
       ]
+    },
+    {
+      "id": "UI12",
+      "area": "ui",
+      "title": "A badge draws each tone, fill, size and dot, and its default markup is unchanged",
+      "identities": [
+        "maintainer"
+      ],
+      "priority": "P1",
+      "kind": "happy",
+      "source": "docs/prd/completed/2026-12-28-bright-status-badges.md › FR001",
+      "origin": {
+        "prd": "docs/prd/completed/2026-12-28-bright-status-badges.md"
+      },
+      "covers": [
+        "2026-12-28-bright-status-badges:fr001"
+      ],
+      "tests": [
+        "tests/primitives.test.tsx › Pill keeps its default markup and adds a class only for a solid fill or a small size",
+        "tests/primitives.test.tsx › Pill hides its dot from screen readers and keeps an icon passed as a child"
+      ],
+      "steps": [
+        "Render Pill with no new prop, then every tone solid and small, then with a dot and an icon"
+      ],
+      "expect": [
+        "Default markup equals the earlier package; each prop adds only its class; the dot is hidden from screen readers"
+      ]
+    },
+    {
+      "id": "UI13",
+      "area": "ui",
+      "title": "Every badge uses its own status family and stays readable in both themes",
+      "identities": [
+        "maintainer"
+      ],
+      "priority": "P1",
+      "kind": "a11y",
+      "source": "docs/prd/completed/2026-12-28-bright-status-badges.md › FR002",
+      "origin": {
+        "prd": "docs/prd/completed/2026-12-28-bright-status-badges.md"
+      },
+      "covers": [
+        "2026-12-28-bright-status-badges:fr002"
+      ],
+      "tests": [
+        "tests/browser/badges.spec.ts › badges and the menu count use their status colours and stay readable",
+        "tests/shell-css.test.ts › paints every badge, soft and solid, from its own status family"
+      ],
+      "steps": [
+        "Open the gallery in light and dark; read the computed colours of six tones in two fills"
+      ],
+      "expect": [
+        "Text and fill resolve to that tone's family; contrast is at least 4.5:1; sizes are 12px and 11px"
+      ]
+    },
+    {
+      "id": "UI14",
+      "area": "ui",
+      "title": "The menu count uses the warning solid pair, expanded and collapsed",
+      "identities": [
+        "maintainer"
+      ],
+      "priority": "P1",
+      "kind": "visual",
+      "source": "docs/prd/completed/2026-12-28-bright-status-badges.md › FR003",
+      "origin": {
+        "prd": "docs/prd/completed/2026-12-28-bright-status-badges.md"
+      },
+      "covers": [
+        "2026-12-28-bright-status-badges:fr003"
+      ],
+      "tests": [
+        "tests/browser/badges.spec.ts › badges and the menu count use their status colours and stay readable",
+        "tests/shell-css.test.ts › reads the menu count from its two roles, set to the warning solid pair"
+      ],
+      "steps": [
+        "Open the gallery with the rail expanded and collapsed in both themes"
+      ],
+      "expect": [
+        "The count resolves to the warning solid pair at 4.5:1 or more; the original comparison shows no layout change"
+      ]
     }
   ],
   "unverified": [],

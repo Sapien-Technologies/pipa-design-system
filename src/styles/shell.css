@@ -18,6 +18,7 @@
 :root, [data-theme] {
   --cta-bg: var(--pipa-purple-500); --cta-ink: var(--ink-on-brand); --cta-shadow: var(--shadow-cta);
   --menu-active-bg: var(--nav-active-bg); --menu-active-border: var(--nav-active-border); --menu-active-ink: var(--ink-action);
+  --rail-badge-bg: var(--status-warning-solid); --rail-badge-ink: var(--status-warning-on-solid);
 }
 html { background: var(--surface-white); }
 body { margin: 0; background: var(--page-bg); background-attachment: fixed; font-family: var(--font-poppins); color: var(--ink-strong); }
@@ -37,7 +38,7 @@ body { margin: 0; background: var(--page-bg); background-attachment: fixed; font
 .rail-item { position: relative; min-height: 38px; display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: var(--radius-input); color: var(--ink-muted); font-weight: 500; font-size: 13.5px; border: 1px solid transparent; text-decoration: none; }
 .rail-item:hover { background: var(--fill-hover); color: var(--ink-strong); }
 .rail-item.active { background: var(--menu-active-bg); border-color: var(--menu-active-border); color: var(--menu-active-ink); }
-.rail-item .count { position: absolute; top: 9px; right: 6px; margin: 0; font: 600 11px/1 var(--font-roboto); padding: 3px 5px; border-radius: 999px; color: var(--surface-white); background: var(--ink-strong); border: 1px solid var(--surface-rail); box-shadow: 0 0 0 2px var(--surface-rail), 0 0 0 3px var(--surface-white); white-space: nowrap; }
+.rail-item .count { position: absolute; top: 9px; right: 6px; margin: 0; font: 600 11px/1 var(--font-roboto); padding: 3px 5px; border-radius: 999px; color: var(--rail-badge-ink); background: var(--rail-badge-bg); border: 1px solid var(--surface-rail); box-shadow: 0 0 0 2px var(--surface-rail), 0 0 0 3px var(--surface-white); white-space: nowrap; }
 .rail-item:focus-visible, .btn:focus-visible, .seg button:focus-visible, .bn-item:focus-visible, .chip:focus-visible, .kcard:focus-visible, .iconbtn:focus-visible { outline: none; box-shadow: var(--shadow-focus-ring); }
 .rail-spacer { flex: 1; }
 /* The rail's backdrop-filter makes it a stacking context; lift it so its tooltips draw over the page. */
@@ -91,7 +92,7 @@ body { margin: 0; background: var(--page-bg); background-attachment: fixed; font
 .tile .v { font: 600 24px/1.1 var(--font-roboto); font-variant-numeric: tabular-nums; color: var(--ink-strong); }
 .tile .s { font-size: 12px; color: var(--ink-muted); }
 .tile.attn { box-shadow: var(--shadow-card), inset 0 3px 0 var(--status-warning-ink); }
-.pill { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 9px; border-radius: 999px; font: 500 11.5px/1 var(--font-poppins); border: 1px solid transparent; white-space: nowrap; }
+.pill { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 9px; border-radius: 999px; font: 500 12px/1 var(--font-poppins); border: 1px solid transparent; white-space: nowrap; }
 .pill-pos { color: var(--status-positive-ink); background: var(--status-positive-tint); border-color: var(--status-positive-border); }
 .pill-neg { color: var(--status-negative-ink); background: var(--status-negative-tint); border-color: var(--status-negative-border); }
 .pill-warn { color: var(--status-warning-ink); background: var(--status-warning-tint); border-color: var(--status-warning-border); }
@@ -99,7 +100,15 @@ body { margin: 0; background: var(--page-bg); background-attachment: fixed; font
 .pill-neu { color: var(--status-neutral-ink); background: var(--status-neutral-tint); border-color: var(--status-neutral-border); }
 /* A badge holds its own contents and never stretches to its container's width (the first consumer's KB decision 0098). */
 .pill, .chip, .src { width: fit-content; max-width: 100%; box-sizing: border-box; }
-.pill-brand { color: var(--ink-action); background: var(--fill-purple-badge); border-color: var(--fill-purple-border); }
+.pill-brand { color: var(--status-brand-ink); background: var(--status-brand-tint); border-color: var(--status-brand-border); }
+.pill-pos.pill-solid { color: var(--status-positive-on-solid); background: var(--status-positive-solid); border-color: var(--status-positive-border); }
+.pill-neg.pill-solid { color: var(--status-negative-on-solid); background: var(--status-negative-solid); border-color: var(--status-negative-border); }
+.pill-warn.pill-solid { color: var(--status-warning-on-solid); background: var(--status-warning-solid); border-color: var(--status-warning-border); }
+.pill-info.pill-solid { color: var(--status-info-on-solid); background: var(--status-info-solid); border-color: var(--status-info-border); }
+.pill-neu.pill-solid { color: var(--status-neutral-on-solid); background: var(--status-neutral-solid); border-color: var(--status-neutral-border); }
+.pill-brand.pill-solid { color: var(--status-brand-on-solid); background: var(--status-brand-solid); border-color: var(--status-brand-border); }
+.pill-sm { font-size: 11px; padding: 3px 7px; }
+.pill-dot { width: 5px; height: 5px; flex: none; border-radius: 50%; background: currentColor; }
 .eyebrow { font: 500 11px/1.2 var(--font-poppins); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
 .skeleton { background: linear-gradient(90deg, var(--fill-subtle) 25%, var(--fill-purple-track) 50%, var(--fill-subtle) 75%); background-size: 200% 100%; border-radius: 6px; animation: shimmer var(--motion-shimmer) var(--ease-standard) infinite; display: block; height: 12px; }
 @keyframes shimmer { to { background-position: -200% 0; } }

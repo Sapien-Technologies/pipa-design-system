@@ -13,6 +13,9 @@ and shadows are shadow lists. Font declarations do not load font assets.
 Positive, negative, warning, info, neutral and brand status families each expose
 `--status-<family>-tint`, `-border`, `-ink`, `-solid` and `-on-solid`.
 Pair ink with tint for soft badges; pair on-solid with solid for filled badges.
+`Pill` does this for all six tones, brand included. The rail count reads `--rail-badge-bg` and
+`--rail-badge-ink`, declared in `src/styles/shell.css` as the warning solid pair; a consumer may
+override those two roles.
 All thirty names have inline bridge aliases. Teal/violet legacy roles remain
 separate. StatusChip and SentimentBadge are upstream uses, not exported components.
 

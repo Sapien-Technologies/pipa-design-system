@@ -34,7 +34,7 @@ focus at leave start; the hook does not implement an overlay or focus trap.
 | Rail, RailItem, RailToggle | primitive | Width uses motion-layout | Consumer brand/collapsed state; click calls handler; accessible count retains total beyond visual 99+ | No resize transition |
 | NavLink, BottomNav/Item | primitive | No enter/leave animation | Injected router link or native anchor; active aria-current; no requests | Static |
 | TopBar, GlassCard, Eyebrow | primitive | No enter/leave animation | Static composition | Static |
-| Pill, Banner, EmptyState | primitive | No enter/leave animation | Intrinsic badge width, status/alert roles; consumer actions | Static |
+| Pill, Banner, EmptyState | primitive | No enter/leave animation | Pill: six tones, `fill` soft/solid, `size` sm/md (11/12px), optional decorative `dot`, icons as children, intrinsic width. Banner/EmptyState: status/alert roles; consumer actions | Static |
 | SegmentedControl | primitive | Static; no package transition | Immediate onChange; consumer value determines aria-pressed | Static |
 | Skeleton, LoadingSkeleton/TableRow | primitive | Named shimmer | No input; shapes and screen-reader-only status | Shimmer stopped |
 | Tooltip | primitive | Named hint delay/fade in collapsed rail context | Adds data-tip to focusable child; collapsed rail CSS handles fine-pointer hover and keyboard focus | No transition in rail |
