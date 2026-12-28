@@ -1,8 +1,9 @@
-# [IN PROGRESS] PRD: Bright status badges and the warning menu count
+# [COMPLETE] PRD: Bright status badges and the warning menu count
 
-**Status:** In progress
-**Active phase:** Phase 1
-**Last transition:** 2026-12-28 (Execution started under the feature-chain pre-flight)
+**Status:** Complete
+**Active phase:** — (shipped)
+**Shipped:** 2026-12-28
+**Last transition:** 2026-12-28 (Completed and archived)
 **Direction:** toward. The shared package owns every badge Atlas draws.
 **Issue:** https://github.com/Sapien-Technologies/pipa-design-system/issues/19
 **Approval:** feature-chain pre-flight 2026-12-28. The design was approved by Glen on 2026-12-24 (atlas-web decision 0133, design gate atlas-web#418).
