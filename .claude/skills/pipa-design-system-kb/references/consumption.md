@@ -8,7 +8,7 @@ Sources: `package.json` and authoritative `README.md`.
 npm install github:Sapien-Technologies/pipa-design-system#<commit-or-tag>
 ```
 
-The private `0.2.1` manifest retains both CSS subpaths and `style: tokens.css`,
+The private `0.3.0` manifest retains both CSS subpaths and `style: tokens.css`,
 adds root ESM/types and `styles.css`, and lists CSS side effects. A TypeScript
 prepare build supplies `dist` for Git installs. Only built modules and public CSS
 are packed; no registry publish workflow exists. Pin a Git ref for reproducibility.
@@ -84,7 +84,9 @@ runs on the org's own machines). A draft pull request runs nothing.
 
 `npm run test:browser` starts `scripts/browser-server.mjs` on loopback 4317 and
 compares immutable upstream markup/CSS with current built components. Both sides
-use this candidate's exact tokens and the same browser/font setup. The suite
+use this candidate's exact tokens and the same browser/font setup. Approved differences from
+that markup are listed in `tests/fixtures/approved-departures.css`, applied to the original side only;
+any other difference fails. `tests/browser/badges.spec.ts` measures badge and count colours and contrast. The suite
 checks light/dark, desktop/phone and expanded/collapsed rail plus immediate theme
 and rail response, tooltip focus and reduced-motion skeleton behavior. It makes
 no claim about real Atlas route adoption or its old-token palette difference.

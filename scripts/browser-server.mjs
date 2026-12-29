@@ -9,7 +9,8 @@ const output = join(root, 'test-results/parity-assets')
 mkdirSync(output, { recursive: true })
 await build({ entryPoints: [join(root, 'tests/browser/app.tsx')], bundle: true, format: 'esm', outfile: join(output, 'app.js'), jsx: 'automatic' })
 const baseline = '@import "tailwindcss";\n@import "../../tokens.css";\n@import "../../theme-bridge.css";\n' +
-  ['shell', 'motion', 'orb'].map(name => `@import "../../tests/fixtures/upstream/${name}.css";`).join('\n') + '\n@source "../../dist";\n'
+  ['shell', 'motion', 'orb'].map(name => `@import "../../tests/fixtures/upstream/${name}.css";`).join('\n') +
+  '\n@import "../../tests/fixtures/approved-departures.css";\n@source "../../dist";\n'
 writeFileSync(join(output, 'baseline-input.css'), baseline)
 for (const [input, name] of [['styles.css', 'current'], [join(output, 'baseline-input.css'), 'baseline']]) {
   execFileSync(join(root, 'node_modules/.bin/tailwindcss'), ['-i', input, '-o', join(output, `${name}.css`)], { cwd: root, stdio: 'pipe' })

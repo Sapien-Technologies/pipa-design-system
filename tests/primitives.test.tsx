@@ -142,6 +142,25 @@ describe('primitives', () => {
     expect(screen.getByRole('alert').className).toBe('banner banner-neg')
   }))
 
+  it('Pill keeps its default markup and adds a class only for a solid fill or a small size', () => both(() => {
+    const { container, rerender } = render(<Pill>Not built</Pill>)
+    expect(container.innerHTML).toBe('<span class="pill pill-neu">Not built</span>')
+    rerender(<Pill tone="neutral" fill="soft" size="md" dot={false}>Not built</Pill>)
+    expect(container.innerHTML).toBe('<span class="pill pill-neu">Not built</span>')
+    for (const [tone, name] of [['positive', 'pos'], ['negative', 'neg'], ['warning', 'warn'], ['info', 'info'], ['neutral', 'neu'], ['brand', 'brand']] as const) {
+      rerender(<Pill tone={tone} fill="solid" size="sm">State</Pill>)
+      expect(screen.getByText('State').className).toBe(`pill pill-${name} pill-solid pill-sm`)
+    }
+  }))
+
+  it('Pill hides its dot from screen readers and keeps an icon passed as a child', () => both(() => {
+    const { container } = render(<Pill tone="info" dot><CircleAlert aria-hidden="true" />Running</Pill>)
+    const dot = container.querySelector('.pill-dot')
+    expect(dot?.getAttribute('aria-hidden')).toBe('true')
+    expect(dot?.nextElementSibling?.tagName).toBe('svg')
+    expect(container.textContent).toBe('Running')
+  }))
+
   it('BottomNav names its landmark and marks the active item', () => both(() => {
     render(<BottomNav><BottomNavItem href="/board" icon={SquareKanban} label="Board" active /></BottomNav>)
     expect(screen.getByRole('navigation', { name: 'Sections' }).className).toBe('bottom-nav')
